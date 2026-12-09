@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-08T03:59:45.453Z",
+  "generatedAt": "2026-12-09T01:10:13.850Z",
   "timeZone": "Asia/Tokyo",
-  "date": "2026-12-08",
+  "date": "2026-12-09",
   "items": [
     {
       "text": "SARS LAND",
@@ -29,9 +29,11 @@
       "separatorBefore": "✦"
     },
     {
-      "text": "今日が記念日の卓報告はありません",
-      "url": "",
-      "separatorBefore": "✧"
+      "text": "2015/12/09 着信アリ #有弥 #おこめ #小金井 タカタ #赤楊 エリアンサ",
+      "url": "https://sarsland.notion.site/170f98f4a14940cc9e9660176168bba6",
+      "separatorBefore": "✧",
+      "month": 12,
+      "day": 9
     }
   ],
   "anniversaryCalendar": [
