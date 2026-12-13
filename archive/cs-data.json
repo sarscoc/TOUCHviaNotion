@@ -688,6 +688,23 @@
     "eras": [
       "Modern"
     ],
+    "scenarios": [
+      {
+        "id": "3024de13-f15b-43ff-8e3c-edd46ee4042a",
+        "name": "あトの祀リ",
+        "url": "https://sarsland.notion.site/3024de13f15b43ff8e3cedd46ee4042a"
+      },
+      {
+        "id": "9872c51a-7c84-4cb8-9b8d-239827b899b1",
+        "name": "よ海くだリ",
+        "url": "https://sarsland.notion.site/9872c51a7c844cb89b8d239827b899b1"
+      },
+      {
+        "id": "f1a212f2-cc57-45d1-a299-510527ff809d",
+        "name": "蒼、纏う",
+        "url": "https://sarsland.notion.site/f1a212f2cc5745d1a299510527ff809d"
+      }
+    ],
     "sourceUrl": "https://charasheet.vampire-blood.net/4373977"
   },
   "143": {
@@ -1382,6 +1399,13 @@
     "eras": [
       "Modern"
     ],
+    "scenarios": [
+      {
+        "id": "3014fddb-0aaa-80d5-8a70-db0276ad380d",
+        "name": "傀逅",
+        "url": "https://sarsland.notion.site/3014fddb0aaa80d58a70db0276ad380d"
+      }
+    ],
     "sourceUrl": "https://charasheet.vampire-blood.net/5488994"
   },
   "144": {
@@ -2050,6 +2074,13 @@
     "traits": [],
     "eras": [
       "Modern"
+    ],
+    "scenarios": [
+      {
+        "id": "2ff4fddb-0aaa-805a-9511-d716ac899364",
+        "name": "膿み堕とし",
+        "url": "https://sarsland.notion.site/2ff4fddb0aaa805a9511d716ac899364"
+      }
     ],
     "sourceUrl": "https://charasheet.vampire-blood.net/5489741"
   }
