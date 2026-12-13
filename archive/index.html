@@ -937,7 +937,7 @@ function attachProfileIndex(host,card,record,reportData,character){
     for(const p of items){const ys=p.events.map(e=>parseFloat(e.card.style.top));p.preferred=ys.length?ys.reduce((a,b)=>a+b,0)/ys.length:cy}
     items.sort((a,b)=>a.preferred-b.preferred);
     let last=-Infinity;const spacing=sideH-6,half=sideH/2;
-    items.forEach((p,k)=>{const lo=Math.max(half,last+spacing),hi=height-half-(items.length-1-k)*spacing;const py=Math.min(hi,Math.max(lo,p.preferred));place(p.card,cx+side*(w/2-pw/2+Math.min(14,w*.025)),py);last=py})
+    items.forEach((p,k)=>{const lo=Math.max(half,last+spacing),hi=height-half-(items.length-1-k)*spacing;const py=Math.min(hi,Math.max(lo,p.preferred));const x=side<0?pw/2-Math.min(14,w*.025):w-pw/2-Math.max(24,w*.07);place(p.card,x,py);last=py})
    }
    svg.setAttribute('viewBox','0 0 '+w+' '+height);
    const rect=node=>({x:parseFloat(node.style.left),y:parseFloat(node.style.top),w:node.offsetWidth,h:node.offsetHeight});
