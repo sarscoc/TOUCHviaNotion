@@ -1573,7 +1573,7 @@ if(new URLSearchParams(location.search).has('archiveCharacter'))document.documen
 .archive-touch #background,.archive-touch #backgroundVideo,.archive-touch #frame{visibility:hidden!important}
 #archiveCctvOverlay{display:none}
 .archive-touch #archiveCctvOverlay{display:block;position:fixed;inset:0;pointer-events:none;z-index:9999;overflow:hidden}
-#archiveCctvOverlay img{width:100%;height:100%;object-fit:fill;position:absolute;inset:0;clip-path:polygon(0 0,100% 0,100% 5%,80% 5%,80% 15%,100% 15%,100% 100%,0 100%)}
+#archiveCctvOverlay img{width:100%;height:100%;object-fit:contain;position:absolute;inset:0;clip-path:polygon(0 0,100% 0,100% 5%,80% 5%,80% 15%,100% 15%,100% 100%,0 100%)}
 #archiveCctvClock{position:absolute;top:6%;right:4%;color:white;font:700 clamp(10px,3.5vw,22px)/1.1 monospace;letter-spacing:.04em;text-shadow:0 1px 3px #000;white-space:nowrap}
 #archiveCctvClock::before{content:'';display:inline-block;width:.65em;height:.65em;border-radius:50%;background:#e63232;margin-right:.45em}
 </style>
@@ -1659,7 +1659,7 @@ function resizeGame() {
     if(archivePlayer){container.style.translate='';panorama=0}
     const baseWidth = 1920;
     const baseHeight = 1080;
-    const mobile = archivePlayer ? innerWidth/innerHeight<1.76 : window.innerWidth <= 768 || window.innerWidth / window.innerHeight < 0.82;
+    const mobile = archivePlayer ? false : window.innerWidth <= 768 || window.innerWidth / window.innerHeight < 0.82;
 
     if (mobile) {
         // スマホは16:9全体表示ではなく、中央を縦長寄りに切り取る。
