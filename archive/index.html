@@ -230,6 +230,22 @@ header #soundSwitch{background:transparent;color:#ccc;border:1px solid #555;font
 .touch-grip{background:repeating-linear-gradient(135deg,transparent 0 2px,#777 2px 3px) right 4px bottom 4px/11px 11px no-repeat}
 .song-display{background:#333;color:#e6e6e6}
 .song-select{background:#eee;color:#333;border:1px solid #aaa}
+
+/* A single, full-colour case network, with clipped evidence photographs. */
+#expandedDesk .case-network{display:block;padding:4px;margin:10px 8px 16px;overflow:visible;background:#e6e5e1;border:1px solid #aaa}
+#expandedDesk .case-stage{position:relative;overflow:visible;min-height:400px}
+#expandedDesk .case-network :is(.case-person,.case-event){position:absolute;transform:translate(-50%,-50%) rotate(-2deg);margin:0;z-index:2}
+#expandedDesk .case-network .case-main{transform:translate(-50%,-50%) rotate(2deg)}
+#expandedDesk .case-network .case-origin{transform:translate(-50%,-50%);z-index:4}
+#expandedDesk .case-network .case-network-person:nth-of-type(even){transform:translate(-50%,-50%) rotate(3deg)}
+#expandedDesk .case-network .case-photo img{filter:none;object-fit:contain}
+#expandedDesk .case-network .case-main .case-photo img{object-fit:cover}
+#expandedDesk .case-network .case-main:before{display:none}
+#expandedDesk .case-network .case-clip{position:absolute;top:-12px;left:17%;width:12px;height:35px;border:2px solid #777;border-radius:8px;transform:rotate(-12deg);z-index:5;box-shadow:1px 1px 1px #0003;pointer-events:none}
+#expandedDesk .case-network .case-clip:after{content:'';position:absolute;inset:3px 2px 5px;border:1px solid #999;border-radius:6px}
+#expandedDesk .case-network .case-network-label{position:absolute;transform:translate(-50%,-50%) rotate(-2deg);max-width:42%;z-index:5}
+#expandedDesk .case-network .case-shared-thread{stroke:#9b5555;stroke-width:.8;opacity:.75}
+#expandedDesk .case-network .case-threads{overflow:visible}
 </style>
 <header lang="en"><h1>SARSLAND / ARCHIVE</h1><button id="refresh">REFRESH</button><button id="grid" aria-pressed="true">GRID</button><button id="browse">BROWSE</button><button id="scatter">SCATTER</button><button id="stack">STACK</button><button type="button" id="soundSwitch">SOUND ON</button><a href="../">TOUCH</a></header><p id="status" role="status"></p><main id="desk" class="grid"></main><nav id="browseControls" hidden><button id="prev">← PREV</button><input id="pageNumber" type="number" min="1" aria-label="File number"><span id="pageTotal"></span><button id="next">NEXT →</button></nav><footer id="credits" lang="en">Call of Cthulhu is copyright ©1981, 2015, 2019 by Chaosium Inc. ;all rights reserved. Arranged by Arclight Inc. Call of Cthulhu is a registered trademark of Chaosium Inc. PUBLISHED BY KADOKAWA CORPORATION　<span lang="ja">「クトゥルフ神話TRPG」</span></footer>
 <script>
@@ -638,24 +654,37 @@ function attachProfileIndex(host,card,record,reportData,character){
   }
   function paperCard(parent,name,url,src,person,meta){const item=el('div',null,parent,person?'case-person':'case-event');photo(item,src,name,person);const cap=el('div',null,item,'case-name');if(url)link(cap,name,url);else el('span',name,cap);if(meta)el('small',meta,item);return item}
   const self=reports.flatMap(r=>r.participants||[]).find(p=>p.id===reportData?.selfId||p.characterId===card.dataset.characterId);
-  const addBoard=(r,people)=>{
-   const board=el('section',null,body,'case-board');
-   const origin=paperCard(board,own,self?.url,self?.image,true,'FILE '+card.dataset.characterId);origin.classList.add('case-origin');
-   if(r){const center=paperCard(board,r.name,r.url,r.images?.[0],false,r.date||'');center.classList.add('case-main');const thread=el('div',null,board,'case-event-thread');el('span','参加卓',thread,'case-edge-label');}
-   else board.classList.add('case-no-event');
-   const nodes=el('div',null,board,'case-people');const seen=new Set();
-   for(const p of people){const key=p.id||p.name;if(!key||seen.has(key)||p.id===reportData?.selfId||p.characterId===card.dataset.characterId)continue;seen.add(key);
-    const branch=el('div',null,nodes,'case-branch');const edge=el('div',null,branch,'case-edge');if(p.relationship)el('span',p.relationship,edge,'case-edge-label');else if(p.role!=='RELATED')el('span','同卓',edge,'case-edge-label');paperCard(branch,p.name,p.url,p.image,true,'');
-   }
-   if(!seen.size)el('small','関係者の記録なし',nodes);
-   if(r){const meta=el('div',null,board,'case-meta');const kp=(r.participants||[]).filter(p=>p.role==='KEEPER').map(p=>p.name).join(' / '),pl=(r.participants||[]).filter(p=>p.role==='PLAYER').map(p=>p.name).join(' / ');if(kp)el('div','KP  '+kp,meta);if(pl)el('div','PL  '+pl,meta)}
-   // Route threads from the central character to each branch, using actual layout coordinates.
-   const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.classList.add('case-threads');svg.setAttribute('aria-hidden','true');board.prepend(svg);
-   const redraw=()=>{if(!board.isConnected)return;const b=board.getBoundingClientRect(),o=origin.getBoundingClientRect();if(!b.width||!b.height)return;svg.setAttribute('viewBox','0 0 '+b.width+' '+b.height);svg.replaceChildren();const line=(x1,y1,x2,y2)=>{const l=document.createElementNS(svg.namespaceURI,'line');l.setAttribute('x1',x1);l.setAttribute('y1',y1);l.setAttribute('x2',x2);l.setAttribute('y2',y2);svg.append(l)};const ox=o.left+o.width/2-b.left,oy=o.bottom-b.top;for(const branch of nodes.querySelectorAll('.case-branch')){const e=branch.querySelector('.case-edge').getBoundingClientRect();const n=branch.querySelector('.case-person').getBoundingClientRect();line(ox,oy,e.left+e.width/2-b.left,e.top+e.height/2-b.top);line(e.left+e.width/2-b.left,e.top+e.height/2-b.top,n.left+n.width/2-b.left,n.top-b.top)}};
-   const ro=new ResizeObserver(redraw);ro.observe(board);ro.observe(origin);ro.observe(nodes);board._threadCleanup=()=>ro.disconnect();requestAnimationFrame(redraw);
+  const board=el('section',null,body,'case-board case-network'),stage=el('div',null,board,'case-stage');
+  const origin=paperCard(stage,own,self?.url,'',true,'FILE '+card.dataset.characterId);origin.classList.add('case-origin');
+  const standing=card.querySelector('[data-layout-key="figure"] img');
+  if(standing?.src){const frame=origin.querySelector('.case-photo');frame.replaceChildren();const img=el('img',null,frame);img.src=standing.src;img.alt=own}
+  else if(self?.image){const frame=origin.querySelector('.case-photo');frame.replaceChildren();const img=el('img',null,frame);img.src=self.image;img.alt=own}
+  const events=[],persons=new Map(),edges=[];
+  function addPerson(p,event){if(!p.name||p.id===reportData?.selfId||p.characterId===card.dataset.characterId)return;const key=p.id||p.name;let node=persons.get(key);if(!node){node={...p,events:[],card:paperCard(stage,p.name,p.url,p.standingImage||p.image,true,'')};node.card.classList.add('case-network-person');persons.set(key,node)}if(p.relationship&&!node.relationship)node.relationship=p.relationship;if(event&&!node.events.includes(event))node.events.push(event)}
+  for(const r of reports){const item=paperCard(stage,r.name,r.url,r.images?.[0],false,r.date||'');item.classList.add('case-main');el('span',null,item,'case-clip');const event={r,card:item};events.push(event);for(const p of r.participants||[])if(/INVESTIGATOR|RELATED/.test(p.role))addPerson(p,event)}
+  for(const p of reportData?.relatedPeople||[])addPerson(p,null);
+  for(const event of events)edges.push({a:origin,b:event.card});
+  for(const p of persons.values()){edges.push({a:origin,b:p.card,label:p.relationship||'',relation:true});for(const event of p.events)edges.push({a:event.card,b:p.card,shared:true})}
+  const ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg');svg.classList.add('case-threads');svg.setAttribute('aria-hidden','true');stage.prepend(svg);
+  for(const edge of edges){edge.line=document.createElementNS(ns,'line');if(edge.shared)edge.line.classList.add('case-shared-thread');svg.append(edge.line);if(edge.label)edge.tag=el('div',edge.label,stage,'case-edge-label case-network-label')}
+  const layout=()=>{
+   if(!stage.isConnected||!stage.clientWidth)return;
+   const w=stage.clientWidth,cols=Math.max(1,Math.min(3,Math.floor(w/125))),pw=Math.min(112,Math.max(64,w*.22)),ew=Math.min(210,Math.max(110,w*.43));
+   const ec=Math.max(1,Math.min(cols,events.length)),pc=Math.max(1,Math.min(cols,persons.size));
+   const eh=ew*.625+38,ph=pw*1.25+34;
+   const topRows=Math.ceil(events.length/ec),bottomRows=Math.ceil(persons.size/pc);
+   const band=Math.max(topRows*(eh+22),bottomRows*(ph+48),ph+15);
+   const height=Math.max(400,2*band+ph+80),cy=height/2;stage.style.height=height+'px';
+   function place(node,x,y,width){node.style.width=width+'px';node.style.left=x+'px';node.style.top=y+'px'}
+   place(origin,w/2,cy,pw*1.12);
+   function arrange(items,ncols,step,above,width){for(let k=0;k<items.length;k++){const row=Math.floor(k/ncols),col=k%ncols,n=Math.min(ncols,items.length-row*ncols);const x=n===1?w/2:w*(col+.5)/n+(col===0?-5:col===n-1?5:0);const y=above?cy-ph*.62-40-eh/2-row*step:cy+ph*.62+52+ph/2+row*step;place(items[k],x,y,width)}}
+   arrange(events.map(e=>e.card),ec,eh+22,true,Math.min(ew,w/ec-12));
+   arrange(Array.from(persons.values(),p=>p.card),pc,ph+48,false,Math.min(pw,w/pc-12));
+   const b=stage.getBoundingClientRect();svg.setAttribute('viewBox','0 0 '+b.width+' '+b.height);
+   const center=node=>{const r=node.getBoundingClientRect();return [r.left+r.width/2-b.left,r.top+r.height/2-b.top]};
+   for(const edge of edges){const [x1,y1]=center(edge.a),[x2,y2]=center(edge.b);edge.line.setAttribute('x1',x1);edge.line.setAttribute('y1',y1);edge.line.setAttribute('x2',x2);edge.line.setAttribute('y2',y2);if(edge.tag){edge.tag.style.left=((x1+x2)/2)+'px';edge.tag.style.top=((y1+y2)/2)+'px'}}
   };
-  for(const r of reports)addBoard(r,(r.participants||[]).filter(p=>/INVESTIGATOR|RELATED/.test(p.role)));
-  if(reportData?.relatedPeople?.length)addBoard(null,reportData.relatedPeople);
+  const ro=new ResizeObserver(layout);ro.observe(stage);board._threadCleanup=()=>ro.disconnect();requestAnimationFrame(layout);
  }
  function setTab(name){if(csDrag?.card===card)return;const on=name!=='File';if(on)card.classList.remove('cs-back');host.classList.toggle('profile-open',on);page.hidden=!on;for(const b of tabs.children)b.setAttribute('aria-pressed',String(b.textContent===name));if(!on)return;title.textContent=name.toUpperCase();nav.replaceChildren();for(const b of body.querySelectorAll('.case-board'))b._threadCleanup?.();body.replaceChildren();body.classList.remove('case-board-body');if(name==='Profile')renderProfile();else renderInvestigators();body.scrollTop=0}
  for(const name of definitions){const b=el('button',name,tabs);b.type='button';b.onclick=()=>setTab(name)}
