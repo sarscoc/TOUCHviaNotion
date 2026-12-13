@@ -14,239 +14,593 @@
     "skills": [
       {
         "name": "回避",
-        "value": 55
+        "category": "TB",
+        "value": 55,
+        "initial": "28",
+        "occupation": "",
+        "interest": "27",
+        "growth": "",
+        "other": ""
       },
       {
         "name": "キック",
-        "value": 65
+        "category": "TB",
+        "value": 65,
+        "initial": "25",
+        "occupation": "",
+        "interest": "40",
+        "growth": "",
+        "other": ""
       },
       {
         "name": "組みつき",
-        "value": 25
+        "category": "TB",
+        "value": 25,
+        "initial": "25",
+        "occupation": "",
+        "interest": "",
+        "growth": "",
+        "other": ""
       },
       {
         "name": "こぶし",
-        "value": 50
+        "category": "TB",
+        "value": 50,
+        "initial": "50",
+        "occupation": "",
+        "interest": "",
+        "growth": "",
+        "other": ""
       },
       {
         "name": "頭突き",
-        "value": 10
+        "category": "TB",
+        "value": 10,
+        "initial": "10",
+        "occupation": "",
+        "interest": "",
+        "growth": "",
+        "other": ""
       },
       {
         "name": "投擲",
-        "value": 57
+        "category": "TB",
+        "value": 57,
+        "initial": "25",
+        "occupation": "",
+        "interest": "",
+        "growth": "32",
+        "other": ""
       },
       {
         "name": "マーシャルアーツ",
-        "value": 1
+        "category": "TB",
+        "value": 1,
+        "initial": "1",
+        "occupation": "",
+        "interest": "",
+        "growth": "",
+        "other": ""
       },
       {
         "name": "拳銃",
-        "value": 20
+        "category": "TB",
+        "value": 20,
+        "initial": "20",
+        "occupation": "",
+        "interest": "",
+        "growth": "",
+        "other": ""
       },
       {
         "name": "サブマシンガン",
-        "value": 15
+        "category": "TB",
+        "value": 15,
+        "initial": "15",
+        "occupation": "",
+        "interest": "",
+        "growth": "",
+        "other": ""
       },
       {
         "name": "ショットガン",
-        "value": 30
+        "category": "TB",
+        "value": 30,
+        "initial": "30",
+        "occupation": "",
+        "interest": "",
+        "growth": "",
+        "other": ""
       },
       {
         "name": "マシンガン",
-        "value": 15
+        "category": "TB",
+        "value": 15,
+        "initial": "15",
+        "occupation": "",
+        "interest": "",
+        "growth": "",
+        "other": ""
       },
       {
         "name": "ライフル",
-        "value": 50
+        "category": "TB",
+        "value": 50,
+        "initial": "25",
+        "occupation": "",
+        "interest": "",
+        "growth": "25",
+        "other": ""
       },
       {
         "name": "応急手当",
-        "value": 60
+        "category": "TF",
+        "value": 60,
+        "initial": "30",
+        "occupation": "",
+        "interest": "30",
+        "growth": "",
+        "other": ""
       },
       {
         "name": "鍵開け",
-        "value": 1
+        "category": "TF",
+        "value": 1,
+        "initial": "1",
+        "occupation": "",
+        "interest": "",
+        "growth": "",
+        "other": ""
       },
       {
         "name": "隠す",
-        "value": 15
+        "category": "TF",
+        "value": 15,
+        "initial": "15",
+        "occupation": "",
+        "interest": "",
+        "growth": "",
+        "other": ""
       },
       {
         "name": "隠れる",
-        "value": 10
+        "category": "TF",
+        "value": 10,
+        "initial": "10",
+        "occupation": "",
+        "interest": "",
+        "growth": "",
+        "other": ""
       },
       {
         "name": "聞き耳",
-        "value": 63
+        "category": "TF",
+        "value": 63,
+        "initial": "25",
+        "occupation": "20",
+        "interest": "10",
+        "growth": "8",
+        "other": ""
       },
       {
         "name": "忍び歩き",
-        "value": 10
+        "category": "TF",
+        "value": 10,
+        "initial": "10",
+        "occupation": "",
+        "interest": "",
+        "growth": "",
+        "other": ""
       },
       {
         "name": "写真術",
-        "value": 10
+        "category": "TF",
+        "value": 10,
+        "initial": "10",
+        "occupation": "",
+        "interest": "",
+        "growth": "",
+        "other": ""
       },
       {
         "name": "精神分析",
-        "value": 66
+        "category": "TF",
+        "value": 66,
+        "initial": "1",
+        "occupation": "",
+        "interest": "60",
+        "growth": "5",
+        "other": ""
       },
       {
         "name": "追跡",
-        "value": 10
+        "category": "TF",
+        "value": 10,
+        "initial": "10",
+        "occupation": "",
+        "interest": "",
+        "growth": "",
+        "other": ""
       },
       {
         "name": "登攀",
-        "value": 40
+        "category": "TF",
+        "value": 40,
+        "initial": "40",
+        "occupation": "",
+        "interest": "",
+        "growth": "",
+        "other": ""
       },
       {
         "name": "図書館",
-        "value": 75
+        "category": "TF",
+        "value": 75,
+        "initial": "25",
+        "occupation": "50",
+        "interest": "",
+        "growth": "",
+        "other": ""
       },
       {
         "name": "目星",
-        "value": 64
+        "category": "TF",
+        "value": 64,
+        "initial": "25",
+        "occupation": "30",
+        "interest": "",
+        "growth": "9",
+        "other": ""
       },
       {
         "name": "運転",
-        "value": 27
+        "category": "TA",
+        "value": 27,
+        "initial": "20",
+        "occupation": "",
+        "interest": "",
+        "growth": "7",
+        "other": ""
       },
       {
         "name": "機械修理",
-        "value": 20
+        "category": "TA",
+        "value": 20,
+        "initial": "20",
+        "occupation": "",
+        "interest": "",
+        "growth": "",
+        "other": ""
       },
       {
         "name": "重機械操作",
-        "value": 1
+        "category": "TA",
+        "value": 1,
+        "initial": "1",
+        "occupation": "",
+        "interest": "",
+        "growth": "",
+        "other": ""
       },
       {
         "name": "乗馬",
-        "value": 5
+        "category": "TA",
+        "value": 5,
+        "initial": "5",
+        "occupation": "",
+        "interest": "",
+        "growth": "",
+        "other": ""
       },
       {
         "name": "水泳",
-        "value": 25
+        "category": "TA",
+        "value": 25,
+        "initial": "25",
+        "occupation": "",
+        "interest": "",
+        "growth": "",
+        "other": ""
       },
       {
         "name": "制作",
-        "value": 5
+        "category": "TA",
+        "value": 5,
+        "initial": "5",
+        "occupation": "",
+        "interest": "",
+        "growth": "",
+        "other": ""
       },
       {
         "name": "操縦",
-        "value": 1
+        "category": "TA",
+        "value": 1,
+        "initial": "1",
+        "occupation": "",
+        "interest": "",
+        "growth": "",
+        "other": ""
       },
       {
         "name": "跳躍",
-        "value": 25
+        "category": "TA",
+        "value": 25,
+        "initial": "25",
+        "occupation": "",
+        "interest": "",
+        "growth": "",
+        "other": ""
       },
       {
         "name": "電気修理",
-        "value": 10
+        "category": "TA",
+        "value": 10,
+        "initial": "10",
+        "occupation": "",
+        "interest": "",
+        "growth": "",
+        "other": ""
       },
       {
         "name": "ナビゲート",
-        "value": 30
+        "category": "TA",
+        "value": 30,
+        "initial": "10",
+        "occupation": "20",
+        "interest": "",
+        "growth": "",
+        "other": ""
       },
       {
         "name": "変装",
-        "value": 1
+        "category": "TA",
+        "value": 1,
+        "initial": "1",
+        "occupation": "",
+        "interest": "",
+        "growth": "",
+        "other": ""
       },
       {
         "name": "言いくるめ",
-        "value": 5
+        "category": "TC",
+        "value": 5,
+        "initial": "5",
+        "occupation": "",
+        "interest": "",
+        "growth": "",
+        "other": ""
       },
       {
         "name": "信用",
-        "value": 75
+        "category": "TC",
+        "value": 75,
+        "initial": "15",
+        "occupation": "60",
+        "interest": "",
+        "growth": "",
+        "other": ""
       },
       {
         "name": "説得",
-        "value": 15
+        "category": "TC",
+        "value": 15,
+        "initial": "15",
+        "occupation": "",
+        "interest": "",
+        "growth": "",
+        "other": ""
       },
       {
         "name": "値切り",
-        "value": 5
+        "category": "TC",
+        "value": 5,
+        "initial": "5",
+        "occupation": "",
+        "interest": "",
+        "growth": "",
+        "other": ""
       },
       {
         "name": "母国語",
-        "value": 60
+        "category": "TC",
+        "value": 60,
+        "initial": "60",
+        "occupation": "",
+        "interest": "",
+        "growth": "",
+        "other": ""
       },
       {
         "name": "医学",
-        "value": 5
+        "category": "TK",
+        "value": 5,
+        "initial": "5",
+        "occupation": "",
+        "interest": "",
+        "growth": "",
+        "other": ""
       },
       {
         "name": "オカルト",
-        "value": 71
+        "category": "TK",
+        "value": 71,
+        "initial": "5",
+        "occupation": "40",
+        "interest": "",
+        "growth": "26",
+        "other": ""
       },
       {
         "name": "化学",
-        "value": 1
+        "category": "TK",
+        "value": 1,
+        "initial": "1",
+        "occupation": "",
+        "interest": "",
+        "growth": "",
+        "other": ""
       },
       {
         "name": "クトゥルフ神話",
-        "value": 3
+        "category": "TK",
+        "value": 3,
+        "initial": "0",
+        "occupation": "",
+        "interest": "",
+        "growth": "3",
+        "other": ""
       },
       {
         "name": "芸術",
-        "value": 5
+        "category": "TK",
+        "value": 5,
+        "initial": "5",
+        "occupation": "",
+        "interest": "",
+        "growth": "",
+        "other": ""
       },
       {
         "name": "経理",
-        "value": 10
+        "category": "TK",
+        "value": 10,
+        "initial": "10",
+        "occupation": "",
+        "interest": "",
+        "growth": "",
+        "other": ""
       },
       {
         "name": "考古学",
-        "value": 1
+        "category": "TK",
+        "value": 1,
+        "initial": "1",
+        "occupation": "",
+        "interest": "",
+        "growth": "",
+        "other": ""
       },
       {
         "name": "コンピューター",
-        "value": 1
+        "category": "TK",
+        "value": 1,
+        "initial": "1",
+        "occupation": "",
+        "interest": "",
+        "growth": "",
+        "other": ""
       },
       {
         "name": "心理学",
-        "value": 5
+        "category": "TK",
+        "value": 5,
+        "initial": "5",
+        "occupation": "",
+        "interest": "",
+        "growth": "",
+        "other": ""
       },
       {
         "name": "人類学",
-        "value": 1
+        "category": "TK",
+        "value": 1,
+        "initial": "1",
+        "occupation": "",
+        "interest": "",
+        "growth": "",
+        "other": ""
       },
       {
         "name": "生物学",
-        "value": 24
+        "category": "TK",
+        "value": 24,
+        "initial": "1",
+        "occupation": "10",
+        "interest": "13",
+        "growth": "",
+        "other": ""
       },
       {
         "name": "地質学",
-        "value": 1
+        "category": "TK",
+        "value": 1,
+        "initial": "1",
+        "occupation": "",
+        "interest": "",
+        "growth": "",
+        "other": ""
       },
       {
         "name": "電子工学",
-        "value": 1
+        "category": "TK",
+        "value": 1,
+        "initial": "1",
+        "occupation": "",
+        "interest": "",
+        "growth": "",
+        "other": ""
       },
       {
         "name": "天文学",
-        "value": 1
+        "category": "TK",
+        "value": 1,
+        "initial": "1",
+        "occupation": "",
+        "interest": "",
+        "growth": "",
+        "other": ""
       },
       {
         "name": "博物学",
-        "value": 10
+        "category": "TK",
+        "value": 10,
+        "initial": "10",
+        "occupation": "",
+        "interest": "",
+        "growth": "",
+        "other": ""
       },
       {
         "name": "物理学",
-        "value": 1
+        "category": "TK",
+        "value": 1,
+        "initial": "1",
+        "occupation": "",
+        "interest": "",
+        "growth": "",
+        "other": ""
       },
       {
         "name": "法律",
-        "value": 5
+        "category": "TK",
+        "value": 5,
+        "initial": "5",
+        "occupation": "",
+        "interest": "",
+        "growth": "",
+        "other": ""
       },
       {
         "name": "薬学",
-        "value": 1
+        "category": "TK",
+        "value": 1,
+        "initial": "1",
+        "occupation": "",
+        "interest": "",
+        "growth": "",
+        "other": ""
       },
       {
         "name": "歴史",
-        "value": 30
+        "category": "TK",
+        "value": 30,
+        "initial": "20",
+        "occupation": "10",
+        "interest": "",
+        "growth": "",
+        "other": ""
       }
     ],
     "profile": {
@@ -276,239 +630,593 @@
     "skills": [
       {
         "name": "回避",
-        "value": 60
+        "category": "TB",
+        "value": 60,
+        "initial": "30",
+        "occupation": "",
+        "interest": "30",
+        "growth": "",
+        "other": ""
       },
       {
         "name": "キック",
-        "value": 25
+        "category": "TB",
+        "value": 25,
+        "initial": "25",
+        "occupation": "",
+        "interest": "",
+        "growth": "",
+        "other": ""
       },
       {
         "name": "組みつき",
-        "value": 25
+        "category": "TB",
+        "value": 25,
+        "initial": "25",
+        "occupation": "",
+        "interest": "",
+        "growth": "",
+        "other": ""
       },
       {
         "name": "こぶし",
-        "value": 50
+        "category": "TB",
+        "value": 50,
+        "initial": "50",
+        "occupation": "",
+        "interest": "",
+        "growth": "",
+        "other": ""
       },
       {
         "name": "頭突き",
-        "value": 10
+        "category": "TB",
+        "value": 10,
+        "initial": "10",
+        "occupation": "",
+        "interest": "",
+        "growth": "",
+        "other": ""
       },
       {
         "name": "投擲",
-        "value": 25
+        "category": "TB",
+        "value": 25,
+        "initial": "25",
+        "occupation": "",
+        "interest": "",
+        "growth": "",
+        "other": ""
       },
       {
         "name": "マーシャルアーツ",
-        "value": 1
+        "category": "TB",
+        "value": 1,
+        "initial": "1",
+        "occupation": "",
+        "interest": "",
+        "growth": "",
+        "other": ""
       },
       {
         "name": "拳銃",
-        "value": 20
+        "category": "TB",
+        "value": 20,
+        "initial": "20",
+        "occupation": "",
+        "interest": "",
+        "growth": "",
+        "other": ""
       },
       {
         "name": "サブマシンガン",
-        "value": 15
+        "category": "TB",
+        "value": 15,
+        "initial": "15",
+        "occupation": "",
+        "interest": "",
+        "growth": "",
+        "other": ""
       },
       {
         "name": "ショットガン",
-        "value": 30
+        "category": "TB",
+        "value": 30,
+        "initial": "30",
+        "occupation": "",
+        "interest": "",
+        "growth": "",
+        "other": ""
       },
       {
         "name": "マシンガン",
-        "value": 15
+        "category": "TB",
+        "value": 15,
+        "initial": "15",
+        "occupation": "",
+        "interest": "",
+        "growth": "",
+        "other": ""
       },
       {
         "name": "ライフル",
-        "value": 25
+        "category": "TB",
+        "value": 25,
+        "initial": "25",
+        "occupation": "",
+        "interest": "",
+        "growth": "",
+        "other": ""
       },
       {
         "name": "応急手当",
-        "value": 30
+        "category": "TF",
+        "value": 30,
+        "initial": "30",
+        "occupation": "",
+        "interest": "",
+        "growth": "",
+        "other": ""
       },
       {
         "name": "鍵開け",
-        "value": 1
+        "category": "TF",
+        "value": 1,
+        "initial": "1",
+        "occupation": "",
+        "interest": "",
+        "growth": "",
+        "other": ""
       },
       {
         "name": "隠す",
-        "value": 15
+        "category": "TF",
+        "value": 15,
+        "initial": "15",
+        "occupation": "",
+        "interest": "",
+        "growth": "",
+        "other": ""
       },
       {
         "name": "隠れる",
-        "value": 70
+        "category": "TF",
+        "value": 70,
+        "initial": "10",
+        "occupation": "40",
+        "interest": "",
+        "growth": "",
+        "other": "20"
       },
       {
         "name": "聞き耳",
-        "value": 50
+        "category": "TF",
+        "value": 50,
+        "initial": "25",
+        "occupation": "25",
+        "interest": "",
+        "growth": "",
+        "other": ""
       },
       {
         "name": "忍び歩き",
-        "value": 40
+        "category": "TF",
+        "value": 40,
+        "initial": "10",
+        "occupation": "10",
+        "interest": "",
+        "growth": "",
+        "other": "20"
       },
       {
         "name": "写真術",
-        "value": 10
+        "category": "TF",
+        "value": 10,
+        "initial": "10",
+        "occupation": "",
+        "interest": "",
+        "growth": "",
+        "other": ""
       },
       {
         "name": "精神分析",
-        "value": 31
+        "category": "TF",
+        "value": 31,
+        "initial": "1",
+        "occupation": "30",
+        "interest": "",
+        "growth": "",
+        "other": ""
       },
       {
         "name": "追跡",
-        "value": 10
+        "category": "TF",
+        "value": 10,
+        "initial": "10",
+        "occupation": "",
+        "interest": "",
+        "growth": "",
+        "other": ""
       },
       {
         "name": "登攀",
-        "value": 40
+        "category": "TF",
+        "value": 40,
+        "initial": "40",
+        "occupation": "",
+        "interest": "",
+        "growth": "",
+        "other": ""
       },
       {
         "name": "図書館",
-        "value": 45
+        "category": "TF",
+        "value": 45,
+        "initial": "25",
+        "occupation": "20",
+        "interest": "",
+        "growth": "",
+        "other": ""
       },
       {
         "name": "目星",
-        "value": 65
+        "category": "TF",
+        "value": 65,
+        "initial": "25",
+        "occupation": "40",
+        "interest": "",
+        "growth": "",
+        "other": ""
       },
       {
         "name": "運転",
-        "value": 20
+        "category": "TA",
+        "value": 20,
+        "initial": "20",
+        "occupation": "",
+        "interest": "",
+        "growth": "",
+        "other": ""
       },
       {
         "name": "機械修理",
-        "value": 20
+        "category": "TA",
+        "value": 20,
+        "initial": "20",
+        "occupation": "",
+        "interest": "",
+        "growth": "",
+        "other": ""
       },
       {
         "name": "重機械操作",
-        "value": 1
+        "category": "TA",
+        "value": 1,
+        "initial": "1",
+        "occupation": "",
+        "interest": "",
+        "growth": "",
+        "other": ""
       },
       {
         "name": "乗馬",
-        "value": 5
+        "category": "TA",
+        "value": 5,
+        "initial": "5",
+        "occupation": "",
+        "interest": "",
+        "growth": "",
+        "other": ""
       },
       {
         "name": "水泳",
-        "value": 25
+        "category": "TA",
+        "value": 25,
+        "initial": "25",
+        "occupation": "",
+        "interest": "",
+        "growth": "",
+        "other": ""
       },
       {
         "name": "制作",
-        "value": 55
+        "category": "TA",
+        "value": 55,
+        "initial": "5",
+        "occupation": "",
+        "interest": "",
+        "growth": "",
+        "other": "50"
       },
       {
         "name": "操縦",
-        "value": 1
+        "category": "TA",
+        "value": 1,
+        "initial": "1",
+        "occupation": "",
+        "interest": "",
+        "growth": "",
+        "other": ""
       },
       {
         "name": "跳躍",
-        "value": 25
+        "category": "TA",
+        "value": 25,
+        "initial": "25",
+        "occupation": "",
+        "interest": "",
+        "growth": "",
+        "other": ""
       },
       {
         "name": "電気修理",
-        "value": 10
+        "category": "TA",
+        "value": 10,
+        "initial": "10",
+        "occupation": "",
+        "interest": "",
+        "growth": "",
+        "other": ""
       },
       {
         "name": "ナビゲート",
-        "value": 10
+        "category": "TA",
+        "value": 10,
+        "initial": "10",
+        "occupation": "",
+        "interest": "",
+        "growth": "",
+        "other": ""
       },
       {
         "name": "変装",
-        "value": 1
+        "category": "TA",
+        "value": 1,
+        "initial": "1",
+        "occupation": "",
+        "interest": "",
+        "growth": "",
+        "other": ""
       },
       {
         "name": "言いくるめ",
-        "value": 5
+        "category": "TC",
+        "value": 5,
+        "initial": "5",
+        "occupation": "",
+        "interest": "",
+        "growth": "",
+        "other": ""
       },
       {
         "name": "信用",
-        "value": 45
+        "category": "TC",
+        "value": 45,
+        "initial": "15",
+        "occupation": "30",
+        "interest": "",
+        "growth": "",
+        "other": ""
       },
       {
         "name": "説得",
-        "value": 15
+        "category": "TC",
+        "value": 15,
+        "initial": "15",
+        "occupation": "",
+        "interest": "",
+        "growth": "",
+        "other": ""
       },
       {
         "name": "値切り",
-        "value": 5
+        "category": "TC",
+        "value": 5,
+        "initial": "5",
+        "occupation": "",
+        "interest": "",
+        "growth": "",
+        "other": ""
       },
       {
         "name": "母国語",
-        "value": 55
+        "category": "TC",
+        "value": 55,
+        "initial": "55",
+        "occupation": "",
+        "interest": "",
+        "growth": "",
+        "other": ""
       },
       {
         "name": "医学",
-        "value": 5
+        "category": "TK",
+        "value": 5,
+        "initial": "5",
+        "occupation": "",
+        "interest": "",
+        "growth": "",
+        "other": ""
       },
       {
         "name": "オカルト",
-        "value": 5
+        "category": "TK",
+        "value": 5,
+        "initial": "5",
+        "occupation": "",
+        "interest": "",
+        "growth": "",
+        "other": ""
       },
       {
         "name": "化学",
-        "value": 21
+        "category": "TK",
+        "value": 21,
+        "initial": "1",
+        "occupation": "",
+        "interest": "20",
+        "growth": "",
+        "other": ""
       },
       {
         "name": "クトゥルフ神話",
-        "value": 0
+        "category": "TK",
+        "value": 0,
+        "initial": "0",
+        "occupation": "",
+        "interest": "",
+        "growth": "",
+        "other": ""
       },
       {
         "name": "芸術",
-        "value": 5
+        "category": "TK",
+        "value": 5,
+        "initial": "5",
+        "occupation": "",
+        "interest": "",
+        "growth": "",
+        "other": ""
       },
       {
         "name": "経理",
-        "value": 10
+        "category": "TK",
+        "value": 10,
+        "initial": "10",
+        "occupation": "",
+        "interest": "",
+        "growth": "",
+        "other": ""
       },
       {
         "name": "考古学",
-        "value": 1
+        "category": "TK",
+        "value": 1,
+        "initial": "1",
+        "occupation": "",
+        "interest": "",
+        "growth": "",
+        "other": ""
       },
       {
         "name": "コンピューター",
-        "value": 1
+        "category": "TK",
+        "value": 1,
+        "initial": "1",
+        "occupation": "",
+        "interest": "",
+        "growth": "",
+        "other": ""
       },
       {
         "name": "心理学",
-        "value": 5
+        "category": "TK",
+        "value": 5,
+        "initial": "5",
+        "occupation": "",
+        "interest": "",
+        "growth": "",
+        "other": ""
       },
       {
         "name": "人類学",
-        "value": 1
+        "category": "TK",
+        "value": 1,
+        "initial": "1",
+        "occupation": "",
+        "interest": "",
+        "growth": "",
+        "other": ""
       },
       {
         "name": "生物学",
-        "value": 36
+        "category": "TK",
+        "value": 36,
+        "initial": "1",
+        "occupation": "25",
+        "interest": "10",
+        "growth": "",
+        "other": ""
       },
       {
         "name": "地質学",
-        "value": 1
+        "category": "TK",
+        "value": 1,
+        "initial": "1",
+        "occupation": "",
+        "interest": "",
+        "growth": "",
+        "other": ""
       },
       {
         "name": "電子工学",
-        "value": 1
+        "category": "TK",
+        "value": 1,
+        "initial": "1",
+        "occupation": "",
+        "interest": "",
+        "growth": "",
+        "other": ""
       },
       {
         "name": "天文学",
-        "value": 1
+        "category": "TK",
+        "value": 1,
+        "initial": "1",
+        "occupation": "",
+        "interest": "",
+        "growth": "",
+        "other": ""
       },
       {
         "name": "博物学",
-        "value": 10
+        "category": "TK",
+        "value": 10,
+        "initial": "10",
+        "occupation": "",
+        "interest": "",
+        "growth": "",
+        "other": ""
       },
       {
         "name": "物理学",
-        "value": 1
+        "category": "TK",
+        "value": 1,
+        "initial": "1",
+        "occupation": "",
+        "interest": "",
+        "growth": "",
+        "other": ""
       },
       {
         "name": "法律",
-        "value": 5
+        "category": "TK",
+        "value": 5,
+        "initial": "5",
+        "occupation": "",
+        "interest": "",
+        "growth": "",
+        "other": ""
       },
       {
         "name": "薬学",
-        "value": 1
+        "category": "TK",
+        "value": 1,
+        "initial": "1",
+        "occupation": "",
+        "interest": "",
+        "growth": "",
+        "other": ""
       },
       {
         "name": "歴史",
-        "value": 20
+        "category": "TK",
+        "value": 20,
+        "initial": "20",
+        "occupation": "",
+        "interest": "",
+        "growth": "",
+        "other": ""
       }
     ],
     "profile": {
