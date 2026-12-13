@@ -1,9 +1,6 @@
 @font-face{font-family:"Special Elite";src:url("fonts/SpecialElite.ttf") format("truetype");font-display:swap;unicode-range:U+0000-024F,U+2000-206F}
 @font-face{font-family:"Hannari Mincho";src:url("fonts/HannariMincho-Regular.otf") format("opentype");font-display:swap}
 :root{--record-entry:"Special Elite","Hannari Mincho","Yu Mincho",serif}
-body .archive-front :is(.entry-text,.af-note,.af-stamp,.af-file),
-body .paper .cs-content :is(.cs-file-id,.cs-derived strong,.cs-vital strong,.cs-era,.cs-english-name,.cs-trait,.cs-description,.cs-weapon-box h3,.cs-columns>div:last-child>h3,.entry-text),
-body .paper .cs-content .cs-ability-row table tr:not(.cs-head) td:not(:first-child),
-body .paper .cs-content .cs-skill-list tr:not(.cs-head):not(.cs-category) td{
+body .archive-front :is(.entry-text,.af-note,.af-stamp,.af-file){
  font-family:var(--record-entry)!important;font-weight:400!important
 }
