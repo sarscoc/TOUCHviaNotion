@@ -1,0 +1,27 @@
+import {readFile,writeFile,mkdir} from 'node:fs/promises';
+const token=process.env.NOTION_TOKEN;if(!token)throw Error('NOTION_TOKEN missing');
+const read=async p=>JSON.parse(await readFile(p,'utf8'));
+const canon=s=>String(s||'').replaceAll('-','').toLowerCase();
+const title=p=>Object.values(p.properties||{}).find(v=>v.type==='title')?.title?.map(v=>v.plain_text??v.text?.content??'').join('')||'';
+let last=0;
+async function notion(path){for(let i=0;i<5;i++){await new Promise(r=>setTimeout(r,Math.max(0,360-(Date.now()-last))));last=Date.now();const r=await fetch('https://api.notion.com/v1'+path,{headers:{Authorization:'Bearer '+token,'Notion-Version':'2026-03-11'},signal:AbortSignal.timeout(20000)});if(r.status===429){await new Promise(r=>setTimeout(r,1000*(Number(r.headers.get('retry-after'))||3)));continue}if(!r.ok)throw Error('Notion '+r.status+' '+path);return r.json()}throw Error('Notion rate limit')}
+const cache=new Map();async function page(id){const k=canon(id);if(!cache.has(k))cache.set(k,notion('/pages/'+id));return cache.get(k)}
+async function all(path){let cursor,out=[];do{const v=await notion(path+(path.includes('?')?'&':'?')+'page_size=100'+(cursor?'&start_cursor='+encodeURIComponent(cursor):''));out.push(...(v.results||[]));cursor=v.has_more?v.next_cursor:null}while(cursor);return out}
+async function ids(p,v){if(v?.type!=='relation')return [];return v.has_more?(await all('/pages/'+p.id+'/properties/'+encodeURIComponent(v.id))).map(x=>x.relation?.id).filter(Boolean):(v.relation||[]).map(x=>x.id)}
+const safeUrl=u=>{try{const x=new URL(u);return x.protocol==='https:'?x.href:''}catch{return ''}};
+const fileUrl=f=>safeUrl(f?.[f.type]?.url);
+const imageDir='archive/report-images';await mkdir(imageDir,{recursive:true});
+async function saveImage(f,id,index){const url=fileUrl(f);if(!url)return null;try{const r=await fetch(url,{signal:AbortSignal.timeout(20000)});if(!r.ok)return null;const type=(r.headers.get('content-type')||'').split(';')[0],ext={'image/png':'png','image/jpeg':'jpg','image/webp':'webp','image/gif':'gif','image/avif':'avif'}[type];if(!ext||Number(r.headers.get('content-length'))>15000000)return null;const b=Buffer.from(await r.arrayBuffer());if(b.length>15000000)return null;const name=canon(id)+'-'+index+'.'+ext;await writeFile(imageDir+'/'+name,b);return 'report-images/'+name}catch{return null}}
+const roles=[['ᴋᴇᴇᴘᴇʀ','KEEPER'],['ᴘʟᴀʏᴇʀ','PLAYER'],['ɪɴᴠᴇꜱᴛɪɢᴀᴛᴏʀ','INVESTIGATOR'],['ᴄᴏɪɴᴠᴇꜱᴛɪɢᴀᴛᴏʀꜱ','CO-INVESTIGATORS']];
+const roster={};for(const path of await read('characters/index.json'))try{const c=await read('characters/'+path);const id=canon(String(c.page||'').split(/[?#]/)[0].replace(/\/$/,'')).match(/[a-f0-9]{32}$/i)?.[0];if(id)roster[id]={id:String(c.id),name:c.name,image:c.menu?.icon?.image?'../characters/'+path.split('/').slice(0,-1).join('/')+'/'+c.menu.icon.image:c.image?'../characters/'+path.split('/').slice(0,-1).join('/')+'/'+c.image:''}}catch{}
+async function people(p,prop,role){const v=p.properties?.[prop];if(!v)return [];if(v.type==='relation'){const out=[];for(const id of await ids(p,v)){try{const q=await page(id),local=roster[canon(id)],name=title(q);if(name)out.push({id:canon(id),name,role,url:safeUrl(q.public_url||q.url),...(local?{characterId:local.id,image:local.image}:{})})}catch(e){console.warn('participant '+id+': '+e.message)}}return out}const x=v[v.type];const names=v.type==='rich_text'||v.type==='title'?[x.map(t=>t.plain_text).join('')]:v.type==='multi_select'||v.type==='people'?x.map(t=>t.name):v.type==='select'||v.type==='status'?[x?.name]:[];return names.filter(Boolean).map(name=>({name,role}))}
+const reports=new Map();async function report(id){const key=canon(id);if(reports.has(key))return reports.get(key);const p=await page(id),props=p.properties||{};const participants=[];for(const [prop,role] of roles)participants.push(...await people(p,prop,role));const date=props['ᴅᴀᴛᴇ']?.date||props['ᴅᴀᴛᴇ']?.formula?.date;const candidates=[];if(p.cover)candidates.push(p.cover);
+for(const v of Object.values(props))if(v.type==='files')candidates.push(...v.files);
+async function blocks(blockId,depth=0){if(depth>3||candidates.length>=12)return;for(const b of await all('/blocks/'+blockId+'/children')){if(b.type==='image')candidates.push(b.image);if(b.has_children&&['toggle','column_list','column','callout'].includes(b.type))await blocks(b.id,depth+1);if(candidates.length>=12)break}}
+try{await blocks(p.id)}catch(e){console.warn('report images '+id+': '+e.message)}
+const images=[];let n=0;for(const f of candidates.slice(0,12)){const img=await saveImage(f,p.id,n++);if(img)images.push(img)}
+const r={id:key,name:title(p),url:safeUrl(p.public_url||p.url),date:date?.start||'',images,participants};reports.set(key,r);return r}
+let old={};try{old=await read('archive/report-data.json')}catch{}let ok=0;
+for(const [id,c] of Object.entries(roster)){try{const p=await page(id),rel=Object.entries(p.properties||{}).find(([k,v])=>k.trim()==='継続卓'&&v.type==='relation')?.[1];if(!rel){console.warn('継続卓 not found: '+c.id);continue}const out=[];for(const rid of await ids(p,rel))out.push(await report(rid));old[c.id]={selfId:id,reports:out.filter(r=>r.name).sort((a,b)=>b.date.localeCompare(a.date))};ok++;console.log('FILE '+c.id+' reports '+out.length)}catch(e){console.warn(c.id+': '+e.message)}}
+if(!ok)throw Error('No report relations retrieved');
+await writeFile('archive/report-data.json',JSON.stringify(old,null,2)+'\n');
