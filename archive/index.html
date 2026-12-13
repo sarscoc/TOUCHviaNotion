@@ -426,6 +426,15 @@ header #soundSwitch{background:transparent;color:#ccc;border:1px solid #555;font
  #expandedDesk.browse{min-width:calc(var(--archive-base-width,520px) + 180px);min-height:calc(var(--archive-base-width,520px)*310/220 + 48px)}
  #expandedDesk.browse.report-open,#expandedDesk.browse.report-closing{min-width:calc(var(--archive-base-width,520px)*2 + 120px)}
 }
+
+/* Report is a physical board: cards may extend beyond its edges; no inner scrollbar. */
+#expandedDesk .report-sliding-paper .profile-body.case-board-body{overflow:visible!important;height:0!important;scrollbar-width:none;padding:0}
+#expandedDesk .report-sliding-paper .profile-body::-webkit-scrollbar{display:none}
+#expandedDesk .report-sliding-paper .case-network,#expandedDesk .report-sliding-paper .case-stage{overflow:visible!important;min-height:0}
+#expandedDesk .case-network .case-threads{z-index:0;pointer-events:none}
+#expandedDesk .case-network .case-threads path{stroke-linejoin:round;stroke-linecap:round;stroke-width:1}
+#expandedDesk .case-network .case-threads path.case-shared-thread{stroke-width:.9;opacity:.75}
+#expandedDesk .case-network :is(.case-person,.case-event):hover,#expandedDesk .case-network :is(.case-person,.case-event):focus-within{z-index:6}
 </style>
 <script>
 (()=>{function fitBase(){if(!matchMedia('(hover:hover) and (pointer:fine)').matches)return;const z=outerWidth>0&&innerWidth>0?outerWidth/innerWidth:1;const w=Math.max(220,Math.min((innerHeight*z-32)*220/310,innerWidth*z-210));document.documentElement.style.setProperty('--archive-base-width',w+'px')}fitBase();window.addEventListener('resize',fitBase)})();
@@ -896,7 +905,9 @@ function attachProfileIndex(host,card,record,reportData,character){
   else if(self?.image){const frame=origin.querySelector('.case-photo');frame.replaceChildren();const img=el('img',null,frame);img.src=self.image;img.alt=own}
   const events=[],persons=new Map(),edges=[];
   function addPerson(p,event){if(!p.name||p.id===reportData?.selfId||p.characterId===card.dataset.characterId)return;const key=p.id||p.name;let node=persons.get(key);if(!node){node={...p,events:[],card:paperCard(stage,p.name,p.url,p.standingImage||p.image,true,'',p)};node.card.classList.add('case-network-person');persons.set(key,node)}if(p.relationship&&!node.relationship)node.relationship=p.relationship;if(event&&!node.events.includes(event))node.events.push(event)}
-  for(const r of reports){const item=paperCard(stage,r.name,r.url,r.images?.[0],false,r.date||'',r);item.classList.add('case-main');el('span',null,item,'case-clip');const event={r,card:item};events.push(event);for(const p of r.participants||[])if(/INVESTIGATOR|RELATED/.test(p.role))addPerson(p,event)}
+  const dateKey=r=>{const t=Date.parse(r.date||'');return Number.isFinite(t)?t:Infinity};
+  const chronological=[...reports].sort((a,b)=>dateKey(a)-dateKey(b));
+  for(const r of chronological){const item=paperCard(stage,r.name,r.url,r.images?.[0],false,r.date||'',r);item.classList.add('case-main');el('span',null,item,'case-clip');const event={r,card:item};events.push(event);for(const p of r.participants||[])if(/INVESTIGATOR|RELATED/.test(p.role))addPerson(p,event)}
   for(const p of reportData?.relatedPeople||[])addPerson(p,null);
   for(const event of events)edges.push({a:origin,b:event.card});
   for(const p of persons.values()){edges.push({a:origin,b:p.card,label:p.relationship||'',relation:true});for(const event of p.events)edges.push({a:event.card,b:p.card,shared:true})}
@@ -904,33 +915,37 @@ function attachProfileIndex(host,card,record,reportData,character){
   for(const edge of edges){edge.line=document.createElementNS(ns,'path');if(edge.shared)edge.line.classList.add('case-shared-thread');svg.append(edge.line);if(edge.label)edge.tag=el('div',edge.label,stage,'case-edge-label case-network-label')}
   const layout=()=>{
    if(!stage.isConnected||!stage.clientWidth)return;
-   const count=events.length+persons.size;page.classList.toggle('case-crowded',count>=9);const w=stage.clientWidth;
-   const pw=Math.max(48,Math.min(78,w*.18,w/(Math.sqrt(count+1)*2.1))),ew=Math.min(210,Math.max(100,w*.43));
+   const w=stage.clientWidth,available=Math.max(300,card.offsetHeight-82),n=events.length;
    const nodes=Array.from(persons.values()),left=nodes.filter((p,k)=>k%2===0),right=nodes.filter((p,k)=>k%2===1);
-   const eh=ew*.625+44,ph=pw*1.25+40,rows=Math.ceil(events.length/2);
-   const band=Math.max(125,rows*(eh+28),Math.max(left.length,right.length)*(ph+22)/2);
-   const height=Math.max(body.clientHeight-12,band*2+ph+40,350),cx=w/2,cy=height/2;stage.style.height=height+'px';
-   function place(node,x,y,width){node.style.width=width+'px';node.style.left=x+'px';node.style.top=y+'px'}
-   place(origin,cx,cy,pw*1.1);
-   events.forEach((e,k)=>{const above=k%2===0,row=Math.floor(k/2);place(e.card,cx,cy+(above?-1:1)*(ph*.55+eh*.5+23+row*(eh+28)),ew)});
-   for(const [side,items] of [[-1,left],[1,right]])items.forEach((p,k)=>{const related=p.events.map(e=>parseFloat(e.card.style.top));const preferred=related.length?related.reduce((a,b)=>a+b,0)/related.length:cy; p.preferred=preferred});
-   for(const [side,items] of [[-1,left],[1,right]]){items.sort((a,b)=>a.preferred-b.preferred);let last=ph/2-10;items.forEach((p,k)=>{const y=Math.min(height-ph/2-(items.length-1-k)*(ph+18),Math.max(last+ph+18,p.preferred));place(p.card,cx+side*(w/2-pw/2-14),y,pw);last=y})}
-   svg.setAttribute('viewBox','0 0 '+stage.clientWidth+' '+stage.clientHeight);
-   const cards=[origin,...events.map(e=>e.card),...nodes.map(p=>p.card)];
-   const rect=node=>{const x=node.offsetLeft,y=node.offsetTop,w=node.offsetWidth,h=node.offsetHeight;const matrix=new DOMMatrix(getComputedStyle(node).transform);const rx=(Math.abs(matrix.a)*w+Math.abs(matrix.c)*h)/2,ry=(Math.abs(matrix.b)*w+Math.abs(matrix.d)*h)/2;return {l:x-rx,r:x+rx,t:y-ry,b:y+ry,x,y}};
-   const boxes=new Map(cards.map(n=>[n,rect(n)]));
-   const port=(r,t)=>{const dx=t.x-r.x,dy=t.y-r.y,k=Math.min((r.r-r.l)/2/Math.max(.001,Math.abs(dx)),(r.b-r.t)/2/Math.max(.001,Math.abs(dy)));return [r.x+dx*k,r.y+dy*k]};
-   function hits(a,b,r){let lo=0,hi=1;for(const [p,q] of [[-(b[0]-a[0]),a[0]-r.l],[b[0]-a[0],r.r-a[0]],[-(b[1]-a[1]),a[1]-r.t],[b[1]-a[1],r.b-a[1]]]){if(Math.abs(p)<1e-8){if(q<0)return false}else{const v=q/p;if(p<0)lo=Math.max(lo,v);else hi=Math.min(hi,v);if(lo>hi)return false}}return true}
+   const pw=Math.max(42,Math.min(78,w*.18,w/(Math.sqrt(n+nodes.length+1)*2.1)));
+   const ew=Math.max(92,Math.min(210,w*.43,(available-90-Math.max(0,n-1)*8)/Math.max(1,n)/.85));
+   origin.style.width=(pw*1.1)+'px';for(const e of events)e.card.style.width=ew+'px';for(const p of nodes)p.card.style.width=pw+'px';
+   const oh=origin.offsetHeight||pw*1.5,heights=events.map(e=>e.card.offsetHeight||ew*.625+36);
+   const sideH=Math.max(pw*1.35+25,...nodes.map(p=>p.card.offsetHeight||0));
+   const centralH=heights.reduce((a,b)=>a+b,0)+oh+Math.max(0,n)*12;
+   const height=Math.max(available,centralH+20,Math.max(left.length,right.length)*(sideH-6)+20);
+   stage.style.height=height+'px';
+   const cx=w/2;
+   function place(node,x,y){node.style.left=x+'px';node.style.top=y+'px'}
+   let y=(height-centralH)/2,cy=height/2;
+   const originAfter=Math.ceil(n/2);
+   for(let j=0;j<=n;j++){
+    if(j===originAfter){cy=y+oh/2;place(origin,cx,cy);y+=oh+12}
+    if(j<n){place(events[j].card,cx+(j%2===0?-1:1)*w*.025,y+heights[j]/2);y+=heights[j]+12}
+   }
+   for(const [side,items] of [[-1,left],[1,right]]){
+    for(const p of items){const ys=p.events.map(e=>parseFloat(e.card.style.top));p.preferred=ys.length?ys.reduce((a,b)=>a+b,0)/ys.length:cy}
+    items.sort((a,b)=>a.preferred-b.preferred);
+    let last=-Infinity;const spacing=sideH-6,half=sideH/2;
+    items.forEach((p,k)=>{const lo=Math.max(half,last+spacing),hi=height-half-(items.length-1-k)*spacing;const py=Math.min(hi,Math.max(lo,p.preferred));place(p.card,cx+side*(w/2-pw/2+Math.min(14,w*.025)),py);last=py})
+   }
+   svg.setAttribute('viewBox','0 0 '+w+' '+height);
+   const rect=node=>({x:parseFloat(node.style.left),y:parseFloat(node.style.top),w:node.offsetWidth,h:node.offsetHeight});
+   const port=(a,b)=>{const dx=b.x-a.x,dy=b.y-a.y,k=Math.min(a.w/2/Math.max(.001,Math.abs(dx)),a.h/2/Math.max(.001,Math.abs(dy)));return [a.x+dx*k,a.y+dy*k]};
    for(const edge of edges){
-    const A=boxes.get(edge.a),B=boxes.get(edge.b),a=port(A,B),z=port(B,A);
-    const obstacles=cards.filter(n=>n!==edge.a&&n!==edge.b).map(n=>{const r=boxes.get(n);return {l:r.l-7,r:r.r+7,t:r.t-7,b:r.b+7}});
-    const pts=[a,z,...obstacles.flatMap(r=>[[r.l-1,r.t-1],[r.r+1,r.t-1],[r.l-1,r.b+1],[r.r+1,r.b+1]])];
-    const clear=(p,q)=>!obstacles.some(r=>hits(p,q,r));
-    const dist=pts.map(()=>Infinity),prev=pts.map(()=>-1),used=new Set();dist[0]=0;
-    for(let k=0;k<pts.length;k++){let u=-1;for(let j=0;j<pts.length;j++)if(!used.has(j)&&(u<0||dist[j]<dist[u]))u=j;if(u<0||!Number.isFinite(dist[u])||u===1)break;used.add(u);for(let v=0;v<pts.length;v++)if(!used.has(v)&&clear(pts[u],pts[v])){const d=dist[u]+Math.hypot(pts[u][0]-pts[v][0],pts[u][1]-pts[v][1]);if(d<dist[v]){dist[v]=d;prev[v]=u}}}
-    let route=[];if(Number.isFinite(dist[1])){for(let j=1;j>=0;j=prev[j]){route.unshift(pts[j]);if(j===0)break}}else route=[a,z];
-    edge.line.setAttribute('d',route.map((p,k)=>(k?'L ':'M ')+p.join(' ')).join(' '));
-    if(edge.tag){let best=0,at=[(a[0]+z[0])/2,(a[1]+z[1])/2];for(let k=1;k<route.length;k++){const p=route[k-1],q=route[k],d=Math.hypot(p[0]-q[0],p[1]-q[1]);if(d>best){best=d;at=[(p[0]+q[0])/2,(p[1]+q[1])/2]}}edge.tag.style.left=at[0]+'px';edge.tag.style.top=at[1]+'px'}
+    const a=rect(edge.a),b=rect(edge.b);
+    edge.line.setAttribute('d','M '+a.x+' '+a.y+' L '+b.x+' '+b.y);
+    if(edge.tag){const s=port(a,b),t=port(b,a);edge.tag.style.left=((s[0]+t[0])/2)+'px';edge.tag.style.top=((s[1]+t[1])/2)+'px'}
    }
   };
   const ro=new ResizeObserver(layout);ro.observe(stage);board._threadCleanup=()=>ro.disconnect();requestAnimationFrame(layout);
