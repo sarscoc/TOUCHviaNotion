@@ -1541,7 +1541,20 @@ a.news-ticker-item:focus-visible{
 }
 
 </style>
-</head>
+<script>
+if(new URLSearchParams(location.search).has('archiveCharacter'))document.documentElement.classList.add('archive-touch');
+</script>
+<style>
+.archive-touch body{background:#101010}
+.archive-touch #clockBottomRow{display:none!important}
+.archive-touch #menu{background:rgba(14,14,14,.91);padding-top:120px}
+.archive-touch .menu-buttons{bottom:auto!important;top:30px!important;right:auto!important;left:50%!important;transform:translateX(-50%)!important;width:max-content}
+.archive-touch :is(.ctrl-btn,#costumeSelect,#diceButton,#openMenu,.menu-button,#message,.choice-button){border-radius:0!important;background:#111!important;color:white!important;border:1px solid white!important;box-shadow:none!important;text-shadow:none!important}
+.archive-touch #message{border-left:9px solid #fff!important}
+.archive-touch #characterName{background:white!important;color:#111!important;text-shadow:none!important;border-radius:0!important}
+.archive-touch :is(.menu-button,.ctrl-btn,#costumeSelect){letter-spacing:.08em;text-transform:uppercase}
+.archive-touch .menu-button:hover{background:#353535!important}
+</style></head>
 <body>
 
 <div id="game-container">
@@ -2653,6 +2666,13 @@ async function switchCostume(value) {
 }
 
 async function chooseInitialCharacter() {
+    const requested = new URLSearchParams(location.search).get('archiveCharacter');
+    if (requested !== null) {
+        const selected = characters.find(c => String(c.id) === requested);
+        if(selected) return loadCharacter(selected);
+        document.getElementById('characterName').textContent='指定キャラを読み込めませんでした';
+        return;
+    }
     const birthdayCharacters = getBirthdayCharacters();
     if (birthdayCharacters.length === 1) {
         await loadCharacter(birthdayCharacters[0]);
