@@ -424,7 +424,7 @@ function attachThemeSong(modal,head,raw,close){
    let embed='',video='';
    if(['youtube.com','www.youtube.com','m.youtube.com','music.youtube.com','youtu.be','www.youtube-nocookie.com'].includes(h)){
     video=h==='youtu.be'?u.pathname.split('/')[1]:u.searchParams.get('v')||u.pathname.match(/^\/(?:shorts|embed|live)\/([^/]+)/)?.[1];if(/^[A-Za-z0-9_-]{11}$/.test(video||''))embed='https://www.youtube-nocookie.com/embed/'+video+'?autoplay='+(autoplay?1:0)+'&playsinline=1&rel=0&enablejsapi=1&origin='+encodeURIComponent(location.origin)+(repeat?'&loop=1&playlist='+video:'');
-   }else if(h==='open.spotify.com'&&/^\/(track|album|playlist)\/[A-Za-z0-9]+/.test(u.pathname))embed='https://open.spotify.com/embed'+u.pathname;
+   }else if(h==='open.spotify.com'){const path=u.pathname.replace(/^\/(?:intl-[a-z]{2}(?:-[a-z]{2})?\/)?(?:embed\/)?/i,'/');if(/^\/(track|album|playlist|episode|show)\/[A-Za-z0-9]+\/?$/.test(path))embed='https://open.spotify.com/embed'+path.replace(/\/$/,'');}
    else if(h==='soundcloud.com'||h==='www.soundcloud.com')embed='https://w.soundcloud.com/player/?url='+encodeURIComponent(u.href)+'&auto_play='+autoplay;
    if(embed){player=el('iframe',null,screen);player.title=t.title||'イメソン';player.allow='autoplay; encrypted-media; picture-in-picture';player.referrerPolicy='strict-origin-when-cross-origin';player.allowFullscreen=true;player.src=embed;playing=true;play.textContent='■'}
    else if(/\.(mp3|m4a|aac|ogg|opus|wav|flac)$/i.test(u.pathname)){player=el('audio',null,screen);player.controls=true;player.src=t.url;player.onended=()=>{if(repeat)load(index,true);else if(index+1<tracks.length)load(index+1,true);else{playing=false;play.textContent='▶'}};if(autoplay)player.play().catch(()=>{});playing=true;play.textContent='■'}
