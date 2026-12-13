@@ -1,0 +1,33 @@
+name: Sync archive intro
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/sync-intro.mjs'
+      - '.github/workflows/sync-intro.yml'
+permissions:
+  contents: write
+concurrency:
+  group: archive-intro
+  cancel-in-progress: false
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: node scripts/sync-intro.mjs
+        env:
+          NOTION_TOKEN: ${{ secrets.NOTION_TOKEN }}
+      - run: |
+          git config user.name github-actions
+          git config user.email github-actions@users.noreply.github.com
+          git add archive/intro-data.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Sync Notion intro properties"
+            git pull --rebase
+            git push
+          fi
