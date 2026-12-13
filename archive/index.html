@@ -80,7 +80,18 @@ html,body,button,a,dialog,.paper{-webkit-tap-highlight-color:transparent} .paper
 .touch-head button:hover{filter:brightness(1.4)}
 .touch-dialog iframe{display:block;box-sizing:border-box;width:100%;aspect-ratio:1/1;height:auto;border:2px inset #ccc;background:#101010}
 .touch-dialog.folded iframe{display:none}
-.touch-dialog.moving iframe{pointer-events:none}</style>
+.touch-dialog.moving iframe{pointer-events:none}.touch-grip{position:absolute;bottom:0;right:0;width:23px;height:23px;cursor:nwse-resize;touch-action:none;background:repeating-linear-gradient(135deg,#333 0 2px,#ccc 2px 4px);clip-path:polygon(100% 0,100% 100%,0 100%)}
+.touch-dialog.folded .touch-grip{display:none}
+.touch-dialog .touch-head .zoom{font:16px Arial}
+.touch-deck{display:flex;align-items:center;gap:6px;height:32px;padding:0 32px 0 7px;background:linear-gradient(#737373,#303030 44%,#171717 51%,#393939);box-shadow:inset 0 1px #aaa,inset 0 -1px #111;color:#eee;user-select:none;pointer-events:none}
+.touch-dialog.folded .touch-deck{display:none}
+.touch-deck b,.touch-deck i{display:grid;place-items:center;width:16px;height:16px;border-radius:50%;background:linear-gradient(#fff,#aaa);box-shadow:0 0 0 1px #111;color:#151515;font:700 9px Arial}
+.touch-deck b{width:22px;height:22px;font-size:12px;text-indent:2px}
+.touch-deck span{flex:1;height:4px;border:1px inset #999;background:#111;margin:0 4px}
+.touch-deck span::before{content:'';display:block;width:7px;height:10px;margin-top:-3px;background:linear-gradient(90deg,#888,#fff,#888);border-radius:1px}
+.touch-deck small{color:#eee;font:11px monospace}
+.touch-grip{width:30px;height:30px;clip-path:none;background:repeating-linear-gradient(135deg,transparent 0 2px,#aaa 2px 4px) right 4px bottom 4px/14px 14px no-repeat}
+</style>
 <header><h1>SARSLAND / ARCHIVE</h1><button id="refresh">更新</button><button id="grid" aria-pressed="true">グリッド</button><button id="browse">資料束</button><button id="scatter">散らす</button><button id="stack">重ねる</button><a href="../">TOUCH</a></header><p id="status" role="status">接続確認中……</p><p id="hint">ドラッグで移動・ダブルタップで閲覧</p><main id="desk" class="grid"></main><nav id="browseControls" hidden><button id="prev">← 前へ</button><input id="pageNumber" type="number" min="1" aria-label="資料番号"><span id="pageTotal"></span><button id="next">次へ →</button></nav>
 <dialog id="detail"><button id="close">閉じる</button><div class="band">INVESTIGATOR RECORD</div><img id="portrait" class="portrait" alt=""><div id="name" class="name"></div><p id="info"></p><div id="links"><a id="notion" target="_blank" rel="noopener">Notion資料 ↗</a><a href="../">TOUCHを開く ↗</a></div><small>聞き込みの探索者自動選択・CS・リレーション取得は未実装です。</small></dialog>
 <script>
@@ -161,7 +172,35 @@ function touchAt(card,e){
    modal.style.left=Math.max(0,Math.min(innerWidth-modal.offsetWidth,x))+'px';
    modal.style.top=Math.max(0,Math.min(innerHeight-modal.offsetHeight,y))+'px';
  }
- modal.fit=()=>move(modal.offsetLeft,modal.offsetTop);
+ const grip=document.createElement('div');
+ grip.className='touch-grip';grip.title='ドラッグでサイズ変更';const deck=document.createElement('div');deck.className='touch-deck';deck.setAttribute('aria-hidden','true');
+ deck.innerHTML='<b>▶</b><i>Ⅱ</i><i>■</i><span></span><small>00:00</small>';
+ modal.append(deck,grip);
+ const zoom=document.createElement('button');zoom.className='zoom';zoom.textContent='□';zoom.title='拡大・元のサイズ';head.insertBefore(zoom,close);
+ const limit=()=>Math.min(760,innerWidth,innerHeight-66);
+ function resize(width,left=modal.offsetLeft,top=modal.offsetTop){
+   modal.style.width=Math.min(limit(),Math.max(230,width))+'px';
+   move(left,top)
+ }
+ modal.fit=()=>resize(modal.offsetWidth);
+ if(old)resize(old.width);
+ let sizing,restoreSize;
+ grip.onpointerdown=ev=>{
+   if(ev.button!==0||sizing)return;
+   ev.preventDefault();grip.setPointerCapture(ev.pointerId);modal.classList.add('moving');
+   sizing={id:ev.pointerId,x:ev.clientX,y:ev.clientY,w:modal.offsetWidth,left:modal.offsetLeft,top:modal.offsetTop}
+ };
+ grip.onpointermove=ev=>{
+   if(sizing?.id!==ev.pointerId)return;
+   const dx=ev.clientX-sizing.x,dy=ev.clientY-sizing.y;
+   resize(sizing.w+(Math.abs(dx)>Math.abs(dy)?dx:dy),sizing.left,sizing.top)
+ };
+ grip.onpointerup=grip.onpointercancel=grip.onlostpointercapture=ev=>{if(sizing?.id===ev.pointerId){sizing=null;modal.classList.remove('moving')}};
+ zoom.onclick=()=>{
+   if(modal.classList.contains('folded'))mini.click();
+   if(modal.offsetWidth>=limit()-1)resize(restoreSize||Math.min(355,innerWidth*.68));
+   else{restoreSize=modal.offsetWidth;resize(limit())}
+ };
  move(old?.left??(origin.left+origin.width/2>innerWidth/2?12:innerWidth-modal.offsetWidth-12),old?.top??(innerWidth<600?innerHeight-modal.offsetHeight-12:Math.max(60,origin.top)));
  let drag;
  head.onpointerdown=ev=>{
