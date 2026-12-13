@@ -11,5 +11,32 @@
   "birthday": {
     "month": 1,
     "day": 24
-  }
+  },
+  "_editorNormalLocked": true,
+  "_editorNormalOpen": true,
+  "menu": {
+    "icon": {
+      "image": "143.webp",
+      "crop": {
+        "x": 232,
+        "y": 155,
+        "size": 437,
+        "sourceWidth": 1694,
+        "sourceHeight": 2400
+      }
+    }
+  },
+  "areas": [
+    {
+      "key": "area1",
+      "name": "エリア1",
+      "x": 896,
+      "y": 66,
+      "width": 187,
+      "height": 191,
+      "priority": "normal",
+      "talk": [],
+      "rapid": []
+    }
+  ]
 }
