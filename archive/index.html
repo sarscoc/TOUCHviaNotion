@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SARSLAND ARCHIVE</title>
-<link rel="stylesheet" href="front.css?v=photo1"><link rel="stylesheet" href="entries.css?v=4"><script src="front.js?v=small-memo83"></script><style>
+<link rel="stylesheet" href="front.css?v=photo1"><link rel="stylesheet" href="entries.css?v=4"><script src="front.js?v=memo-popup84"></script><style>
 *{box-sizing:border-box}body{margin:0;background:#d9d8d3;color:#222;font:14px system-ui,sans-serif}header{display:flex;align-items:center;gap:12px;padding:16px 20px;border-bottom:1px solid #aaa;flex-wrap:wrap}h1{font-size:18px;letter-spacing:.12em;margin:0 auto 0 0}button,a{color:inherit}button{font:inherit;cursor:pointer;background:#fff;border:1px solid #aaa;padding:8px 12px}#desk{position:relative;min-height:65vh;overflow:hidden;display:flex;flex-wrap:wrap;align-content:center;justify-content:center;gap:20px;padding:36px 20px}.paper{width:220px;height:310px;background:#fffefa;box-shadow:2px 5px 12px #0003;padding:12px;position:relative;cursor:pointer;transform:rotate(var(--angle));transition:transform .2s}.paper:hover{transform:rotate(0)}.band{background:#222;color:white;padding:8px;font-size:11px;letter-spacing:.1em}.portrait{width:100%;height:190px;object-fit:contain}.name{font-weight:bold;font-size:19px;border-bottom:1px solid #222;padding:5px 0}.foot{font-size:11px;margin-top:8px}dialog{border:0;background:#fffefa;width:min(92vw,540px);max-height:90vh;padding:22px;box-shadow:0 10px 60px #0005}dialog::backdrop{background:#0007}dialog .portrait{height: min(48vh,360px)}#status{padding:0 20px}#links{display:flex;gap:12px;flex-wrap:wrap;margin-top:14px}#close{float:right}small{display:block;color:#555;margin-top:10px}
 body{background:radial-gradient(ellipse at 50% 20%,#77746c,#35342f);color:#eee}header{background:#252522;border:0}#desk{display:block;min-height:75vh;overflow:auto;touch-action:none} .paper{position:absolute;left:0;top:0;touch-action:none;color:#222;transform:translate(var(--x),var(--y)) rotate(var(--angle));transition:none;user-select:none}.paper:hover{transform:translate(var(--x),var(--y)) rotate(var(--angle))}.paper img{pointer-events:none}.paper:active{cursor:grabbing;box-shadow:5px 12px 24px #0007}dialog{color:#222}#hint{padding:0 20px;color:#ddd;font-size:12px}#desk{height: max(75vh,440px)}@media(max-width:600px){.paper{width:160px;height:230px}.paper .portrait{height:130px}.paper .name{font-size:15px}}
 body,header,#desk{background:#000;color:#eee}header{border-bottom:1px solid #333}.paper{box-shadow:0 3px 12px #ffffff20,0 0 0 1px #ffffff30}.paper:active{box-shadow:0 8px 24px #ffffff30}header button{background:#171717;color:#eee;border-color:#444}dialog{color:#222}
@@ -372,6 +372,22 @@ header #soundSwitch{background:transparent;color:#ccc;border:1px solid #555;font
 #expandedDesk .report-note-index{left:calc(var(--report-left,12px) - 9px);top:calc(var(--report-top,16px) + var(--report-height,0px) * .075 - 5px);transform:translateX(-100%) rotate(-.7deg);transform-origin:right center}
 #expandedDesk.report-open .report-note-index{left:calc(var(--report-left,12px) - var(--report-shift,12px) - 9px);top:calc(var(--report-top,16px) + var(--report-height,0px) * .075);transform:translateX(-100%) rotate(-1.35deg)}
 #expandedDesk .report-note-tab,#expandedDesk .report-note-tab[aria-expanded=true]{background:linear-gradient(to right,var(--report-accent,#aaa69e) 0,var(--report-accent,#aaa69e) 12px,#f4f1e8 12px,#f4f1e8 100%);border:1px solid #b9b5aa;border-right:0;border-radius:0;padding:6px 9px 6px 18px;box-shadow:0 1px 2px #0002;outline-offset:2px}
+
+/* Profile memo opens in the same movable window chrome as other readers. */
+.memo-window .memo-stack{position:relative;display:flex;flex-direction:column;box-sizing:border-box;padding:15px 14px 10px;background:#fff;perspective:1000px;isolation:isolate;color:#222;overflow:hidden}
+.memo-window .memo-paper{position:relative;display:flex;flex-direction:column;flex:1;min-height:0;background:#fff;border:1px solid #c9c9c9;box-shadow:3px 4px 0 #e6e6e6,6px 7px 0 #d6d6d6;padding:18px;text-align:left;transform-origin:left center;outline:none;cursor:pointer;animation:memo-spread .24s ease-out}
+.memo-window .memo-title{font:700 14px Lato,Arial,sans-serif;margin:0 0 10px;border-bottom:1px solid #bbb;padding:0 0 8px;color:#333}
+.memo-window .memo-text{overflow:auto;min-height:0;flex:1;white-space:pre-wrap;overflow-wrap:anywhere;user-select:text;touch-action:pan-y;font:14px/1.65 Lato,Arial,sans-serif;color:#222}
+.memo-window .memo-text h4{font-size:12px;color:#555;margin:10px 0 3px;border-bottom:1px dotted #ccc}
+.memo-window .memo-text p{margin:0 0 8px}
+.memo-window .memo-controls{display:flex;justify-content:center;align-items:center;gap:9px;padding:12px 0 0;font:12px Lato,Arial,sans-serif}
+.memo-window .memo-controls button{border:1px solid #aaa;background:#eee;color:#333;font:16px Arial;padding:2px 12px;cursor:pointer}
+.memo-window .memo-controls button:disabled{opacity:.35;cursor:default}
+.memo-window .memo-paper.memo-turn-next{transition:transform .18s ease-in,opacity .18s ease-in;transform:rotateY(-65deg) translateX(-3%);opacity:.25}
+.memo-window .memo-paper.memo-turn-prev{transition:transform .18s ease-in,opacity .18s ease-in;transform:rotateY(55deg);opacity:.25}
+.memo-window .memo-paper.memo-arrive{animation:memo-spread .18s ease-out}
+.memo-window.folded .memo-stack{display:none}
+@media(prefers-reduced-motion:reduce){.memo-window .memo-paper{animation:none!important}}
 </style>
 <header lang="en"><h1>SARSLAND / ARCHIVE</h1><button id="refresh">REFRESH</button><button id="grid" aria-pressed="true">GRID</button><button id="browse">BROWSE</button><button id="scatter">SCATTER</button><button id="stack">STACK</button><button type="button" id="soundSwitch">SOUND ON</button><a href="../">TOUCH</a></header><p id="status" role="status"></p><main id="desk" class="grid"></main><nav id="browseControls" hidden><button id="prev">← PREV</button><input id="pageNumber" type="number" min="1" aria-label="File number"><span id="pageTotal"></span><button id="next">NEXT →</button></nav><footer id="credits" lang="en">Call of Cthulhu is copyright ©1981, 2015, 2019 by Chaosium Inc. ;all rights reserved. Arranged by Arclight Inc. Call of Cthulhu is a registered trademark of Chaosium Inc. PUBLISHED BY KADOKAWA CORPORATION　<span lang="ja">「クトゥルフ神話TRPG」</span></footer>
 <script>
@@ -733,7 +749,7 @@ function showMediaWindow(card,url,gallery,record){archiveSound('open');
  return true
 }
 window.addEventListener('resize',()=>document.querySelectorAll('.touch-dialog').forEach(w=>w.fit()));
-document.addEventListener('keydown',ev=>{const w=[...document.querySelectorAll('.touch-dialog')].sort((a,b)=>b.style.zIndex-a.style.zIndex)[0];if(w&&ev.key==='Escape'){ev.preventDefault();ev.stopImmediatePropagation();w.remove()}},true);
+document.addEventListener('keydown',ev=>{const w=[...document.querySelectorAll('.touch-dialog')].sort((a,b)=>b.style.zIndex-a.style.zIndex)[0];if(w&&ev.key==='Escape'){ev.preventDefault();ev.stopImmediatePropagation();(w._closeWindow||(()=>w.remove()))()}},true);
 async function copyArchiveText(value){
  try{await navigator.clipboard.writeText(value);return true}catch{}
  const field=document.createElement('textarea');field.value=value;field.style.cssText='position:fixed;left:0;top:0;opacity:.01;width:1px;height:1px';(document.querySelector('.expanded-dialog[open]')||document.body).append(field);field.select();let ok=false;try{ok=document.execCommand('copy')}catch{}field.remove();return ok
@@ -886,7 +902,7 @@ function attachProfileIndex(host,card,record,reportData,character){
   clearTimeout(closingTimer);opened=on;alignIndex();
   tab.setAttribute('aria-expanded',String(on));
   if(on){
-   card._closeMemo?.();page.inert=false;
+   page.inert=false;
    if(!rendered){renderInvestigators();rendered=true}
    host.classList.remove('report-closing');host.classList.add('report-open');archiveSound('page');
    body.scrollTop=0;
@@ -911,15 +927,29 @@ function attachIntroMemo(host,card,record){
  const make=(tag,cls,parent,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!=null)n.textContent=text;parent.append(n);return n};
  function close(){panel?.remove();panel=null;busy=false;trigger.setAttribute('aria-expanded','false')}
  function open(){
-  if(card.classList.contains('cs-back')||host.classList.contains('profile-open'))return;if(host.classList.contains('report-open'))card._closeReport?.();
-  if(panel){close();return}
-  index=0;panel=make('section','memo-stack',host);panel.setAttribute('aria-label','プロフィールメモ');panel.setAttribute('role','region');
-  const paper=make('article','memo-paper',panel);paper.tabIndex=0;
-  const controls=make('div','memo-controls',panel);
+  if(card.classList.contains('cs-back')||host.classList.contains('profile-open'))return; 
+  if(panel?.isConnected){panel.classList.remove('folded');panel.fit?.();panel.dispatchEvent(new PointerEvent('pointerdown',{bubbles:true}));return}panel=null;
+  index=0;panel=make('section','touch-dialog memo-window',card.closest('.expanded-dialog')||document.body);panel.dataset.kind='INTRO';panel.setAttribute('aria-label','プロフィールメモ');panel.setAttribute('role','dialog');
+  const win=panel,head=make('div','touch-head',win);make('b','',head,'▤');make('span','',head,'INTRO / '+(card.querySelector('.af-name .entry-text')?.textContent||''));
+  const mini=make('button','',head,'−'),zoom=make('button','',head,'□'),exit=make('button','',head,'×');for(const [b,label] of [[mini,'最小化'],[zoom,'拡大'],[exit,'閉じる']]){b.type='button';b.setAttribute('aria-label',label)}
+  const stack=make('div','memo-stack',win);
+  const paper=make('article','memo-paper',stack);paper.tabIndex=0;
+  const controls=make('div','memo-controls',stack);
+  const posKey='archive.intro.position.'+card.dataset.characterId;
+  let saved;try{saved=JSON.parse(localStorage.getItem(posKey)||'null')}catch{}
+  const move=(x,y)=>{win.style.left=Math.max(0,Math.min(innerWidth-win.offsetWidth,Number(x)||0))+'px';win.style.top=Math.max(0,Math.min(innerHeight-win.offsetHeight,Number(y)||0))+'px'};
+  const fit=()=>{win.style.width=(win.classList.contains('wide')?Math.min(800,innerWidth-16):Math.min(440,innerWidth-16))+'px';stack.style.height=Math.min(win.classList.contains('wide')?innerHeight-58:500,innerHeight-58)+'px';move(win.offsetLeft,win.offsetTop)};
+  fit();const r=card.getBoundingClientRect();move(saved?.x??(r.right+win.offsetWidth+12<innerWidth?r.right+12:Math.max(8,r.left-win.offsetWidth-12)),saved?.y??Math.max(8,r.top+20));
+  const raise=()=>{for(const w of document.querySelectorAll('.touch-dialog'))w.style.zIndex=w===win?'2147483647':'2147483646'};win.addEventListener('pointerdown',raise,true);raise();
+  let drag;head.onpointerdown=e=>{if(e.button!==0||e.target.closest('button'))return;e.preventDefault();head.setPointerCapture(e.pointerId);drag=[e.pointerId,e.clientX-win.offsetLeft,e.clientY-win.offsetTop]};head.onpointermove=e=>{if(drag?.[0]===e.pointerId)move(e.clientX-drag[1],e.clientY-drag[2])};head.onpointerup=head.onpointercancel=head.onlostpointercapture=()=>{if(drag){try{localStorage.setItem(posKey,JSON.stringify({x:win.offsetLeft,y:win.offsetTop}))}catch{}}drag=null};
+  mini.onclick=()=>{win.classList.toggle('folded');mini.textContent=win.classList.contains('folded')?'□':'−';fit()};
+  zoom.onclick=()=>{win.classList.remove('folded');mini.textContent='−';win.classList.toggle('wide');zoom.textContent=win.classList.contains('wide')?'❐':'□';fit()};
+  exit.onclick=close;
+  win.fit=fit;win._closeWindow=close;
   const back=make('button','',controls,'‹');back.type='button';back.setAttribute('aria-label','前のページ');
   const count=make('span','memo-count',controls,'');
   const next=make('button','',controls,'›');next.type='button';next.setAttribute('aria-label','次のページ');
-  const exit=make('button','memo-close',controls,'×');exit.type='button';exit.setAttribute('aria-label','メモを閉じる');
+
   function render(){const data=sheets[index];paper.replaceChildren();make('h3','memo-title',paper,data.title);const text=make('div','memo-text',paper);for(const [k,v] of data.rows){if(k)make('h4','',text,k);make('p','',text,v||'—')}if(!data.rows.length)make('p','',text,'未記入');count.textContent=(index+1)+' / '+sheets.length;back.disabled=index===0;next.disabled=index===sheets.length-1;panel.dataset.last=String(index===sheets.length-1);paper.setAttribute('aria-label',data.title+' '+count.textContent);paper.setAttribute('title',index<sheets.length-1?'クリックで次のメモへ':'最後のメモ');}
   function flip(dir){if(busy||!panel||index+dir<0||index+dir>=sheets.length)return;archiveSound('page');busy=true;const current=panel;if(matchMedia('(prefers-reduced-motion: reduce)').matches){index+=dir;render();busy=false;return}paper.classList.add(dir>0?'memo-turn-next':'memo-turn-prev');setTimeout(()=>{if(panel!==current)return;index+=dir;render();paper.classList.remove('memo-turn-next','memo-turn-prev');paper.classList.add('memo-arrive');setTimeout(()=>{if(panel===current){paper.classList.remove('memo-arrive');busy=false}},180)},180)}
   back.onclick=()=>flip(-1);next.onclick=()=>flip(1);exit.onclick=close;
