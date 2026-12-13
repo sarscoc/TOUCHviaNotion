@@ -4186,31 +4186,7 @@ window.addEventListener("resize", () => {
 });
 resizeGame();
 updateDiceIconForViewport();
-const initialLoad=init();
-if(archivePlayer){
- let showing=false;
- window.archiveIntro={
-   ready:initialLoad,
-   show(text){
-     if(!data)return false;
-     activeContinuation=null;clearDialogueChoices();
-     const l=window.mobileLayout;
-     showDialogueSegment({text},960,640,{x:(l.leftBound+l.rightBound)/2,y:640},{keepForContinuation:true});
-     showing=true;return true;
-   },
-   stop(){
-     if(!showing)return;
-     showing=false;message.style.display='none';messageText.textContent='';
-     restoreDefaultCharacterVariant()
-   }
- };
- game.addEventListener('pointerdown',()=>{
-   if(showing){
-     window.archiveIntro.stop();
-     window.frameElement?.dispatchEvent(new Event('intro-stop'))
-   }
- },true)
-}
+init();
 </script>
 </body>
 </html>
