@@ -613,7 +613,8 @@
     "items": [],
     "weapons": [],
     "money": "",
-    "debt": ""
+    "debt": "",
+    "sourceUrl": "https://charasheet.vampire-blood.net/4373977"
   },
   "144": {
     "stats": {
@@ -1239,6 +1240,7 @@
       }
     ],
     "money": "",
-    "debt": ""
+    "debt": "",
+    "sourceUrl": "https://charasheet.vampire-blood.net/5489741"
   }
 }
