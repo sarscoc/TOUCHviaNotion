@@ -291,6 +291,8 @@ header #soundSwitch{background:transparent;color:#ccc;border:1px solid #555;font
 .notion-reader.folded .notion-reader-body{display:none}
 
 .touch-dialog[data-kind="TOUCH"]>iframe{aspect-ratio:16/9!important;height:auto}
+
+.touch-dialog[data-kind="TOUCH"].wide>iframe{box-sizing:border-box;width:100%;aspect-ratio:16/9!important}
 </style>
 <header lang="en"><h1>SARSLAND / ARCHIVE</h1><button id="refresh">REFRESH</button><button id="grid" aria-pressed="true">GRID</button><button id="browse">BROWSE</button><button id="scatter">SCATTER</button><button id="stack">STACK</button><button type="button" id="soundSwitch">SOUND ON</button><a href="../">TOUCH</a></header><p id="status" role="status"></p><main id="desk" class="grid"></main><nav id="browseControls" hidden><button id="prev">← PREV</button><input id="pageNumber" type="number" min="1" aria-label="File number"><span id="pageTotal"></span><button id="next">NEXT →</button></nav><footer id="credits" lang="en">Call of Cthulhu is copyright ©1981, 2015, 2019 by Chaosium Inc. ;all rights reserved. Arranged by Arclight Inc. Call of Cthulhu is a registered trademark of Chaosium Inc. PUBLISHED BY KADOKAWA CORPORATION　<span lang="ja">「クトゥルフ神話TRPG」</span></footer>
 <script>
@@ -587,20 +589,20 @@ function showMediaWindow(card,url,gallery,record){archiveSound('open');
  deck.innerHTML='<b>▶</b><i>Ⅱ</i><i>■</i><span></span>';
  modal.append(deck,grip);
  const zoom=document.createElement('button');zoom.className='zoom';zoom.textContent='□';zoom.title='拡大・元のサイズ';head.insertBefore(zoom,close);
- const limit=()=>Math.min(gallery?1000:760,innerWidth,innerHeight-(gallery?34:66));
+ const limit=()=>{const chrome=8+head.offsetHeight+(gallery?0:32);return Math.max(1,Math.min(innerWidth-8,8+Math.max(1,innerHeight-chrome-8)*(kind==='TOUCH'||modal.classList.contains('wide')?16/9:1)))};
  function resize(width,left=modal.offsetLeft,top=modal.offsetTop){
    modal.style.width=Math.min(limit(),Math.max(230,width))+'px';
    move(left,top)
  }
  function maximize(){
    modal.classList.add('wide');
-   modal.style.width=gallery?'100vw':Math.min(innerWidth,12+Math.max(1,innerHeight-70)*16/9)+'px';
+   modal.style.width=limit()+'px';
    move((innerWidth-modal.offsetWidth)/2,(innerHeight-modal.offsetHeight)/2);
    zoom.textContent='❐'
  }
  modal.fit=()=>modal.classList.contains('wide')&&!modal.classList.contains('folded')?maximize():resize(modal.offsetWidth);
  const desktopTouch=kind==='TOUCH'&&matchMedia('(min-width:900px) and (hover:hover) and (pointer:fine)').matches;
- if(desktopTouch&&!old){const free=Math.max(origin.left,innerWidth-origin.right)-24;resize(Math.min(origin.width*.86,Math.max(355,free),Math.max(355,(innerHeight-85)*4/3)))}else if(old)resize(old.width);
+ if(desktopTouch&&!old){const free=Math.max(origin.left,innerWidth-origin.right)-24;resize(Math.min(origin.width*.86,Math.max(355,free),Math.max(355,(innerHeight-85)*16/9)))}else if(old)resize(old.width);
  let sizing,restoreSize;
  grip.onpointerdown=ev=>{
    if(ev.button!==0||sizing)return;
@@ -610,7 +612,7 @@ function showMediaWindow(card,url,gallery,record){archiveSound('open');
  grip.onpointermove=ev=>{
    if(sizing?.id!==ev.pointerId)return;
    const dx=ev.clientX-sizing.x,dy=ev.clientY-sizing.y;
-   resize(sizing.w+(Math.abs(dx)>Math.abs(dy)?dx:dy),sizing.left,sizing.top)
+   const scaledY=dy*(kind==='TOUCH'?16/9:1);resize(sizing.w+(Math.abs(dx)>Math.abs(scaledY)?dx:scaledY),sizing.left,sizing.top)
  };
  grip.onpointerup=grip.onpointercancel=grip.onlostpointercapture=ev=>{if(sizing?.id===ev.pointerId){sizing=null;modal.classList.remove('moving')}};
  zoom.onclick=()=>{
