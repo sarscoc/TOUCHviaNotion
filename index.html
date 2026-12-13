@@ -1579,11 +1579,19 @@ if(new URLSearchParams(location.search).has('archiveCharacter'))document.documen
 </style>
 <style>
 /* Archive camera color grade: green-tinted low-light character and subdued HUD. */
-.archive-touch #game #character{filter:brightness(.58) contrast(.88) saturate(.52) sepia(.21) hue-rotate(68deg)!important}
+.archive-touch #game #character{filter:brightness(.85) contrast(.97) saturate(.88) sepia(.065) hue-rotate(12deg)!important}
 .archive-touch #archiveCctvOverlay img{opacity:.72;filter:brightness(.83)}
 .archive-touch #game #message{z-index:180!important}
 .archive-touch #game #choiceBox{z-index:181!important}
-</style></head>
+</style>
+<style>
+/* Very subtle moving CCTV sensor grain, confined to the background. */
+#archiveCctvGrain{display:none}
+.archive-touch #archiveCctvGrain{display:block;position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1;opacity:.085;mix-blend-mode:soft-light;image-rendering:pixelated}
+.archive-touch #game #character{z-index:2}
+@media(prefers-reduced-motion:reduce){.archive-touch #archiveCctvGrain{opacity:.055}}
+</style>
+</head>
 <body>
 
 <div id="game-container">
@@ -4212,6 +4220,13 @@ if(document.documentElement.classList.contains('archive-touch')){
  const clock=document.createElement('span');clock.id='archiveCctvClock';overlay.append(frame,clock);document.getElementById('game').append(overlay);
  const fmt=new Intl.DateTimeFormat('ja-JP',{hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'});
  const tick=()=>clock.textContent=fmt.format(new Date());tick();setInterval(tick,1000);
+}
+</script><script>
+if(document.documentElement.classList.contains('archive-touch')){
+ const grain=document.createElement('canvas');grain.id='archiveCctvGrain';grain.width=480;grain.height=270;grain.setAttribute('aria-hidden','true');
+ const scene=document.getElementById('game');scene.insertBefore(grain,document.getElementById('character'));
+ const ctx=grain.getContext('2d',{alpha:false});
+ if(ctx){const pixels=ctx.createImageData(grain.width,grain.height);const draw=()=>{const d=pixels.data;for(let i=0;i<d.length;i+=4){const n=80+Math.floor(Math.random()*96);d[i]=d[i+1]=d[i+2]=n;d[i+3]=255}ctx.putImageData(pixels,0,0)};draw();if(!matchMedia('(prefers-reduced-motion: reduce)').matches)setInterval(()=>{if(!document.hidden)draw()},125)}
 }
 </script></body>
 </html>
