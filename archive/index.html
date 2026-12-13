@@ -942,40 +942,44 @@ function attachProfileIndex(host,card,record,reportData,character){
    const count=n+nodes.length;
    // Crowded files: stagger the dated reports across the sheet, then find open
    // spaces for portraits. The scrollable sheet bounds the entire composition.
+   const participantCount=e=>new Set((e.r.participants||[]).filter(p=>/INVESTIGATOR|RELATED/.test(p.role)).map(p=>p.id||p.name).filter(Boolean)).size;
+   const reportWeight=e=>Math.min(1.42,.82+.13*Math.sqrt(Math.max(1,participantCount(e)))+.045*Math.max(0,participantCount(e)-2));
    const dense=n>=6||count>=14;
    body.classList.toggle('case-dense',dense);
    if(dense){
     const clamp=(v,a,b)=>Math.max(a,Math.min(Math.max(a,b),v));
-    const cols=w>=630?3:2,rows=Math.max(1,Math.ceil(n/cols));
-    const ew=Math.max(66,Math.min(156,w/(cols+1.65),w*.32));
-    const pw=Math.max(38,Math.min(75,w*.135,Math.sqrt(w*available/Math.max(1,count))*.60));
-    origin.style.width=(pw*1.24)+'px';
-    for(const e of events)e.card.style.width=ew+'px';
+    const cols=w>=340?3:2,rows=Math.max(1,Math.ceil(n/cols));
+    const ew=Math.max(65,Math.min(138,w/(cols+1.75)));
+    const pw=Math.max(30,Math.min(50,w*.087,Math.sqrt(w*available/Math.max(1,count))*.44));
+    origin.style.width=(pw*1.65)+'px';
+    for(const e of events)e.card.style.width=(ew*reportWeight(e))+'px';
     for(const p of nodes)p.card.style.width=pw+'px';
     for(const node of [origin,...events.map(e=>e.card),...nodes.map(p=>p.card)]){
-     node.style.padding='4px';node.style.setProperty('--case-font-scale',String(Math.max(.78,Math.min(1,node===origin?1:node.offsetWidth/85))));
+     node.style.padding=node===origin?'4px':'3px';node.style.setProperty('--case-font-scale',String(node===origin?.90:Math.max(.63,Math.min(.95,node.offsetWidth/92))));
     }
     const boxes=new Map(),sizes=new Map();
     const extent=node=>{if(sizes.has(node))return sizes.get(node);const r=jitter.get(node).angle*.72*Math.PI/180,c=Math.abs(Math.cos(r)),s=Math.abs(Math.sin(r)),v={hx:(node.offsetWidth*c+node.offsetHeight*s)/2,hy:(node.offsetWidth*s+node.offsetHeight*c)/2};sizes.set(node,v);return v};
     function put(node,x,y){node.style.left=x+'px';node.style.top=y+'px';node.style.transform='translate(-50%,-50%) rotate('+jitter.get(node).angle*.72+'deg)';boxes.set(node,{x,y,...extent(node)})}
-    const originSize=extent(origin);
-    const maxEventH=Math.max(0,...events.map(e=>extent(e.card).hy*2));
-    const rowGap=Math.max(20,pw*.42),selfBand=originSize.hy*2+rowGap*1.6;
+    const originSize=extent(origin),rowGap=Math.max(22,pw*.62),selfBand=originSize.hy*2+rowGap;
     const maxPersonH=Math.max(0,...nodes.map(p=>extent(p.card).hy*2));
-    const height=Math.ceil(Math.max(available,rows*(maxEventH+rowGap)+selfBand+30, nodes.length*(maxPersonH+8)/3+40));
+    const rowInfo=Array.from({length:rows},(_,j)=>{const items=events.slice(j*cols,(j+1)*cols);return {items,h:Math.max(20,...items.map(e=>extent(e.card).hy*2))+rowGap}});
+    const rowTotal=rowInfo.reduce((sum,row)=>sum+row.h,0);
+    const height=Math.ceil(Math.max(available,rowTotal+selfBand+22,nodes.length*(maxPersonH+8)/4+32));
     stage.style.height=height+'px';
-    const contentHeight=height-selfBand-26,rowH=contentHeight/rows,split=Math.ceil(rows/2);
-    const leftPad=Math.max(3,pw*.72),rightPad=Math.max(14,pw*.85),spread=w-leftPad-rightPad;
-    for(let k=0;k<n;k++){
-     const e=events[k],row=Math.floor(k/cols),col=k%cols,used=Math.min(cols,n-row*cols),r=jitter.get(e.card),a=extent(e.card);
-     const xBase=leftPad+spread*(col+.5+(cols-used)*.5)/cols;
-     const x=clamp(xBase+(r.x-.5)*Math.min(42,spread/cols*.25),a.hx+4,w-a.hx-12);
-     const offset=(col-(used-1)/2)*Math.min(13,rowH*.08);
-     const y=13+(row+.5)*rowH+(row>=split?selfBand:0)+offset;
-     put(e.card,x,y);
+    const extra=Math.max(0,(height-selfBand-22-rowTotal)/rows),split=Math.ceil(rows/2);
+    let cursor=11,cy=height/2;
+    for(let row=0;row<rows;row++){
+     if(row===split){cy=cursor+selfBand/2;cursor+=selfBand}
+     const info=rowInfo[row],rowH=info.h+extra,items=info.items;
+     const widths=items.map(e=>extent(e.card).hx*2),total=widths.reduce((a,b)=>a+b,0),free=Math.max(0,w-total-24);
+     const gap=items.length>1?Math.min(35,free/(items.length-1)*.65):0;
+     let xCursor=(w-total-gap*Math.max(0,items.length-1))/2;
+     const drift=(jitter.get(items[0]?.card||origin).x-.5)*Math.min(42,Math.max(0,w-total-gap*Math.max(0,items.length-1)-18));
+     items.forEach((e,col)=>{const a=extent(e.card),r=jitter.get(e.card),x=clamp(xCursor+a.hx+drift+(r.x-.5)*Math.min(10,gap*.4),a.hx+3,w-a.hx-9);const y=cursor+rowH/2+(col-(items.length-1)/2)*Math.min(10,rowGap*.24);put(e.card,x,y);xCursor+=widths[col]+gap});
+     cursor+=rowH;
     }
-    const cy=13+split*rowH+selfBand/2;
-    put(origin,clamp(w/2+(jitter.get(origin).x-.5)*w*.13,originSize.hx+4,w-originSize.hx-12),cy);
+    if(split===rows)cy=cursor+selfBand/2;
+    put(origin,clamp(w/2+(jitter.get(origin).x-.5)*w*.10,originSize.hx+4,w-originSize.hx-12),cy);
     function collision(node,x,y){const a=extent(node);let score=0;for(const b of boxes.values()){
      const dx=Math.max(0,Math.min(x+a.hx,b.x+b.hx)-Math.max(x-a.hx,b.x-b.hx)),dy=Math.max(0,Math.min(y+a.hy,b.y+b.hy)-Math.max(y-a.hy,b.y-b.hy));
      if(dx&&dy){const r=dx*dy/Math.max(1,Math.min(4*a.hx*a.hy,4*b.hx*b.hy));score+=r*r*400000+r*2500}
@@ -1002,7 +1006,7 @@ function attachProfileIndex(host,card,record,reportData,character){
    let ew=Math.max(66,Math.min(320,210*density,w*.45*density,(available-90-Math.max(0,n-1)*8)/Math.max(1,n)/.85,nodes.length?w-2*pw-40:w*.76));
    let gap=Math.max(5,Math.min(23,15*density)),oh,heights,sideH,centralH;
    const measure=()=>{
-    origin.style.width=(pw*1.1)+'px';for(const e of events)e.card.style.width=ew+'px';for(const p of nodes)p.card.style.width=pw+'px';
+    origin.style.width=(pw*1.1)+'px';for(const e of events)e.card.style.width=Math.min(w*.60,ew*reportWeight(e))+'px';for(const p of nodes)p.card.style.width=pw+'px';
     const fontScale=Math.max(.68,Math.min(1.2,density));for(const item of [origin,...events.map(e=>e.card),...nodes.map(p=>p.card)]){item.style.setProperty('--case-font-scale',String(fontScale));item.style.padding=Math.max(3,5*density)+'px'}
     oh=origin.offsetHeight||pw*1.5;heights=events.map(e=>e.card.offsetHeight||ew*.625+36);
     sideH=Math.max(pw*1.35+25*density,...nodes.map(p=>p.card.offsetHeight||0));
@@ -1022,7 +1026,7 @@ function attachProfileIndex(host,card,record,reportData,character){
    const originAfter=Math.ceil(n/2);
    for(let j=0;j<=n;j++){
     if(j===originAfter){cy=y+oh/2;place(origin,cx+(jitter.get(origin).x-.5)*w*.10,cy);y+=oh+gap}
-    if(j<n){const e=events[j];place(e.card,clamp(cx+(jitter.get(e.card).x-.5)*w*.19,ew/2+12,w-ew/2-20),y+heights[j]/2);y+=heights[j]+gap}
+    if(j<n){const e=events[j],halfW=e.card.offsetWidth/2;place(e.card,clamp(cx+(jitter.get(e.card).x-.5)*w*.19,halfW+12,w-halfW-20),y+heights[j]/2);y+=heights[j]+gap}
    }
    // Give the small photos room to breathe; use their own stable jitter as a preference, not a forced position.
    for(const [side,items] of [[-1,left],[1,right]]){
