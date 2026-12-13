@@ -1,0 +1,53 @@
+{
+  "talk": {
+    "greeting": [
+      {
+        "text": "ごきげんよう。"
+      }
+    ],
+    "normal": [
+      {
+        "text": "いかがなさいましたか？"
+      }
+    ],
+    "rapid": [
+      {
+        "text": "てやっ！！",
+        "when": {
+          "rapid": true
+        }
+      },
+      {
+        "text": "賊ですわ！",
+        "when": {
+          "rapid": true
+        }
+      },
+      {
+        "text": "受けて立ちます！",
+        "when": {
+          "rapid": true
+        }
+      },
+      {
+        "text": "敵襲！？？",
+        "when": {
+          "rapid": true
+        }
+      },
+      {
+        "text": "な、なんですの！？",
+        "when": {
+          "rapid": true
+        }
+      }
+    ]
+  },
+  "special": {
+    "dates": [],
+    "periods": []
+  },
+  "greetingDates": [],
+  "greetingPeriods": [],
+  "areas": []
+}
