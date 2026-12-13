@@ -246,6 +246,18 @@ header #soundSwitch{background:transparent;color:#ccc;border:1px solid #555;font
 #expandedDesk .case-network .case-network-label{position:absolute;transform:translate(-50%,-50%) rotate(-2deg);max-width:42%;z-index:5}
 #expandedDesk .case-network .case-shared-thread{stroke:#9b5555;stroke-width:.8;opacity:.75}
 #expandedDesk .case-network .case-threads{overflow:visible}
+
+/* Floating photo network on the original white record paper. */
+#expandedDesk .case-network{background:transparent;border:0;margin:0;padding:0;box-shadow:none}
+#expandedDesk .case-network .case-photo{aspect-ratio:1/1;background:#eee}
+#expandedDesk .case-network .case-network-person:nth-of-type(3n) .case-photo{aspect-ratio:5/4}
+#expandedDesk .case-network .case-network-person:nth-of-type(3n + 1) .case-photo{aspect-ratio:4/5}
+#expandedDesk .case-network .case-photo img{object-fit:cover;object-position:50% 13%}
+#expandedDesk .case-network .case-origin .case-photo img{object-position:center}
+#expandedDesk .case-network .case-main .case-photo{aspect-ratio:16/10}
+#expandedDesk .case-network .case-main .case-photo img{object-position:center}
+#expandedDesk .case-network .case-threads path{fill:none;stroke:#8d3939;stroke-width:1.2}
+#expandedDesk .case-network .case-threads path.case-shared-thread{stroke:#8d3939;stroke-width:1.15;opacity:.9}
 </style>
 <header lang="en"><h1>SARSLAND / ARCHIVE</h1><button id="refresh">REFRESH</button><button id="grid" aria-pressed="true">GRID</button><button id="browse">BROWSE</button><button id="scatter">SCATTER</button><button id="stack">STACK</button><button type="button" id="soundSwitch">SOUND ON</button><a href="../">TOUCH</a></header><p id="status" role="status"></p><main id="desk" class="grid"></main><nav id="browseControls" hidden><button id="prev">← PREV</button><input id="pageNumber" type="number" min="1" aria-label="File number"><span id="pageTotal"></span><button id="next">NEXT →</button></nav><footer id="credits" lang="en">Call of Cthulhu is copyright ©1981, 2015, 2019 by Chaosium Inc. ;all rights reserved. Arranged by Arclight Inc. Call of Cthulhu is a registered trademark of Chaosium Inc. PUBLISHED BY KADOKAWA CORPORATION　<span lang="ja">「クトゥルフ神話TRPG」</span></footer>
 <script>
@@ -656,8 +668,8 @@ function attachProfileIndex(host,card,record,reportData,character){
   const self=reports.flatMap(r=>r.participants||[]).find(p=>p.id===reportData?.selfId||p.characterId===card.dataset.characterId);
   const board=el('section',null,body,'case-board case-network'),stage=el('div',null,board,'case-stage');
   const origin=paperCard(stage,own,self?.url,'',true,'FILE '+card.dataset.characterId);origin.classList.add('case-origin');
-  const standing=card.querySelector('[data-layout-key="figure"] img');
-  if(standing?.src){const frame=origin.querySelector('.case-photo');frame.replaceChildren();const img=el('img',null,frame);img.src=standing.src;img.alt=own}
+  const standing=card.querySelector('[data-layout-key="figure"] img');const cropped=card.querySelector('.af-face img');
+  if(standing?.src){const frame=origin.querySelector('.case-photo');frame.replaceChildren();const img=el('img',null,frame);img.src=cropped?.src||standing.src;img.alt=own}
   else if(self?.image){const frame=origin.querySelector('.case-photo');frame.replaceChildren();const img=el('img',null,frame);img.src=self.image;img.alt=own}
   const events=[],persons=new Map(),edges=[];
   function addPerson(p,event){if(!p.name||p.id===reportData?.selfId||p.characterId===card.dataset.characterId)return;const key=p.id||p.name;let node=persons.get(key);if(!node){node={...p,events:[],card:paperCard(stage,p.name,p.url,p.standingImage||p.image,true,'')};node.card.classList.add('case-network-person');persons.set(key,node)}if(p.relationship&&!node.relationship)node.relationship=p.relationship;if(event&&!node.events.includes(event))node.events.push(event)}
@@ -666,23 +678,23 @@ function attachProfileIndex(host,card,record,reportData,character){
   for(const event of events)edges.push({a:origin,b:event.card});
   for(const p of persons.values()){edges.push({a:origin,b:p.card,label:p.relationship||'',relation:true});for(const event of p.events)edges.push({a:event.card,b:p.card,shared:true})}
   const ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg');svg.classList.add('case-threads');svg.setAttribute('aria-hidden','true');stage.prepend(svg);
-  for(const edge of edges){edge.line=document.createElementNS(ns,'line');if(edge.shared)edge.line.classList.add('case-shared-thread');svg.append(edge.line);if(edge.label)edge.tag=el('div',edge.label,stage,'case-edge-label case-network-label')}
+  for(const edge of edges){edge.line=document.createElementNS(ns,'path');if(edge.shared)edge.line.classList.add('case-shared-thread');svg.append(edge.line);if(edge.label)edge.tag=el('div',edge.label,stage,'case-edge-label case-network-label')}
   const layout=()=>{
    if(!stage.isConnected||!stage.clientWidth)return;
-   const w=stage.clientWidth,cols=Math.max(1,Math.min(3,Math.floor(w/125))),pw=Math.min(112,Math.max(64,w*.22)),ew=Math.min(210,Math.max(110,w*.43));
-   const ec=Math.max(1,Math.min(cols,events.length)),pc=Math.max(1,Math.min(cols,persons.size));
-   const eh=ew*.625+38,ph=pw*1.25+34;
-   const topRows=Math.ceil(events.length/ec),bottomRows=Math.ceil(persons.size/pc);
-   const band=Math.max(topRows*(eh+22),bottomRows*(ph+48),ph+15);
-   const height=Math.max(400,2*band+ph+80),cy=height/2;stage.style.height=height+'px';
+   const w=stage.clientWidth, count=events.length+persons.size, columns=Math.max(1,Math.floor(w/105));
+   const pw=Math.max(60,Math.min(w*.29, w/(Math.sqrt(count+1)*1.65),155)),ew=Math.max(95,Math.min(w*.43,pw*1.45,235));
+   const height=Math.max(320,body.clientHeight-24,Math.ceil(count/Math.max(2,columns))*145+pw*1.8);
+   stage.style.height=height+'px';const cx=w/2,cy=height/2;
    function place(node,x,y,width){node.style.width=width+'px';node.style.left=x+'px';node.style.top=y+'px'}
-   place(origin,w/2,cy,pw*1.12);
-   function arrange(items,ncols,step,above,width){for(let k=0;k<items.length;k++){const row=Math.floor(k/ncols),col=k%ncols,n=Math.min(ncols,items.length-row*ncols);const x=n===1?w/2:w*(col+.5)/n+(col===0?-5:col===n-1?5:0);const y=above?cy-ph*.62-40-eh/2-row*step:cy+ph*.62+52+ph/2+row*step;place(items[k],x,y,width)}}
-   arrange(events.map(e=>e.card),ec,eh+22,true,Math.min(ew,w/ec-12));
-   arrange(Array.from(persons.values(),p=>p.card),pc,ph+48,false,Math.min(pw,w/pc-12));
+   place(origin,cx,cy,pw*1.14);
+   const items=[...events.map(e=>({card:e.card,event:true})),...Array.from(persons.values(),p=>({card:p.card,event:false}))];
+   const rx=Math.max(w*.28,w/2-ew*.48-5),ry=Math.max(height*.26,height/2-ew*.38-25);
+   if(items.length===2){place(items[0].card,w*.23,height*.24,ew);place(items[1].card,w*.77,height*.76,pw)}
+   else if(items.length<=8){items.forEach((item,k)=>{const angle=-Math.PI/2+2*Math.PI*k/Math.max(1,items.length);place(item.card,cx+rx*Math.cos(angle),cy+ry*Math.sin(angle),item.event?ew:pw)})}
+   else{const side=Math.ceil(items.length/2),slot=height/Math.max(side,items.length-side);items.forEach((item,k)=>{const right=k>=side,n=right?k-side:k;place(item.card,w*(right?.81:.19),slot*(n+.5),Math.min(item.event?ew:pw,slot*.86))})}
    const b=stage.getBoundingClientRect();svg.setAttribute('viewBox','0 0 '+b.width+' '+b.height);
    const center=node=>{const r=node.getBoundingClientRect();return [r.left+r.width/2-b.left,r.top+r.height/2-b.top]};
-   for(const edge of edges){const [x1,y1]=center(edge.a),[x2,y2]=center(edge.b);edge.line.setAttribute('x1',x1);edge.line.setAttribute('y1',y1);edge.line.setAttribute('x2',x2);edge.line.setAttribute('y2',y2);if(edge.tag){edge.tag.style.left=((x1+x2)/2)+'px';edge.tag.style.top=((y1+y2)/2)+'px'}}
+   for(const edge of edges){const [x1,y1]=center(edge.a),[x2,y2]=center(edge.b);const dx=x2-x1,dy=y2-y1;const bend=edge.shared?Math.min(110,Math.hypot(dx,dy)*.36):0;const len=Math.max(1,Math.hypot(dx,dy));edge.line.setAttribute('d','M '+x1+' '+y1+' Q '+((x1+x2)/2+dy/len*bend)+' '+((y1+y2)/2-dx/len*bend)+' '+x2+' '+y2);if(edge.tag){edge.tag.style.left=((x1+x2)/2)+'px';edge.tag.style.top=((y1+y2)/2)+'px'}}
   };
   const ro=new ResizeObserver(layout);ro.observe(stage);board._threadCleanup=()=>ro.disconnect();requestAnimationFrame(layout);
  }
