@@ -183,7 +183,7 @@ header #soundSwitch{background:transparent;color:#ccc;border:1px solid #555;font
 
 /* Desktop TOUCH opens as a classic 4:3 television. */
 @media(min-width:900px) and (hover:hover) and (pointer:fine){
-.touch-dialog[data-kind="TOUCH"]:not(.wide):not(.folded)>iframe{aspect-ratio:4/3;height:auto}
+.touch-dialog[data-kind="TOUCH"]:not(.wide):not(.folded)>iframe{aspect-ratio:16/9;height:auto}
 }
 
 /* Monochrome investigation board with red thread and free-text relationship labels. */
@@ -289,6 +289,8 @@ header #soundSwitch{background:transparent;color:#ccc;border:1px solid #555;font
 .notion-reader-body a{color:#444;text-decoration:underline}.notion-reader-body button{color:#222;background:#eee;border:1px solid #aaa;padding:2px 6px;cursor:pointer}
 .notion-reader-body .notion-relationship{color:#993737}.notion-reader-body .notion-participants{margin:14px 0}
 .notion-reader.folded .notion-reader-body{display:none}
+
+.touch-dialog[data-kind="TOUCH"]>iframe{aspect-ratio:16/9!important;height:auto}
 </style>
 <header lang="en"><h1>SARSLAND / ARCHIVE</h1><button id="refresh">REFRESH</button><button id="grid" aria-pressed="true">GRID</button><button id="browse">BROWSE</button><button id="scatter">SCATTER</button><button id="stack">STACK</button><button type="button" id="soundSwitch">SOUND ON</button><a href="../">TOUCH</a></header><p id="status" role="status"></p><main id="desk" class="grid"></main><nav id="browseControls" hidden><button id="prev">← PREV</button><input id="pageNumber" type="number" min="1" aria-label="File number"><span id="pageTotal"></span><button id="next">NEXT →</button></nav><footer id="credits" lang="en">Call of Cthulhu is copyright ©1981, 2015, 2019 by Chaosium Inc. ;all rights reserved. Arranged by Arclight Inc. Call of Cthulhu is a registered trademark of Chaosium Inc. PUBLISHED BY KADOKAWA CORPORATION　<span lang="ja">「クトゥルフ神話TRPG」</span></footer>
 <script>
@@ -510,7 +512,7 @@ function touchAt(card,e){
  const ctx=pixel.getContext('2d');
  try{ctx.drawImage(img,u,v,1,1,0,0,1,1);if(!ctx.getImageData(0,0,1,1).data[3])return false}catch{return false}
  const url=new URL('../index.html',location.href);
- url.searchParams.set('v','66');url.searchParams.set('archiveCharacter',card.dataset.characterId);
+ url.searchParams.set('v','67');url.searchParams.set('archiveCharacter',card.dataset.characterId);
  return showMediaWindow(card,url,false)
 }
 function attachThemeSong(modal,head,raw,close){
