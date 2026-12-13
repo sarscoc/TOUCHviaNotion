@@ -214,6 +214,22 @@ header #soundSwitch{background:transparent;color:#ccc;border:1px solid #555;font
 #expandedDesk .case-threads{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1;overflow:visible}
 #expandedDesk .case-threads line{stroke:#8d3939;stroke-width:1.15}
 #expandedDesk .case-no-event .case-origin{grid-column:1/-1;width:min(100%,110px);justify-self:center}
+
+/* Matte silver media chrome, matching the archive's neutral paper palette. */
+.touch-dialog,.song-window{background:#c5c5c5;border:1px solid #858585;border-radius:4px;box-shadow:0 5px 18px #0005;padding:3px}
+.touch-head,.song-head{background:#e1e1e1;color:#252525;border:0;border-bottom:1px solid #aaa;box-shadow:none;border-radius:0}
+.touch-head span{text-shadow:none;font-weight:600}
+.touch-head b,.touch-deck b,.touch-deck i{background:#e7e7e7;color:#333;box-shadow:none;border:1px solid #888}
+.touch-dialog .touch-head button,.song-window button,.song-controls a{background:#d9d9d9;color:#333;border:1px solid #999;box-shadow:none;border-radius:2px;text-shadow:none}
+.touch-dialog .touch-head button:hover,.song-window button:hover,.song-controls a:hover{background:#f2f2f2;filter:none}
+.touch-dialog .touch-head .theme-song-toggle[aria-pressed=true],.song-controls button[aria-pressed=true]{background:#777;color:white}
+.touch-dialog iframe{border:1px solid #999}
+.touch-deck{background:#d5d5d5;color:#333;box-shadow:none;border-top:1px solid #aaa}
+.touch-deck span{height:2px;background:#888;border:0}
+.touch-deck span::before{background:#777;width:6px;height:8px}
+.touch-grip{background:repeating-linear-gradient(135deg,transparent 0 2px,#777 2px 3px) right 4px bottom 4px/11px 11px no-repeat}
+.song-display{background:#333;color:#e6e6e6}
+.song-select{background:#eee;color:#333;border:1px solid #aaa}
 </style>
 <header lang="en"><h1>SARSLAND / ARCHIVE</h1><button id="refresh">REFRESH</button><button id="grid" aria-pressed="true">GRID</button><button id="browse">BROWSE</button><button id="scatter">SCATTER</button><button id="stack">STACK</button><button type="button" id="soundSwitch">SOUND ON</button><a href="../">TOUCH</a></header><p id="status" role="status"></p><main id="desk" class="grid"></main><nav id="browseControls" hidden><button id="prev">← PREV</button><input id="pageNumber" type="number" min="1" aria-label="File number"><span id="pageTotal"></span><button id="next">NEXT →</button></nav><footer id="credits" lang="en">Call of Cthulhu is copyright ©1981, 2015, 2019 by Chaosium Inc. ;all rights reserved. Arranged by Arclight Inc. Call of Cthulhu is a registered trademark of Chaosium Inc. PUBLISHED BY KADOKAWA CORPORATION　<span lang="ja">「クトゥルフ神話TRPG」</span></footer>
 <script>
@@ -435,7 +451,7 @@ function touchAt(card,e){
  const ctx=pixel.getContext('2d');
  try{ctx.drawImage(img,u,v,1,1,0,0,1,1);if(!ctx.getImageData(0,0,1,1).data[3])return false}catch{return false}
  const url=new URL('../index.html',location.href);
- url.searchParams.set('v','19');url.searchParams.set('archiveCharacter',card.dataset.characterId);
+ url.searchParams.set('v','58');url.searchParams.set('archiveCharacter',card.dataset.characterId);
  return showMediaWindow(card,url,false)
 }
 function attachThemeSong(modal,head,raw,close){
@@ -522,7 +538,8 @@ function showMediaWindow(card,url,gallery,record){archiveSound('open');
    zoom.textContent='❐'
  }
  modal.fit=()=>modal.classList.contains('wide')&&!modal.classList.contains('folded')?maximize():resize(modal.offsetWidth);
- if(old)resize(old.width);
+ const desktopTouch=kind==='TOUCH'&&matchMedia('(min-width:900px) and (hover:hover) and (pointer:fine)').matches;
+ if(desktopTouch&&!old){const free=Math.max(origin.left,innerWidth-origin.right)-24;resize(Math.min(origin.width*.86,Math.max(355,free),Math.max(355,(innerHeight-85)*4/3)))}else if(old)resize(old.width);
  let sizing,restoreSize;
  grip.onpointerdown=ev=>{
    if(ev.button!==0||sizing)return;
@@ -544,7 +561,7 @@ function showMediaWindow(card,url,gallery,record){archiveSound('open');
      restoreSize={w:modal.offsetWidth,x:modal.offsetLeft,y:modal.offsetTop};maximize()
    }
  };
- move(old?.left??(origin.left+origin.width/2>innerWidth/2?12:innerWidth-modal.offsetWidth-12),old?.top??(innerWidth<600?innerHeight-modal.offsetHeight-12:Math.max(60,origin.top)));
+ move(old?.left??(desktopTouch?(origin.left>=innerWidth-origin.right?origin.left-modal.offsetWidth-34:origin.right+34):(origin.left+origin.width/2>innerWidth/2?12:innerWidth-modal.offsetWidth-12)),old?.top??(desktopTouch?origin.top+12:innerWidth<600?innerHeight-modal.offsetHeight-12:Math.max(60,origin.top)));
  let drag;
  for(const handle of [head,deck]){
  handle.onpointerdown=ev=>{
