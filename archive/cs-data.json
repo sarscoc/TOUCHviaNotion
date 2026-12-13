@@ -1339,11 +1339,46 @@
     },
     "db": "1d4",
     "items": [],
-    "weapons": [],
+    "weapons": [
+      {
+        "name": "キック",
+        "hit": "80",
+        "damage": "1d6+1d4",
+        "range": "",
+        "attacks": "",
+        "capacity": "",
+        "durability": ""
+      },
+      {
+        "name": "組み付き",
+        "hit": "29",
+        "damage": "",
+        "range": "",
+        "attacks": "",
+        "capacity": "",
+        "durability": ""
+      },
+      {
+        "name": "こぶし",
+        "hit": "59",
+        "damage": "1d3+1d4",
+        "range": "",
+        "attacks": "",
+        "capacity": "",
+        "durability": ""
+      }
+    ],
     "money": "",
     "debt": "",
     "englishName": "",
-    "traits": [],
+    "traits": [
+      {
+        "name": "4-2 方向音痴（D）"
+      },
+      {
+        "name": "5-0 受け身"
+      }
+    ],
     "eras": [
       "Modern"
     ],
