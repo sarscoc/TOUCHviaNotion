@@ -680,7 +680,11 @@
     "money": "",
     "debt": "",
     "englishName": "Haetori Hadara",
-    "traits": [],
+    "traits": [
+      {
+        "name": "5-4 ペット"
+      }
+    ],
     "sourceUrl": "https://charasheet.vampire-blood.net/4373977"
   },
   "144": {
