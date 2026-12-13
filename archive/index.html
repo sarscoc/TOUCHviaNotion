@@ -510,7 +510,7 @@ function touchAt(card,e){
  const ctx=pixel.getContext('2d');
  try{ctx.drawImage(img,u,v,1,1,0,0,1,1);if(!ctx.getImageData(0,0,1,1).data[3])return false}catch{return false}
  const url=new URL('../index.html',location.href);
- url.searchParams.set('v','58');url.searchParams.set('archiveCharacter',card.dataset.characterId);
+ url.searchParams.set('v','66');url.searchParams.set('archiveCharacter',card.dataset.characterId);
  return showMediaWindow(card,url,false)
 }
 function attachThemeSong(modal,head,raw,close){
