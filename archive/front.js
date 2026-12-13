@@ -5,15 +5,15 @@ Object.assign(f.style,{left:'-8.45%',top:'-4.45%',width:'115%',height:'109%',con
 page.append(f);f.style.background='white url("archive-sheet.svg#svgView(preserveAspectRatio(none))") center / 100% 100% no-repeat';const add=(cls,t,p=f)=>{const e=document.createElement('div');e.className=cls;Object.assign(e.style,{position:'absolute',boxSizing:'border-box'});e.textContent=t||'';p.append(e);return e};const field=(el,key,val)=>{const span=document.createElement('span');span.className='entry-text';span.textContent=val;el.append(key+'　',span)};
 const number=add('af-file',String(c.id??''));Object.assign(number.style,{left:'20%',right:'33%',border:'none',color:'#151515',overflow:'hidden'});if(Array.isArray(d.record?.profile)&&d.record.profile.length){
  const profile=Object.fromEntries(d.record.profile);
- const row=(cls,top)=>{const e=add(cls);Object.assign(e.style,{top:top+'%',height:'1.95%',font:'1.48cqw/1.35 Arial,sans-serif',letterSpacing:'0',whiteSpace:'nowrap',overflow:'hidden',display:'grid',gridTemplateColumns:'19% 19% 24% 18% 20%',alignItems:'center'});return e};
+ const row=(cls,top)=>{const e=add(cls);Object.assign(e.style,{top:top+'%',height:'1.95%',font:'1.48cqw/1.35 Arial,sans-serif',letterSpacing:'0',whiteSpace:'nowrap',overflow:'hidden',display:'grid',gridTemplateColumns:'23% 25% 30% 22%',alignItems:'center'});return e};
  const group=(e,key,val,col,span=1)=>{const cell=document.createElement('span');Object.assign(cell.style,{gridColumn:col+' / span '+span,minWidth:'0',whiteSpace:'nowrap',overflow:'hidden'});field(cell,key.toUpperCase(),val||'—');e.append(cell);return cell};
  const name=row('af-name',16.8);
  const fullName=String(d.profile?.name||c.name||'').replace(/[（(]([^）)]+)[）)]\s*$/,' / $1');
  group(name,'NAME',fullName,1,3);
- if(String(c.id)==='143'){const color=document.createElement('span');color.textContent='#E95464';color.style.cssText='grid-column:4 / span 2;color:#e95464;font-weight:bold';name.append(color)}
- const status=row('af-id',18.75);group(status,'status',profile.status,1);group(status,'era',profile.era,2);group(status,'job',profile.job,3,3);
- const details=row('af-registration',20.7);for(const [j,k] of ['gender','age','birth','mbti','sign'].entries())group(details,k,profile[k],j+1);
- const last=row('af-registration',22.65);group(last,'attr',profile.attr,1,5);
+ if(String(c.id)==='143'){const color=document.createElement('span');color.style.cssText='grid-column:4;color:#151515';color.append('COLOR　');const hex=document.createElement('span');hex.textContent='#E95464';hex.style.cssText='color:#e95464;font-weight:bold';color.append(hex);name.append(color)}
+ const status=row('af-id',18.75);group(status,'status',profile.status,1);group(status,'era',profile.era,2);group(status,'job',profile.job,3);group(status,'gender',profile.gender,4);
+ const details=row('af-registration',20.7);for(const [j,k] of ['age','birth','mbti','sign'].entries())group(details,k,profile[k],j+1);
+ const last=row('af-registration',22.65);group(last,'attr',profile.attr,1,4);
 }else{field(add('af-name'),'NAME',(c.name||'')+' / '+(d.englishName||''));field(add('af-id'),'ID',c.id);field(add('af-registration'),'REGISTRATION DAY',d.registrationDay||'—');}const grid=add('af-figure','');
 const frame={x:13,y:26.4,w:39,h:55};
 Object.assign(grid.style,{left:frame.x+'%',top:frame.y+'%',width:frame.w+'%',height:frame.h+'%',pointerEvents:'none'});
