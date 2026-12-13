@@ -98,3 +98,6 @@
 .cs-content{--cs-data-family:"Lato",Arial,sans-serif}
 .cs-content h1.cs-heading{width:min(74%,calc(100% - 46px));margin:0 0 6px;min-height:40px;line-height:0}
 .cs-content .cs-heading img{display:block!important;width:100%!important;height:auto!important;max-height:none!important;object-fit:contain;transform:none;filter:none}
+
+.archive-front .af-face,.cs-content .cs-top-layout>.cs-identity{background-color:#e7e7e7}
+.archive-front .af-face img,.cs-content .cs-top-layout .cs-identity img:is(.cs-face,.cs-icon-photo){filter:grayscale(1) contrast(.76) brightness(1.045)!important}
