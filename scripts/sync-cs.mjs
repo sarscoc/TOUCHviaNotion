@@ -8,7 +8,40 @@ async function blocks(id,depth=0){if(depth>4)return [];let out=[],cursor;do{cons
 const groups={TB:['回避','キック','組みつき','こぶし','頭突き','投擲','マーシャルアーツ','拳銃','サブマシンガン','ショットガン','マシンガン','ライフル'],TF:['応急手当','鍵開け','隠す','隠れる','聞き耳','忍び歩き','写真術','精神分析','追跡','登攀','図書館','目星'],TA:['運転','機械修理','重機械操作','乗馬','水泳','制作','操縦','跳躍','電気修理','ナビゲート','変装'],TC:['言いくるめ','信用','説得','値切り','母国語'],TK:['医学','オカルト','化学','クトゥルフ神話','芸術','経理','考古学','コンピューター','心理学','人類学','生物学','地質学','電子工学','天文学','博物学','物理学','法律','薬学','歴史']};
 function normalize(d){const stats={},ability={};['STR','CON','POW','DEX','APP','SIZ','INT','EDU'].forEach((k,i)=>{const n=i+1;ability[k]={other:d['NS'+n]??null,temporary:d['NM'+n]??null};stats[k]=d['NP'+n]??d['NA'+n]??null});stats.SAN=d.SAN_Left??null;stats.HP=d.NP9??d.NA9??null;stats.MP=d.NP10??d.NA10??null;const skills=[];for(const [g,names] of Object.entries(groups))names.forEach((name,i)=>{const v=d[g+'AP']?.[i];if(v!==undefined&&v!==''&&Number.isFinite(Number(v)))skills.push({name,category:g,value:Number(v),initial:d[g+'AD']?.[i]??null,occupation:d[g+'AS']?.[i]??null,interest:d[g+'AK']?.[i]??null,growth:d[g+'AA']?.[i]??null,other:d[g+'AO']?.[i]??null})});return {stats,ability,skills,sanMax:d.SAN_Max??null,profile:{name:d.pc_name,job:d.shuzoku,age:d.age,sex:d.sex},db:d.dmg_bonus??null,items:(Array.isArray(d.item_name)?d.item_name:[]).map((name,i)=>({name:String(name??'').trim(),quantity:d.item_num?.[i]??null,description:d.item_memo?.[i]??null})).filter(x=>x.name),weapons:(Array.isArray(d.arms_name)?d.arms_name:[]).map((name,i)=>({name:String(name??'').trim(),hit:d.arms_hit?.[i]??null,damage:d.arms_damage?.[i]??null,range:d.arms_range?.[i]??null,attacks:d.arms_attack_count?.[i]??null,capacity:d.arms_last_shot?.[i]??null,durability:d.arms_vitality?.[i]??null})).filter(x=>x.name),money:d.money??null,debt:d.debt??null}}
 const plain=p=>(p?.[p.type]||[]).map?.(x=>x.plain_text??x.text?.content??'').join('')||'';
-async function metadata(page){const props=page.properties||{};const eng=props.Eng;const englishName=typeof eng?.[eng.type]==='string'?eng[eng.type]:eng?.type==='select'?eng.select?.name||'':plain(eng);const rel=props['タグ']?.type==='relation'?props['タグ']:props['エンサイクロペディア'];const ids=(rel?.relation||[]).map(x=>x.id);if(rel?.has_more){let cursor;ids.length=0;do{const r=await notion('/pages/'+page.id+'/properties/'+encodeURIComponent(rel.id)+'?page_size=100'+(cursor?'&start_cursor='+encodeURIComponent(cursor):''));for(const x of r.results||[])if(x.relation?.id)ids.push(x.relation.id);cursor=r.has_more?r.next_cursor:null}while(cursor)}console.log('Related tags:',ids.length);const traits=[],eras=[];const eraMap={'中世':'Medieval','パラレル':'Alternate Timeline','清代':'Qing Dynasty','ガスライト':'Gaslight','近世':'Early Modern','大正':'Taisho','現代':'Modern','未来':'Future','1920s':'1920s','昭和':'Showa'};for(const id of new Set(ids)){const p=await notion('/pages/'+id);const values=Object.values(p.properties||{});const titleName=plain(values.find(x=>x.type==='title'));if(values.some(x=>x.type==='multi_select'&&x.multi_select.some(t=>t.name.trim()==='時代'))&&eraMap[titleName])eras.push(eraMap[titleName]);const match=values.some(x=>x.type==='multi_select'&&x.multi_select.some(t=>t.name.trim()==='特徴表'));if(match){const name=plain(values.find(x=>x.type==='title'));if(name)traits.push({name})}}console.log('Matched traits:',traits.length);const scenarios=[];const scenarioRel=Object.entries(props).find(([k,v])=>v.type==='relation'&&/継続.*シナリオ|^シナリオ$/.test(k))?.[1];if(scenarioRel){let ids=scenarioRel.relation.map(x=>x.id);if(scenarioRel.has_more){ids=[];let cursor;do{const r=await notion('/pages/'+page.id+'/properties/'+encodeURIComponent(scenarioRel.id)+'?page_size=100'+(cursor?'&start_cursor='+encodeURIComponent(cursor):''));for(const x of r.results||[])if(x.relation?.id)ids.push(x.relation.id);cursor=r.has_more?r.next_cursor:null}while(cursor)}for(const id of new Set(ids)){const p=await notion('/pages/'+id);const name=plain(Object.values(p.properties||{}).find(x=>x.type==='title'));if(name)scenarios.push({id,name,url:p.public_url||p.url})}}return {englishName,traits,eras,scenarios:scenarioRel?scenarios:undefined}}
+function propText(p){
+ if(!p)return '';
+ if(p.type==='select'||p.type==='status')return p[p.type]?.name||'';
+ if(p.type==='multi_select')return (p.multi_select||[]).map(x=>x.name).join(' / ');
+ if(p.type==='number')return p.number==null?'':String(p.number);
+ if(p.type==='formula'){const f=p.formula;return String(f?.[f.type]??'')}
+ return plain(p)
+}
+async function relationIds(page,rel){
+ if(!rel?.has_more)return (rel?.relation||[]).map(x=>x.id);
+ const ids=[];let cursor;do{const r=await notion('/pages/'+page.id+'/properties/'+encodeURIComponent(rel.id)+'?page_size=100'+(cursor?'&start_cursor='+encodeURIComponent(cursor):''));for(const x of r.results||[])if(x.relation?.id)ids.push(x.relation.id);cursor=r.has_more?r.next_cursor:null}while(cursor);return ids
+}
+async function ongoingScenarios(page){
+ const rel=Object.entries(page.properties||{}).find(([k,v])=>k.trim()==='継続卓'&&v.type==='relation')?.[1];
+ if(!rel)throw Error('継続卓 relation not found; source must be identified');
+ const out=[];
+ for(const id of new Set(await relationIds(page,rel))){
+  const p=await notion('/pages/'+id),props=p.properties||{};
+  const scenario=Object.entries(props).find(([k])=>/^(シナリオ|シナリオ名)$/u.test(k.trim()))?.[1];
+  let name=propText(scenario)||plain(Object.values(props).find(v=>v.type==='title'));
+  if(scenario?.type==='relation'){
+   const titles=[];for(const sid of await relationIds(p,scenario)){const sp=await notion('/pages/'+sid);const title=plain(Object.values(sp.properties||{}).find(v=>v.type==='title'));if(title)titles.push(title)}
+   if(titles.length)name=titles.join(' / ')
+  }
+  const hoProp=Object.entries(props).find(([k])=>/^(HO|ハンドアウト)$/i.test(k.trim()))?.[1];
+  let ho=propText(hoProp);
+  if(hoProp?.type==='relation'){const names=[];for(const hid of await relationIds(p,hoProp)){const hp=await notion('/pages/'+hid);const title=plain(Object.values(hp.properties||{}).find(v=>v.type==='title'));if(title)names.push(title)}ho=names.join(' / ')}
+  if(name)out.push({id,name,url:p.public_url||p.url,...(ho?{ho}:{})})
+ }
+ console.log('継続卓:',out.length);return out
+}
+async function metadata(page){const props=page.properties||{};const eng=props.Eng;const englishName=typeof eng?.[eng.type]==='string'?eng[eng.type]:eng?.type==='select'?eng.select?.name||'':plain(eng);const rel=props['タグ']?.type==='relation'?props['タグ']:props['エンサイクロペディア'];const ids=(rel?.relation||[]).map(x=>x.id);if(rel?.has_more){let cursor;ids.length=0;do{const r=await notion('/pages/'+page.id+'/properties/'+encodeURIComponent(rel.id)+'?page_size=100'+(cursor?'&start_cursor='+encodeURIComponent(cursor):''));for(const x of r.results||[])if(x.relation?.id)ids.push(x.relation.id);cursor=r.has_more?r.next_cursor:null}while(cursor)}console.log('Related tags:',ids.length);const traits=[],eras=[];const eraMap={'中世':'Medieval','パラレル':'Alternate Timeline','清代':'Qing Dynasty','ガスライト':'Gaslight','近世':'Early Modern','大正':'Taisho','現代':'Modern','未来':'Future','1920s':'1920s','昭和':'Showa'};for(const id of new Set(ids)){const p=await notion('/pages/'+id);const values=Object.values(p.properties||{});const titleName=plain(values.find(x=>x.type==='title'));if(values.some(x=>x.type==='multi_select'&&x.multi_select.some(t=>t.name.trim()==='時代'))&&eraMap[titleName])eras.push(eraMap[titleName]);const match=values.some(x=>x.type==='multi_select'&&x.multi_select.some(t=>t.name.trim()==='特徴表'));if(match){const name=plain(values.find(x=>x.type==='title'));if(name)traits.push({name})}}console.log('Matched traits:',traits.length);let scenarios;
+try{scenarios=await ongoingScenarios(page)}catch(e){console.warn('継続卓 retained: '+e.message)}
+return {englishName,traits,eras,scenarios}}
 async function syncRecord(page,record){
  const root='3b34fddb0aaa80ddb575d7d169841a7e';
  if(!record||page.id.replaceAll('-','')!=='2f24fddb0aaa80fcac93feb439799cae')return record;
