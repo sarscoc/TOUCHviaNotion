@@ -1562,6 +1562,10 @@ if(new URLSearchParams(location.search).has('archiveCharacter'))document.documen
 .archive-touch #choiceBox .choice-btn{font-size:max(34px,var(--talk-min))!important}
 .archive-touch :is(#characterName,#costumeSelectLabel,#personalPage,.menu-button,.costume-option){font-size:max(24px,var(--ui-min))!important}
 .archive-touch #leftControls{width:max(210px,calc(var(--ui-min) * 7.5))}
+</style><style>
+.archive-touch body #game :is(#clockArea,#clockBottomRow,#newsTicker,#diceButton,#characterName,#personalPage,#openMenu,#menu){display:none!important;visibility:hidden!important}
+.archive-touch #game{touch-action:pan-y}
+@media(min-width:480px){.archive-touch #game #message{width:fit-content!important;max-width:min(720px,60%)!important}}
 </style></head>
 <body>
 
@@ -1632,6 +1636,8 @@ if(new URLSearchParams(location.search).has('archiveCharacter'))document.documen
 
 <script>
 /* 画面全体の自動レスポンシブスケール処理（1920x1080基準） */
+const archivePlayer=document.documentElement.classList.contains('archive-touch');
+let panorama=0;
 function resizeGame() {
     const container = document.getElementById("game-container");
     if(document.documentElement.classList.contains('archive-touch')){
@@ -1639,9 +1645,10 @@ function resizeGame() {
         document.documentElement.style.setProperty('--talk-min',15*px+'px');
         document.documentElement.style.setProperty('--ui-min',12*px+'px');
     }
+    if(archivePlayer){container.style.translate='';panorama=0}
     const baseWidth = 1920;
     const baseHeight = 1080;
-    const mobile = window.innerWidth <= 768 || window.innerWidth / window.innerHeight < 0.82;
+    const mobile = archivePlayer ? innerWidth/innerHeight<1.76 : window.innerWidth <= 768 || window.innerWidth / window.innerHeight < 0.82;
 
     if (mobile) {
         // スマホは16:9全体表示ではなく、中央を縦長寄りに切り取る。
@@ -3256,7 +3263,11 @@ function showDialogueSegment(talk, clickX, clickY, forcePosition = null, { keepF
     const msgHeight = message.offsetHeight || 160;
 
     let messageX, messageY;
-    if (layout.active && forcePosition) {
+    if (archivePlayer && innerWidth>=480 && !forcePosition) {
+        messageX=clickX-msgWidth/2;
+        messageY=clickY-msgHeight-24;
+        if(messageY<26)messageY=clickY+24;
+    } else if (layout.active && forcePosition) {
         messageX = forcePosition.x - (msgWidth / 2);
         messageY = forcePosition.y - (msgHeight / 2);
     } else if (layout.active) {
@@ -4136,9 +4147,37 @@ if (diceButton) {
 setInterval(loadNewsTicker, 10 * 60 * 1000);
 
 /* 起動 */
+if(archivePlayer){
+ let start=null,block=false;
+ game.addEventListener('pointerdown',e=>{
+   block=false;
+   if(!e.isPrimary||!window.mobileLayout.active||e.target.closest('#leftControls,#choiceBox'))return;
+   start={id:e.pointerId,x:e.clientX,y:e.clientY,offset:panorama};
+ });
+ game.addEventListener('pointermove',e=>{
+   if(!start||start.id!==e.pointerId)return;
+   const dx=e.clientX-start.x;
+   if(!block&&(Math.abs(dx)<8||Math.abs(dx)<Math.abs(e.clientY-start.y)))return;
+   if(!block)game.setPointerCapture(e.pointerId);
+   block=true;
+   const l=window.mobileLayout,margin=(1920-l.rightBound+l.leftBound)/2;
+   const next=Math.max(-margin,Math.min(margin,start.offset+dx/l.scale));
+   const delta=next-panorama;panorama=next;
+   l.leftBound=margin-next;l.rightBound=1920-margin-next;
+   document.getElementById('game-container').style.translate=(next*l.scale)+'px 0';
+   const root=document.documentElement.style;
+   root.setProperty('--mobile-left',(l.leftBound+28)+'px');
+   root.setProperty('--mobile-content-left',l.leftBound+'px');
+   if(message.offsetHeight)message.style.left=(message.offsetLeft-delta)+'px';
+   if(choiceBox.offsetHeight)positionChoiceBox();
+ });
+ for(const type of ['pointerup','pointercancel','lostpointercapture'])game.addEventListener(type,e=>{if(start?.id===e.pointerId)start=null});
+ game.addEventListener('click',e=>{if(block){block=false;e.stopImmediatePropagation()}},true)
+}
 window.addEventListener("resize", () => {
     resizeGame();
     if(document.documentElement.classList.contains('archive-touch')){
+        if(message.offsetHeight)message.style.left=Math.max(window.mobileLayout.leftBound+20,Math.min(message.offsetLeft,window.mobileLayout.rightBound-message.offsetWidth-20))+'px';
         if(message.offsetHeight)message.style.top=Math.max(26,Math.min(parseFloat(message.style.top)||26,1054-message.offsetHeight))+'px';
         positionChoiceBox();
     }
