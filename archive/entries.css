@@ -1,6 +1,8 @@
+@import url("https://fonts.googleapis.com/css2?family=BIZ+UDPMincho&display=swap");
 @font-face{font-family:"Special Elite";src:url("fonts/SpecialElite.ttf") format("truetype");font-display:swap;unicode-range:U+0000-024F,U+2000-206F}
 @font-face{font-family:"Hannari Mincho";src:url("fonts/HannariMincho-Regular.otf") format("opentype");font-display:swap}
-:root{--record-entry:"Special Elite","Hannari Mincho","Yu Mincho",serif}
+:root{--record-entry:"Special Elite","BIZ UDPMincho","BIZ UDP明朝 Medium","BIZ UDP明朝","Yu Mincho",serif}
 body .archive-front :is(.entry-text,.af-note,.af-stamp,.af-file){
  font-family:var(--record-entry)!important;font-weight:400!important
 }
+body .archive-front .af-note{display:flex;align-items:center;justify-content:center;text-align:center;white-space:normal;overflow-wrap:anywhere}
