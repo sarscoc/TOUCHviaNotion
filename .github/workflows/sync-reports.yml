@@ -1,9 +1,14 @@
 name: Sync archive reports
 on:
   workflow_dispatch:
+  workflow_run:
+    workflows: [Sync archive CS]
+    types: [completed]
+    branches: [main]
   push:
     branches: [main]
     paths:
+      - 'characters/index.json'
       - 'scripts/sync-reports.mjs'
       - '.github/workflows/sync-reports.yml'
 permissions:
@@ -13,6 +18,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   sync:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
