@@ -444,6 +444,28 @@ header #soundSwitch{background:transparent;color:#ccc;border:1px solid #555;font
 #expandedDesk .report-sliding-paper .profile-body.case-board-body{overflow-y:auto!important;overflow-x:hidden!important;height:0!important;flex:1!important;min-height:0;scrollbar-width:none;-ms-overflow-style:none;overscroll-behavior:contain;touch-action:pan-y;margin-left:-24px;padding:0 0 5px 24px}
 #expandedDesk .report-sliding-paper .profile-body.case-board-body::-webkit-scrollbar{display:none;width:0;height:0}
 #expandedDesk .report-sliding-paper .profile-body.case-dense{margin-left:-10px;padding-left:10px}
+
+/* Portrait phones use a single sheet at a time, without pushing Record off-screen. */
+@media (max-width:700px) and (pointer:coarse),(max-width:700px) and (hover:none){
+ html,body{max-width:100%;overflow-x:hidden}
+ .expanded-dialog[open]{display:flex;align-items:center;justify-content:center;overflow:hidden;padding:0}
+ .expanded-dialog .expanded-close{position:fixed;right:6px;top:max(6px,env(safe-area-inset-top));z-index:40}
+ #expandedDesk.browse{position:relative;display:flex;flex:none;width:100vw;max-width:100vw;min-width:0;height:100dvh;min-height:0;padding:0;align-items:center;justify-content:center;overflow:visible!important}
+ #expandedDesk.browse .paper.current,#desk.browse .paper.current{width:min(calc(100vw - 54px),calc((100dvh - 90px)*220/310),520px);flex:none;min-width:0;min-height:0;max-width:none;height:auto;aspect-ratio:220/310}
+ #desk.browse{min-width:0;max-width:100vw;overflow:hidden!important}
+ #expandedDesk.report-compact.report-open .paper.current{translate:0 0;pointer-events:none}
+ #expandedDesk.report-compact.report-open .paper.current *{pointer-events:none!important}
+ #expandedDesk.report-compact .report-sliding-paper.profile-page.report-paper{padding:20px 10px 10px 10px}
+ #expandedDesk.report-compact.report-open .report-sliding-paper.profile-page.report-paper{z-index:25;left:12px!important;top:max(46px,calc(env(safe-area-inset-top) + 32px))!important;width:calc(100vw - 24px);height:calc(100dvh - 64px - env(safe-area-inset-bottom));transform:translate(0,0) rotate(0);box-shadow:0 3px 12px #0005}
+ #expandedDesk.report-compact.report-closing .report-sliding-paper.profile-page.report-paper{z-index:25}
+ #expandedDesk.report-compact .report-sliding-paper .report-note-index{left:0;top:7.5%;transform:translateX(-70%);z-index:35}
+ #expandedDesk.report-compact.report-open .report-sliding-paper .report-note-index{left:4px;top:-25px;transform:none}
+ #expandedDesk.report-compact .report-note-tab{padding:5px 7px 5px 14px;font-size:10px}
+ #expandedDesk.report-compact .report-sliding-paper .profile-body.case-board-body{margin-left:0;padding:0 0 6px;overflow-y:auto!important;overflow-x:hidden!important;scrollbar-width:none;touch-action:pan-y}
+ #expandedDesk.report-compact .report-letterhead{font-size:10px}
+ #expandedDesk.report-compact .report-sliding-paper .case-stage{width:100%;max-width:100%}
+ .touch-dialog{max-width:calc(100vw - 8px)}
+}
 </style>
 <script>
 (()=>{function fitBase(){if(!matchMedia('(hover:hover) and (pointer:fine)').matches)return;const z=outerWidth>0&&innerWidth>0?outerWidth/innerWidth:1;const w=Math.max(220,Math.min((innerHeight*z-32)*220/310,innerWidth*z-210));document.documentElement.style.setProperty('--archive-base-width',w+'px')}fitBase();window.addEventListener('resize',fitBase)})();
@@ -941,7 +963,7 @@ function attachProfileIndex(host,card,record,reportData,character){
   for(const [key,p] of persons)variation(p.card,'person:'+key);
   const layout=()=>{
    if(!stage.isConnected||!stage.clientWidth)return;
-   const w=stage.clientWidth,available=Math.max(300,card.offsetHeight-82),n=events.length;
+   const w=stage.clientWidth,available=Math.max(300,body.clientHeight||card.offsetHeight-82),n=events.length;
    const nodes=Array.from(persons.values()),left=nodes.filter((p,k)=>k%2===0),right=nodes.filter((p,k)=>k%2===1);
    const count=n+nodes.length;
    // Crowded files: stagger the dated reports across the sheet, then find open
@@ -1101,10 +1123,10 @@ function attachProfileIndex(host,card,record,reportData,character){
  const alignIndex=()=>{
   const w=card.offsetWidth,h=card.offsetHeight,left=card.offsetLeft,top=card.offsetTop;
   host.style.setProperty('--report-left',left+'px');host.style.setProperty('--report-top',top+'px');host.style.setProperty('--report-width',w+'px');host.style.setProperty('--report-height',h+'px');
-  const desktop=matchMedia('(hover:hover) and (pointer:fine)').matches;const side=desktop||innerWidth>=1.92*w+44;
+  const compact=matchMedia('(max-width: 700px) and (pointer: coarse)').matches||matchMedia('(max-width: 700px) and (hover: none)').matches;const desktop=!compact&&matchMedia('(hover:hover) and (pointer:fine)').matches;const side=!compact&&(desktop||innerWidth>=1.92*w+44);host.classList.toggle('report-compact',compact);
   const overlap=Math.max(18,Math.min(38,w*.075));
   const baseLeft=host.getBoundingClientRect().left+left;const tabSpace=tab.offsetWidth+14;const shift=desktop?(w-overlap)/2:Math.max(0,Math.min(side?(w-overlap)/2:65,baseLeft-tabSpace));
-  const recordShift=Math.max(0,w-overlap-shift);
+  const recordShift=compact?0:Math.max(0,w-overlap-shift);
   host.classList.toggle('report-side',side);
   host.style.setProperty('--report-shift',shift+'px');
   host.style.setProperty('--record-shift',recordShift+'px');
