@@ -1,6 +1,7 @@
 {
   "97": {
     "selfId": "a520cd072aa54889b547a6bb30aff30c",
+    "relatedPeople": [],
     "reports": [
       {
         "id": "f1a212f2cc5745d1a299510527ff809d",
@@ -15,13 +16,17 @@
             "id": "59d32c08050045c0bf9c1f607f7b0ba3",
             "name": "ぽ",
             "role": "KEEPER",
-            "url": "https://sarsland.notion.site/59d32c08050045c0bf9c1f607f7b0ba3"
+            "url": "https://sarsland.notion.site/59d32c08050045c0bf9c1f607f7b0ba3",
+            "image": "",
+            "relationship": ""
           },
           {
             "id": "6bf008a05856452daf25fd576d3e6cd6",
             "name": "sars",
             "role": "PLAYER",
-            "url": "https://sarsland.notion.site/sars-6bf008a05856452daf25fd576d3e6cd6"
+            "url": "https://sarsland.notion.site/sars-6bf008a05856452daf25fd576d3e6cd6",
+            "image": "",
+            "relationship": ""
           },
           {
             "id": "a520cd072aa54889b547a6bb30aff30c",
@@ -29,13 +34,16 @@
             "role": "INVESTIGATOR",
             "url": "https://sarsland.notion.site/a520cd072aa54889b547a6bb30aff30c",
             "characterId": "97",
-            "image": "../characters/97/97.webp"
+            "image": "report-images/a520cd072aa54889b547a6bb30aff30c-portrait.png",
+            "relationship": ""
           },
           {
             "id": "d6b1e4787c454274ae010cf9fcfa738d",
             "name": "帝 鳳",
             "role": "CO-INVESTIGATORS",
-            "url": "https://sarsland.notion.site/d6b1e4787c454274ae010cf9fcfa738d"
+            "url": "https://sarsland.notion.site/d6b1e4787c454274ae010cf9fcfa738d",
+            "image": "",
+            "relationship": ""
           }
         ]
       },
@@ -52,31 +60,41 @@
             "id": "0b9ab80a49bc44d5ad16913c858142b8",
             "name": "ひぐも",
             "role": "KEEPER",
-            "url": "https://sarsland.notion.site/0b9ab80a49bc44d5ad16913c858142b8"
+            "url": "https://sarsland.notion.site/0b9ab80a49bc44d5ad16913c858142b8",
+            "image": "",
+            "relationship": ""
           },
           {
             "id": "59d32c08050045c0bf9c1f607f7b0ba3",
             "name": "ぽ",
             "role": "PLAYER",
-            "url": "https://sarsland.notion.site/59d32c08050045c0bf9c1f607f7b0ba3"
+            "url": "https://sarsland.notion.site/59d32c08050045c0bf9c1f607f7b0ba3",
+            "image": "",
+            "relationship": ""
           },
           {
             "id": "6bf008a05856452daf25fd576d3e6cd6",
             "name": "sars",
             "role": "PLAYER",
-            "url": "https://sarsland.notion.site/sars-6bf008a05856452daf25fd576d3e6cd6"
+            "url": "https://sarsland.notion.site/sars-6bf008a05856452daf25fd576d3e6cd6",
+            "image": "",
+            "relationship": ""
           },
           {
             "id": "a84cefb0c64345e5be843301b3651f1a",
             "name": "菽沢",
             "role": "PLAYER",
-            "url": "https://sarsland.notion.site/a84cefb0c64345e5be843301b3651f1a"
+            "url": "https://sarsland.notion.site/a84cefb0c64345e5be843301b3651f1a",
+            "image": "",
+            "relationship": ""
           },
           {
             "id": "fff915c3057f41a88355680606227417",
             "name": "蓮川",
             "role": "PLAYER",
-            "url": "https://sarsland.notion.site/fff915c3057f41a88355680606227417"
+            "url": "https://sarsland.notion.site/fff915c3057f41a88355680606227417",
+            "image": "",
+            "relationship": ""
           },
           {
             "id": "a520cd072aa54889b547a6bb30aff30c",
@@ -84,25 +102,32 @@
             "role": "INVESTIGATOR",
             "url": "https://sarsland.notion.site/a520cd072aa54889b547a6bb30aff30c",
             "characterId": "97",
-            "image": "../characters/97/97.webp"
+            "image": "report-images/a520cd072aa54889b547a6bb30aff30c-portrait.png",
+            "relationship": ""
           },
           {
             "id": "d6b1e4787c454274ae010cf9fcfa738d",
             "name": "帝 鳳",
             "role": "CO-INVESTIGATORS",
-            "url": "https://sarsland.notion.site/d6b1e4787c454274ae010cf9fcfa738d"
+            "url": "https://sarsland.notion.site/d6b1e4787c454274ae010cf9fcfa738d",
+            "image": "",
+            "relationship": ""
           },
           {
             "id": "46a0fd1178704d9e9c99d059aac72ec3",
             "name": "百合枝 将条",
             "role": "CO-INVESTIGATORS",
-            "url": "https://sarsland.notion.site/46a0fd1178704d9e9c99d059aac72ec3"
+            "url": "https://sarsland.notion.site/46a0fd1178704d9e9c99d059aac72ec3",
+            "image": "",
+            "relationship": ""
           },
           {
             "id": "0d470d03e48e49f080d2b3bb7fec684f",
             "name": "葵 ひぐらし",
             "role": "CO-INVESTIGATORS",
-            "url": "https://sarsland.notion.site/0d470d03e48e49f080d2b3bb7fec684f"
+            "url": "https://sarsland.notion.site/0d470d03e48e49f080d2b3bb7fec684f",
+            "image": "",
+            "relationship": ""
           }
         ]
       },
@@ -119,31 +144,41 @@
             "id": "0b9ab80a49bc44d5ad16913c858142b8",
             "name": "ひぐも",
             "role": "KEEPER",
-            "url": "https://sarsland.notion.site/0b9ab80a49bc44d5ad16913c858142b8"
+            "url": "https://sarsland.notion.site/0b9ab80a49bc44d5ad16913c858142b8",
+            "image": "",
+            "relationship": ""
           },
           {
             "id": "fff915c3057f41a88355680606227417",
             "name": "蓮川",
             "role": "PLAYER",
-            "url": "https://sarsland.notion.site/fff915c3057f41a88355680606227417"
+            "url": "https://sarsland.notion.site/fff915c3057f41a88355680606227417",
+            "image": "",
+            "relationship": ""
           },
           {
             "id": "59d32c08050045c0bf9c1f607f7b0ba3",
             "name": "ぽ",
             "role": "PLAYER",
-            "url": "https://sarsland.notion.site/59d32c08050045c0bf9c1f607f7b0ba3"
+            "url": "https://sarsland.notion.site/59d32c08050045c0bf9c1f607f7b0ba3",
+            "image": "",
+            "relationship": ""
           },
           {
             "id": "a84cefb0c64345e5be843301b3651f1a",
             "name": "菽沢",
             "role": "PLAYER",
-            "url": "https://sarsland.notion.site/a84cefb0c64345e5be843301b3651f1a"
+            "url": "https://sarsland.notion.site/a84cefb0c64345e5be843301b3651f1a",
+            "image": "",
+            "relationship": ""
           },
           {
             "id": "6bf008a05856452daf25fd576d3e6cd6",
             "name": "sars",
             "role": "PLAYER",
-            "url": "https://sarsland.notion.site/sars-6bf008a05856452daf25fd576d3e6cd6"
+            "url": "https://sarsland.notion.site/sars-6bf008a05856452daf25fd576d3e6cd6",
+            "image": "",
+            "relationship": ""
           },
           {
             "id": "a520cd072aa54889b547a6bb30aff30c",
@@ -151,31 +186,40 @@
             "role": "INVESTIGATOR",
             "url": "https://sarsland.notion.site/a520cd072aa54889b547a6bb30aff30c",
             "characterId": "97",
-            "image": "../characters/97/97.webp"
+            "image": "report-images/a520cd072aa54889b547a6bb30aff30c-portrait.png",
+            "relationship": ""
           },
           {
             "id": "d6b1e4787c454274ae010cf9fcfa738d",
             "name": "帝 鳳",
             "role": "CO-INVESTIGATORS",
-            "url": "https://sarsland.notion.site/d6b1e4787c454274ae010cf9fcfa738d"
+            "url": "https://sarsland.notion.site/d6b1e4787c454274ae010cf9fcfa738d",
+            "image": "",
+            "relationship": ""
           },
           {
             "id": "46a0fd1178704d9e9c99d059aac72ec3",
             "name": "百合枝 将条",
             "role": "CO-INVESTIGATORS",
-            "url": "https://sarsland.notion.site/46a0fd1178704d9e9c99d059aac72ec3"
+            "url": "https://sarsland.notion.site/46a0fd1178704d9e9c99d059aac72ec3",
+            "image": "",
+            "relationship": ""
           },
           {
             "id": "0d470d03e48e49f080d2b3bb7fec684f",
             "name": "葵 ひぐらし",
             "role": "CO-INVESTIGATORS",
-            "url": "https://sarsland.notion.site/0d470d03e48e49f080d2b3bb7fec684f"
+            "url": "https://sarsland.notion.site/0d470d03e48e49f080d2b3bb7fec684f",
+            "image": "",
+            "relationship": ""
           },
           {
             "id": "06796c5b85294da3bea24d9c3de4cc2a",
             "name": "鳴海 暁",
             "role": "CO-INVESTIGATORS",
-            "url": "https://sarsland.notion.site/06796c5b85294da3bea24d9c3de4cc2a"
+            "url": "https://sarsland.notion.site/06796c5b85294da3bea24d9c3de4cc2a",
+            "image": "",
+            "relationship": ""
           }
         ]
       }
@@ -183,6 +227,7 @@
   },
   "143": {
     "selfId": "2f24fddb0aaa80fcac93feb439799cae",
+    "relatedPeople": [],
     "reports": [
       {
         "id": "3014fddb0aaa80d58a70db0276ad380d",
@@ -198,19 +243,25 @@
             "id": "75f599ac559440ce8e2a1d1ac12a28fe",
             "name": "よんはーふ",
             "role": "KEEPER",
-            "url": "https://sarsland.notion.site/75f599ac559440ce8e2a1d1ac12a28fe"
+            "url": "https://sarsland.notion.site/75f599ac559440ce8e2a1d1ac12a28fe",
+            "image": "",
+            "relationship": ""
           },
           {
             "id": "5d8a9c87921c4284b8c7153e2624565d",
             "name": "りえこ",
             "role": "PLAYER",
-            "url": "https://sarsland.notion.site/5d8a9c87921c4284b8c7153e2624565d"
+            "url": "https://sarsland.notion.site/5d8a9c87921c4284b8c7153e2624565d",
+            "image": "",
+            "relationship": ""
           },
           {
             "id": "6bf008a05856452daf25fd576d3e6cd6",
             "name": "sars",
             "role": "PLAYER",
-            "url": "https://sarsland.notion.site/sars-6bf008a05856452daf25fd576d3e6cd6"
+            "url": "https://sarsland.notion.site/sars-6bf008a05856452daf25fd576d3e6cd6",
+            "image": "",
+            "relationship": ""
           },
           {
             "id": "2f24fddb0aaa80fcac93feb439799cae",
@@ -218,13 +269,16 @@
             "role": "INVESTIGATOR",
             "url": "https://sarsland.notion.site/2f24fddb0aaa80fcac93feb439799cae",
             "characterId": "143",
-            "image": "../characters/143/143.webp"
+            "image": "report-images/2f24fddb0aaa80fcac93feb439799cae-portrait.png",
+            "relationship": ""
           },
           {
             "id": "3014fddb0aaa80d18b2ad9fc27a00392",
             "name": "外側 弥十郎",
             "role": "CO-INVESTIGATORS",
-            "url": "https://sarsland.notion.site/3014fddb0aaa80d18b2ad9fc27a00392"
+            "url": "https://sarsland.notion.site/3014fddb0aaa80d18b2ad9fc27a00392",
+            "image": "",
+            "relationship": "友人・・・？"
           }
         ]
       }
@@ -232,6 +286,7 @@
   },
   "144": {
     "selfId": "32b4fddb0aaa80199ca4fbaafcea63bc",
+    "relatedPeople": [],
     "reports": [
       {
         "id": "2ff4fddb0aaa805a9511d716ac899364",
@@ -246,31 +301,41 @@
             "id": "2ff4fddb0aaa80f7a7eef9d5291264e4",
             "name": "つゆり",
             "role": "KEEPER",
-            "url": "https://sarsland.notion.site/2ff4fddb0aaa80f7a7eef9d5291264e4"
+            "url": "https://sarsland.notion.site/2ff4fddb0aaa80f7a7eef9d5291264e4",
+            "image": "",
+            "relationship": ""
           },
           {
             "id": "6bf008a05856452daf25fd576d3e6cd6",
             "name": "sars",
             "role": "PLAYER",
-            "url": "https://sarsland.notion.site/sars-6bf008a05856452daf25fd576d3e6cd6"
+            "url": "https://sarsland.notion.site/sars-6bf008a05856452daf25fd576d3e6cd6",
+            "image": "",
+            "relationship": ""
           },
           {
             "id": "923c9cd0363a442c9c997cd2f11c66e4",
             "name": "せゆぎ",
             "role": "PLAYER",
-            "url": "https://sarsland.notion.site/923c9cd0363a442c9c997cd2f11c66e4"
+            "url": "https://sarsland.notion.site/923c9cd0363a442c9c997cd2f11c66e4",
+            "image": "",
+            "relationship": ""
           },
           {
             "id": "012fa5a628eb4967866095d963f705d2",
             "name": "すぐる",
             "role": "PLAYER",
-            "url": "https://sarsland.notion.site/012fa5a628eb4967866095d963f705d2"
+            "url": "https://sarsland.notion.site/012fa5a628eb4967866095d963f705d2",
+            "image": "",
+            "relationship": ""
           },
           {
             "id": "18a77da8f4324f3b84a309a058265546",
             "name": "ろとう",
             "role": "PLAYER",
-            "url": "https://sarsland.notion.site/18a77da8f4324f3b84a309a058265546"
+            "url": "https://sarsland.notion.site/18a77da8f4324f3b84a309a058265546",
+            "image": "",
+            "relationship": ""
           },
           {
             "id": "32b4fddb0aaa80199ca4fbaafcea63bc",
@@ -278,25 +343,32 @@
             "role": "INVESTIGATOR",
             "url": "https://sarsland.notion.site/32b4fddb0aaa80199ca4fbaafcea63bc",
             "characterId": "144",
-            "image": "../characters/144/144.webp"
+            "image": "report-images/32b4fddb0aaa80199ca4fbaafcea63bc-portrait.png",
+            "relationship": ""
           },
           {
             "id": "2ff4fddb0aaa80b0adedff4173737237",
             "name": "白馬 唯二",
             "role": "CO-INVESTIGATORS",
-            "url": "https://sarsland.notion.site/2ff4fddb0aaa80b0adedff4173737237"
+            "url": "https://sarsland.notion.site/2ff4fddb0aaa80b0adedff4173737237",
+            "image": "report-images/2ff4fddb0aaa80b0adedff4173737237-portrait.png",
+            "relationship": ""
           },
           {
             "id": "2ff4fddb0aaa80808aa3f4f2491071a3",
             "name": "宇星 寒夜",
             "role": "CO-INVESTIGATORS",
-            "url": "https://sarsland.notion.site/2ff4fddb0aaa80808aa3f4f2491071a3"
+            "url": "https://sarsland.notion.site/2ff4fddb0aaa80808aa3f4f2491071a3",
+            "image": "",
+            "relationship": ""
           },
           {
             "id": "2ff4fddb0aaa8006b69ee770a5702d9e",
             "name": "海棠 粟国",
             "role": "CO-INVESTIGATORS",
-            "url": "https://sarsland.notion.site/2ff4fddb0aaa8006b69ee770a5702d9e"
+            "url": "https://sarsland.notion.site/2ff4fddb0aaa8006b69ee770a5702d9e",
+            "image": "",
+            "relationship": ""
           }
         ]
       }
