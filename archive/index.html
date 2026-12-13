@@ -276,7 +276,7 @@ header #soundSwitch{background:transparent;color:#ccc;border:1px solid #555;font
 #expandedDesk:has(.case-board-body) .profile-body{overflow:visible;flex:none;height:auto}
 #expandedDesk:has(.case-board-body){overflow:visible!important}
 #expandedDesk .case-network .case-network-label{background:none;border:0;box-shadow:none;color:#9d3030;font-weight:700;padding:0 2px;text-shadow:1px 1px #fff,-1px -1px #fff;transform:translate(-50%,-115%) rotate(-2deg)}
-@media(min-width:800px){#expandedDesk:has(.case-board-body) .profile-page{left:-12%;right:-12%}}
+@media(min-width:800px){#expandedDesk:has(.case-board-body) .profile-page{left:5%;right:5%}#expandedDesk:has(.case-board-body) .profile-page.case-crowded{left:-5%;right:-5%}}
 </style>
 <header lang="en"><h1>SARSLAND / ARCHIVE</h1><button id="refresh">REFRESH</button><button id="grid" aria-pressed="true">GRID</button><button id="browse">BROWSE</button><button id="scatter">SCATTER</button><button id="stack">STACK</button><button type="button" id="soundSwitch">SOUND ON</button><a href="../">TOUCH</a></header><p id="status" role="status"></p><main id="desk" class="grid"></main><nav id="browseControls" hidden><button id="prev">← PREV</button><input id="pageNumber" type="number" min="1" aria-label="File number"><span id="pageTotal"></span><button id="next">NEXT →</button></nav><footer id="credits" lang="en">Call of Cthulhu is copyright ©1981, 2015, 2019 by Chaosium Inc. ;all rights reserved. Arranged by Arclight Inc. Call of Cthulhu is a registered trademark of Chaosium Inc. PUBLISHED BY KADOKAWA CORPORATION　<span lang="ja">「クトゥルフ神話TRPG」</span></footer>
 <script>
@@ -700,7 +700,7 @@ function attachProfileIndex(host,card,record,reportData,character){
   for(const edge of edges){edge.line=document.createElementNS(ns,'path');if(edge.shared)edge.line.classList.add('case-shared-thread');svg.append(edge.line);if(edge.label)edge.tag=el('div',edge.label,stage,'case-edge-label case-network-label')}
   const layout=()=>{
    if(!stage.isConnected||!stage.clientWidth)return;
-   const w=stage.clientWidth,count=events.length+persons.size;
+   const count=events.length+persons.size;page.classList.toggle('case-crowded',count>=9);const w=stage.clientWidth;
    const pw=Math.max(48,Math.min(78,w*.18,w/(Math.sqrt(count+1)*2.1))),ew=Math.min(210,Math.max(100,w*.43));
    const nodes=Array.from(persons.values()),left=nodes.filter((p,k)=>k%2===0),right=nodes.filter((p,k)=>k%2===1);
    const eh=ew*.625+44,ph=pw*1.25+40,rows=Math.ceil(events.length/2);
@@ -710,7 +710,7 @@ function attachProfileIndex(host,card,record,reportData,character){
    place(origin,cx,cy,pw*1.1);
    events.forEach((e,k)=>{const above=k%2===0,row=Math.floor(k/2);place(e.card,cx,cy+(above?-1:1)*(ph*.55+eh*.5+23+row*(eh+28)),ew)});
    for(const [side,items] of [[-1,left],[1,right]])items.forEach((p,k)=>{const related=p.events.map(e=>parseFloat(e.card.style.top));const preferred=related.length?related.reduce((a,b)=>a+b,0)/related.length:cy; p.preferred=preferred});
-   for(const [side,items] of [[-1,left],[1,right]]){items.sort((a,b)=>a.preferred-b.preferred);let last=ph/2-10;items.forEach((p,k)=>{const y=Math.min(height-ph/2-(items.length-1-k)*(ph+18),Math.max(last+ph+18,p.preferred));place(p.card,cx+side*(w/2-pw/2+3),y,pw);last=y})}
+   for(const [side,items] of [[-1,left],[1,right]]){items.sort((a,b)=>a.preferred-b.preferred);let last=ph/2-10;items.forEach((p,k)=>{const y=Math.min(height-ph/2-(items.length-1-k)*(ph+18),Math.max(last+ph+18,p.preferred));place(p.card,cx+side*(w/2-pw/2-14),y,pw);last=y})}
    const b=stage.getBoundingClientRect();svg.setAttribute('viewBox','0 0 '+b.width+' '+b.height);
    const cards=[origin,...events.map(e=>e.card),...nodes.map(p=>p.card)];
    const rect=node=>{const r=node.getBoundingClientRect();return {l:r.left-b.left,r:r.right-b.left,t:r.top-b.top,b:r.bottom-b.top,x:r.left+r.width/2-b.left,y:r.top+r.height/2-b.top}};
@@ -731,7 +731,7 @@ function attachProfileIndex(host,card,record,reportData,character){
   };
   const ro=new ResizeObserver(layout);ro.observe(stage);board._threadCleanup=()=>ro.disconnect();requestAnimationFrame(layout);
  }
- function setTab(name){if(csDrag?.card===card)return;const on=name!=='File';if(on)card.classList.remove('cs-back');host.classList.toggle('profile-open',on);page.hidden=!on;for(const b of tabs.children)b.setAttribute('aria-pressed',String(b.textContent===name));if(!on)return;title.textContent=name.toUpperCase();title.hidden=name==='Investigators';nav.hidden=name==='Investigators';nav.replaceChildren();for(const b of body.querySelectorAll('.case-board'))b._threadCleanup?.();body.replaceChildren();body.classList.remove('case-board-body');if(name==='Profile')renderProfile();else renderInvestigators();body.scrollTop=0}
+ function setTab(name){if(csDrag?.card===card)return;const on=name!=='File';if(on)card.classList.remove('cs-back');host.classList.toggle('profile-open',on);page.hidden=!on;for(const b of tabs.children)b.setAttribute('aria-pressed',String(b.textContent===name));if(!on)return;title.textContent=name.toUpperCase();title.hidden=name==='Investigators';nav.hidden=name==='Investigators';nav.replaceChildren();for(const b of body.querySelectorAll('.case-board'))b._threadCleanup?.();body.replaceChildren();body.classList.remove('case-board-body');page.classList.remove('case-crowded');if(name==='Profile')renderProfile();else renderInvestigators();body.scrollTop=0}
  for(const name of definitions){const b=el('button',name,tabs);b.type='button';b.onclick=()=>setTab(name)}
  card._showProfile=()=>setTab('Profile');host.append(page,tabs);setTab('File');
  const alignIndex=()=>{tabs.style.setProperty('--paper-edge-x',(card.offsetLeft+2)+'px');tabs.style.setProperty('--paper-edge-y',(card.offsetTop+card.offsetHeight*.05)+'px')};
