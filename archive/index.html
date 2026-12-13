@@ -108,6 +108,7 @@ header #soundSwitch{background:transparent;color:#ccc;border:1px solid #555;font
 
 /* Paper-side index: profile uses the existing archive paper background. */
 #expandedDesk .profile-index{position:absolute;left:var(--paper-edge-x,12px);top:var(--paper-edge-y,5%);transform:translateX(-100%);display:flex;flex-direction:column;align-items:flex-end;gap:4px;z-index:35;touch-action:manipulation}
+#expandedDesk > .paper.cs-back ~ .profile-index,#expandedDesk > .paper[style*="visibility: hidden"] ~ .profile-index{display:none!important}
 #expandedDesk .profile-index button{display:block;width:auto;min-height:0;writing-mode:vertical-rl;transform:rotate(180deg);padding:10px 6px;border:0;border-radius:0 2px 2px 0;background:#d6d6d6;color:#626262;font:700 11px Lato,Arial,sans-serif;cursor:pointer;box-shadow:none;white-space:nowrap}
 #expandedDesk .profile-index button[aria-pressed="true"]{padding-right:10px;background:#bcbcbc;color:#444;box-shadow:none;filter:none}
 #expandedDesk.profile-open .paper.current .af-sheet>:not(.af-file){visibility:hidden!important}
