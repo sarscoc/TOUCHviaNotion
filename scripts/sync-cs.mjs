@@ -16,6 +16,13 @@ function propText(p){
  if(p.type==='formula'){const f=p.formula;return String(f?.[f.type]??'')}
  return plain(p)
 }
+function frontProfile(page,old){
+ const props=page.properties||{},key=s=>String(s).normalize('NFKC').replace(/[\s\p{Cf}]/gu,'').toLowerCase();
+ const fields={status:['ステータス','status'],era:['時代','era'],job:['職業','job'],gender:['性別','gender','sex'],age:['年齢','age'],birth:['誕生日','birth','birthday'],mbti:['16Type','MBTI'],sign:['星座','sign'],area:['地理','area'],attr:['属性','attr','モチーフ'],color:['文字色','color']};
+ const result={...Object.fromEntries(old?.record?.profile||[]),...old?.frontProfile};
+ for(const [name,aliases] of Object.entries(fields)){const match=Object.entries(props).find(([k])=>aliases.some(a=>key(k)===key(a)));if(!match)continue;const p=match[1];let value=p.type==='date'?(p.date?.start||''):propText(p);if(name==='birth'&&/^\d{4}-\d{2}-\d{2}/.test(value))value=value.slice(5,7)+'月'+value.slice(8,10)+'日';if(name==='age'&&/^\d+$/.test(value))value+='歳';result[name]=value}
+ return result
+}
 async function relationIds(page,rel){
  if(!rel?.has_more)return (rel?.relation||[]).map(x=>x.id);
  const ids=[];let cursor;do{const r=await notion('/pages/'+page.id+'/properties/'+encodeURIComponent(rel.id)+'?page_size=100'+(cursor?'&start_cursor='+encodeURIComponent(cursor):''));for(const x of r.results||[])if(x.relation?.id)ids.push(x.relation.id);cursor=r.has_more?r.next_cursor:null}while(cursor);return ids
@@ -87,7 +94,7 @@ async function syncRecord(page,record){
  return next
 }
 let old={};try{old=await read('archive/cs-data.json')}catch{}
-let ok=0;for(const p of await read('characters/index.json')){try{const c=await read('characters/'+p);const id=String(c.page||'').match(/[a-f0-9]{32}(?=$|[?#])/i)?.[0];if(!id)throw Error('Notion page ID missing');const page=await notion('/pages/'+id);let ids=links(page.properties);if(!ids.length)ids=await blocks(id);ids=[...new Set(ids)];if(ids.length!==1)throw Error('CS link count '+ids.length);const r=await fetch('https://charasheet.vampire-blood.net/'+ids[0]+'.json',{signal:AbortSignal.timeout(20000),redirect:'error'});if(!r.ok)throw Error('CS '+r.status);const d=await r.json();if(!d.pc_name||d.NA1==null)throw Error('Unsupported CS');let meta={englishName:old[c.id]?.englishName||'',traits:old[c.id]?.traits||[]};try{meta=await metadata(page)}catch(e){console.warn('Metadata '+c.id+': '+e.message)}let record=old[c.id]?.record;
+let ok=0,profiles=0;for(const p of await read('characters/index.json')){try{const c=await read('characters/'+p);const id=String(c.page||'').match(/[a-f0-9]{32}(?=$|[?#])/i)?.[0];if(!id)throw Error('Notion page ID missing');const page=await notion('/pages/'+id);const fp=frontProfile(page,old[c.id]);old[c.id]={...old[c.id],frontProfile:fp};profiles++;let ids=links(page.properties);if(!ids.length)ids=await blocks(id);ids=[...new Set(ids)];if(ids.length!==1)throw Error('CS link count '+ids.length);const r=await fetch('https://charasheet.vampire-blood.net/'+ids[0]+'.json',{signal:AbortSignal.timeout(20000),redirect:'error'});if(!r.ok)throw Error('CS '+r.status);const d=await r.json();if(!d.pc_name||d.NA1==null)throw Error('Unsupported CS');let meta={englishName:old[c.id]?.englishName||'',traits:old[c.id]?.traits||[]};try{meta=await metadata(page)}catch(e){console.warn('Metadata '+c.id+': '+e.message)}let record=old[c.id]?.record;
 if(record)try{record=await syncRecord(page,record)}catch(e){console.warn('Record retained:',e.message)}
-const introProp=Object.entries(page.properties||{}).find(([k])=>k.trim()==='イントロ')?.[1];const intro=introProp?propText(introProp):old[c.id]?.intro;old[c.id]={record,...normalize(d),...meta,intro,scenarios:meta.scenarios??old[c.id]?.scenarios??[],sourceUrl:'https://charasheet.vampire-blood.net/'+ids[0]};ok++;console.log('Synced '+c.id)}catch(e){console.warn(p+': '+e.message)}await new Promise(r=>setTimeout(r,400))}
-if(!ok)throw Error('No sheets synced; previous data preserved');await writeFile('archive/cs-data.json',JSON.stringify(old,null,2)+'\n');
+const introProp=Object.entries(page.properties||{}).find(([k])=>k.trim()==='イントロ')?.[1];const intro=introProp?propText(introProp):old[c.id]?.intro;old[c.id]={record,...normalize(d),...meta,frontProfile:fp,intro,scenarios:meta.scenarios??old[c.id]?.scenarios??[],sourceUrl:'https://charasheet.vampire-blood.net/'+ids[0]};ok++;console.log('Synced '+c.id)}catch(e){console.warn(p+': '+e.message)}await new Promise(r=>setTimeout(r,400))}
+if(!ok&&!profiles)throw Error('No sheets or profiles synced; previous data preserved');await writeFile('archive/cs-data.json',JSON.stringify(old,null,2)+'\n');
