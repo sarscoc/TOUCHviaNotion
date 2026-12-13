@@ -410,6 +410,10 @@ header #soundSwitch{background:transparent;color:#ccc;border:1px solid #555;font
  #desk.grid{grid-template-columns:repeat(auto-fill,220px)}
  #desk.grid .paper{width:220px;max-width:none}
 }
+
+.notion-reader .notion-resize-grip{z-index:6;width:22px;height:22px;background:repeating-linear-gradient(135deg,transparent 0 2px,#777 2px 3px) right 3px bottom 3px/11px 11px no-repeat;cursor:nwse-resize}
+.notion-reader:not(.wide):not(.folded) .notion-reader-body{border-bottom-right-radius:0;padding-bottom:24px}
+.notion-reader.resizing,.notion-reader.resizing *{cursor:nwse-resize!important;user-select:none!important}
 </style>
 <header lang="en"><h1>SARSLAND / ARCHIVE</h1><button id="refresh">REFRESH</button><button id="grid" aria-pressed="true">GRID</button><button id="browse">BROWSE</button><button id="scatter">SCATTER</button><button id="stack">STACK</button><button type="button" id="soundSwitch">SOUND ON</button><a href="../">TOUCH</a></header><p id="status" role="status"></p><main id="desk" class="grid"></main><nav id="browseControls" hidden><button id="prev">← PREV</button><input id="pageNumber" type="number" min="1" aria-label="File number"><span id="pageTotal"></span><button id="next">NEXT →</button></nav><footer id="credits" lang="en">Call of Cthulhu is copyright ©1981, 2015, 2019 by Chaosium Inc. ;all rights reserved. Arranged by Arclight Inc. Call of Cthulhu is a registered trademark of Chaosium Inc. PUBLISHED BY KADOKAWA CORPORATION　<span lang="ja">「クトゥルフ神話TRPG」</span></footer>
 <script>
@@ -817,15 +821,31 @@ function openArchivePage(card,data,kind){
  else{if(isReport){const report=data.content?.properties?.find(([k])=>k.trim().toLowerCase()==='report')?.[1];if(report){const section=el('section',report);section.className='notion-callout'}}for(const src of (data.images||[]).slice(1))image(src);if(!data.content)el('p','Notion本文は同期後に表示されます。現在は保存済みの資料を表示しています。')}
  if(data.content?.partial)el('p','一部の本文は取得できませんでした。');
  if(url)external(url,'Notionで元ページを開く ↗');
- modal.append(head,body);root.append(modal);archiveSound('open');
+ const grip=document.createElement('div');grip.className='touch-grip notion-resize-grip';grip.title='ドラッグで幅と高さを調整';grip.setAttribute('aria-hidden','true');
+ modal.append(head,body,grip);root.append(modal);archiveSound('open');
  modal.raise=()=>{for(const w of document.querySelectorAll('.touch-dialog'))w.style.zIndex=w===modal?'2147483647':'2147483646'};
  modal.addEventListener('pointerdown',modal.raise,true);modal.raise();
  const move=(x,y)=>{modal.style.left=Math.max(0,Math.min(innerWidth-modal.offsetWidth,x))+'px';modal.style.top=Math.max(0,Math.min(innerHeight-modal.offsetHeight,y))+'px'};
- modal.fit=()=>{if(modal.classList.contains('wide')){modal.style.width=Math.max(240,innerWidth-24)+'px';body.style.height=Math.max(120,innerHeight-70)+'px';move(12,12)}else{modal.style.width=Math.min(550,innerWidth-16)+'px';body.style.height=Math.min(640,innerHeight-90)+'px';move(modal.offsetLeft,modal.offsetTop)}};
- modal.style.width=Math.min(550,innerWidth-16)+'px';body.style.height=Math.min(640,innerHeight-90)+'px';
+ let size={w:550,h:640},restore=null;
+ const applySize=(w,h,x=modal.offsetLeft,y=modal.offsetTop)=>{
+   const maxW=Math.max(1,innerWidth-12),maxH=Math.max(1,innerHeight-head.offsetHeight-18);
+   modal.style.width=Math.min(maxW,Math.max(230,w))+'px';
+   body.style.height=Math.min(maxH,Math.max(100,h))+'px';
+   move(x,y);
+ };
+ modal.fit=()=>{if(modal.classList.contains('wide')&&!modal.classList.contains('folded'))applySize(innerWidth-24,innerHeight-head.offsetHeight-36,12,12);else applySize(size.w,size.h)};
+ modal.fit();
  const r=card.getBoundingClientRect();move(r.left>innerWidth-r.right?Math.max(8,r.left-modal.offsetWidth-16):Math.min(innerWidth-modal.offsetWidth-8,r.right+16),Math.max(8,r.top+18));
  mini.onclick=()=>{const folded=modal.classList.toggle('folded');mini.textContent=folded?'□':'−';mini.setAttribute('aria-label',folded?'元に戻す':'最小化');modal.fit()};
- zoom.onclick=()=>{modal.classList.remove('folded');mini.textContent='−';modal.classList.toggle('wide');zoom.textContent=modal.classList.contains('wide')?'❐':'□';modal.fit()};
+ zoom.onclick=()=>{
+   modal.classList.remove('folded');mini.textContent='−';mini.setAttribute('aria-label','最小化');
+   if(modal.classList.contains('wide')){modal.classList.remove('wide');zoom.textContent='□';zoom.setAttribute('aria-label','拡大');if(restore){applySize(size.w,size.h,restore.x,restore.y);restore=null}else modal.fit()}
+   else{restore={x:modal.offsetLeft,y:modal.offsetTop};modal.classList.add('wide');zoom.textContent='❐';zoom.setAttribute('aria-label','元のサイズに戻す');modal.fit()}
+ };
+ let sizing=null;
+ grip.onpointerdown=e=>{if(e.button!==0||sizing)return;e.preventDefault();e.stopPropagation();grip.setPointerCapture(e.pointerId);sizing={id:e.pointerId,x:e.clientX,y:e.clientY,w:modal.offsetWidth,h:body.offsetHeight,left:modal.offsetLeft,top:modal.offsetTop};modal.classList.add('resizing')};
+ grip.onpointermove=e=>{if(sizing?.id!==e.pointerId)return;const maxW=Math.max(1,innerWidth-sizing.left-4),maxH=Math.max(1,innerHeight-sizing.top-head.offsetHeight-10);size={w:Math.min(maxW,Math.max(230,sizing.w+e.clientX-sizing.x)),h:Math.min(maxH,Math.max(100,sizing.h+e.clientY-sizing.y))};applySize(size.w,size.h,sizing.left,sizing.top)};
+ grip.onpointerup=grip.onpointercancel=grip.onlostpointercapture=e=>{if(sizing?.id===e.pointerId){sizing=null;modal.classList.remove('resizing')}};
  close.onclick=()=>modal.remove();
  let drag;head.onpointerdown=e=>{if(e.button!==0||e.target.closest('button'))return;e.preventDefault();head.setPointerCapture(e.pointerId);drag=[e.pointerId,e.clientX-modal.offsetLeft,e.clientY-modal.offsetTop]};head.onpointermove=e=>{if(drag?.[0]===e.pointerId)move(e.clientX-drag[1],e.clientY-drag[2])};head.onpointerup=head.onpointercancel=head.onlostpointercapture=()=>drag=null;
 }
