@@ -1,4 +1,772 @@
 {
+  "85": {
+    "stats": {
+      "STR": "13",
+      "CON": "11",
+      "POW": "16",
+      "DEX": "7",
+      "APP": "15",
+      "SIZ": "12",
+      "INT": "16",
+      "EDU": "11",
+      "SAN": "60",
+      "HP": "12",
+      "MP": "16"
+    },
+    "ability": {
+      "STR": {
+        "other": "",
+        "temporary": ""
+      },
+      "CON": {
+        "other": "",
+        "temporary": ""
+      },
+      "POW": {
+        "other": "",
+        "temporary": ""
+      },
+      "DEX": {
+        "other": "",
+        "temporary": ""
+      },
+      "APP": {
+        "other": "",
+        "temporary": ""
+      },
+      "SIZ": {
+        "other": "",
+        "temporary": ""
+      },
+      "INT": {
+        "other": "",
+        "temporary": ""
+      },
+      "EDU": {
+        "other": "",
+        "temporary": ""
+      }
+    },
+    "skills": [
+      {
+        "name": "回避",
+        "category": "TB",
+        "value": 70,
+        "initial": "14",
+        "occupation": "",
+        "interest": "10",
+        "growth": "10",
+        "other": "36"
+      },
+      {
+        "name": "キック",
+        "category": "TB",
+        "value": 25,
+        "initial": "25",
+        "occupation": "",
+        "interest": "",
+        "growth": "",
+        "other": ""
+      },
+      {
+        "name": "組みつき",
+        "category": "TB",
+        "value": 25,
+        "initial": "25",
+        "occupation": "",
+        "interest": "",
+        "growth": "",
+        "other": ""
+      },
+      {
+        "name": "こぶし",
+        "category": "TB",
+        "value": 50,
+        "initial": "50",
+        "occupation": "",
+        "interest": "",
+        "growth": "",
+        "other": ""
+      },
+      {
+        "name": "頭突き",
+        "category": "TB",
+        "value": 69,
+        "initial": "10",
+        "occupation": "",
+        "interest": "",
+        "growth": "19",
+        "other": "40"
+      },
+      {
+        "name": "投擲",
+        "category": "TB",
+        "value": 25,
+        "initial": "25",
+        "occupation": "",
+        "interest": "",
+        "growth": "",
+        "other": ""
+      },
+      {
+        "name": "マーシャルアーツ",
+        "category": "TB",
+        "value": 1,
+        "initial": "1",
+        "occupation": "",
+        "interest": "",
+        "growth": "",
+        "other": ""
+      },
+      {
+        "name": "拳銃",
+        "category": "TB",
+        "value": 20,
+        "initial": "20",
+        "occupation": "",
+        "interest": "",
+        "growth": "",
+        "other": ""
+      },
+      {
+        "name": "サブマシンガン",
+        "category": "TB",
+        "value": 15,
+        "initial": "15",
+        "occupation": "",
+        "interest": "",
+        "growth": "",
+        "other": ""
+      },
+      {
+        "name": "ショットガン",
+        "category": "TB",
+        "value": 81,
+        "initial": "30",
+        "occupation": "30",
+        "interest": "",
+        "growth": "1",
+        "other": "20"
+      },
+      {
+        "name": "マシンガン",
+        "category": "TB",
+        "value": 15,
+        "initial": "15",
+        "occupation": "",
+        "interest": "",
+        "growth": "",
+        "other": ""
+      },
+      {
+        "name": "ライフル",
+        "category": "TB",
+        "value": 80,
+        "initial": "25",
+        "occupation": "30",
+        "interest": "",
+        "growth": "",
+        "other": "25"
+      },
+      {
+        "name": "応急手当",
+        "category": "TF",
+        "value": 30,
+        "initial": "30",
+        "occupation": "",
+        "interest": "",
+        "growth": "",
+        "other": ""
+      },
+      {
+        "name": "鍵開け",
+        "category": "TF",
+        "value": 1,
+        "initial": "1",
+        "occupation": "",
+        "interest": "",
+        "growth": "",
+        "other": ""
+      },
+      {
+        "name": "隠す",
+        "category": "TF",
+        "value": 15,
+        "initial": "15",
+        "occupation": "",
+        "interest": "",
+        "growth": "",
+        "other": ""
+      },
+      {
+        "name": "隠れる",
+        "category": "TF",
+        "value": 10,
+        "initial": "10",
+        "occupation": "",
+        "interest": "",
+        "growth": "",
+        "other": ""
+      },
+      {
+        "name": "聞き耳",
+        "category": "TF",
+        "value": 80,
+        "initial": "25",
+        "occupation": "",
+        "interest": "30",
+        "growth": "",
+        "other": "25"
+      },
+      {
+        "name": "忍び歩き",
+        "category": "TF",
+        "value": 10,
+        "initial": "10",
+        "occupation": "",
+        "interest": "",
+        "growth": "",
+        "other": ""
+      },
+      {
+        "name": "写真術",
+        "category": "TF",
+        "value": 10,
+        "initial": "10",
+        "occupation": "",
+        "interest": "",
+        "growth": "",
+        "other": ""
+      },
+      {
+        "name": "精神分析",
+        "category": "TF",
+        "value": 56,
+        "initial": "1",
+        "occupation": "",
+        "interest": "",
+        "growth": "6",
+        "other": "49"
+      },
+      {
+        "name": "追跡",
+        "category": "TF",
+        "value": 10,
+        "initial": "10",
+        "occupation": "",
+        "interest": "",
+        "growth": "",
+        "other": ""
+      },
+      {
+        "name": "登攀",
+        "category": "TF",
+        "value": 40,
+        "initial": "40",
+        "occupation": "",
+        "interest": "",
+        "growth": "",
+        "other": ""
+      },
+      {
+        "name": "図書館",
+        "category": "TF",
+        "value": 80,
+        "initial": "25",
+        "occupation": "30",
+        "interest": "",
+        "growth": "",
+        "other": "25"
+      },
+      {
+        "name": "目星",
+        "category": "TF",
+        "value": 80,
+        "initial": "25",
+        "occupation": "",
+        "interest": "30",
+        "growth": "",
+        "other": "25"
+      },
+      {
+        "name": "運転",
+        "category": "TA",
+        "value": 20,
+        "initial": "20",
+        "occupation": "",
+        "interest": "",
+        "growth": "",
+        "other": ""
+      },
+      {
+        "name": "機械修理",
+        "category": "TA",
+        "value": 78,
+        "initial": "20",
+        "occupation": "",
+        "interest": "10",
+        "growth": "8",
+        "other": "40"
+      },
+      {
+        "name": "重機械操作",
+        "category": "TA",
+        "value": 1,
+        "initial": "1",
+        "occupation": "",
+        "interest": "",
+        "growth": "",
+        "other": ""
+      },
+      {
+        "name": "乗馬",
+        "category": "TA",
+        "value": 5,
+        "initial": "5",
+        "occupation": "",
+        "interest": "",
+        "growth": "",
+        "other": ""
+      },
+      {
+        "name": "水泳",
+        "category": "TA",
+        "value": 25,
+        "initial": "25",
+        "occupation": "",
+        "interest": "",
+        "growth": "",
+        "other": ""
+      },
+      {
+        "name": "制作",
+        "category": "TA",
+        "value": 53,
+        "initial": "5",
+        "occupation": "",
+        "interest": "",
+        "growth": "3",
+        "other": "45"
+      },
+      {
+        "name": "操縦",
+        "category": "TA",
+        "value": 80,
+        "initial": "1",
+        "occupation": "30",
+        "interest": "",
+        "growth": "",
+        "other": "49"
+      },
+      {
+        "name": "跳躍",
+        "category": "TA",
+        "value": 25,
+        "initial": "25",
+        "occupation": "",
+        "interest": "",
+        "growth": "",
+        "other": ""
+      },
+      {
+        "name": "電気修理",
+        "category": "TA",
+        "value": 10,
+        "initial": "10",
+        "occupation": "",
+        "interest": "",
+        "growth": "",
+        "other": ""
+      },
+      {
+        "name": "ナビゲート",
+        "category": "TA",
+        "value": 64,
+        "initial": "10",
+        "occupation": "",
+        "interest": "10",
+        "growth": "4",
+        "other": "40"
+      },
+      {
+        "name": "変装",
+        "category": "TA",
+        "value": 53,
+        "initial": "1",
+        "occupation": "",
+        "interest": "",
+        "growth": "3",
+        "other": "49"
+      },
+      {
+        "name": "言いくるめ",
+        "category": "TC",
+        "value": 5,
+        "initial": "5",
+        "occupation": "",
+        "interest": "",
+        "growth": "",
+        "other": ""
+      },
+      {
+        "name": "信用",
+        "category": "TC",
+        "value": 80,
+        "initial": "15",
+        "occupation": "30",
+        "interest": "",
+        "growth": "",
+        "other": "35"
+      },
+      {
+        "name": "説得",
+        "category": "TC",
+        "value": 15,
+        "initial": "15",
+        "occupation": "",
+        "interest": "",
+        "growth": "",
+        "other": ""
+      },
+      {
+        "name": "値切り",
+        "category": "TC",
+        "value": 10,
+        "initial": "5",
+        "occupation": "",
+        "interest": "",
+        "growth": "5",
+        "other": ""
+      },
+      {
+        "name": "母国語",
+        "category": "TC",
+        "value": 55,
+        "initial": "55",
+        "occupation": "",
+        "interest": "",
+        "growth": "",
+        "other": ""
+      },
+      {
+        "name": "医学",
+        "category": "TK",
+        "value": 55,
+        "initial": "5",
+        "occupation": "",
+        "interest": "5",
+        "growth": "",
+        "other": "45"
+      },
+      {
+        "name": "オカルト",
+        "category": "TK",
+        "value": 5,
+        "initial": "5",
+        "occupation": "",
+        "interest": "",
+        "growth": "",
+        "other": ""
+      },
+      {
+        "name": "化学",
+        "category": "TK",
+        "value": 1,
+        "initial": "1",
+        "occupation": "",
+        "interest": "",
+        "growth": "",
+        "other": ""
+      },
+      {
+        "name": "クトゥルフ神話",
+        "category": "TK",
+        "value": 8,
+        "initial": "0",
+        "occupation": "",
+        "interest": "",
+        "growth": "8",
+        "other": ""
+      },
+      {
+        "name": "芸術",
+        "category": "TK",
+        "value": 60,
+        "initial": "5",
+        "occupation": "",
+        "interest": "10",
+        "growth": "",
+        "other": "45"
+      },
+      {
+        "name": "経理",
+        "category": "TK",
+        "value": 60,
+        "initial": "10",
+        "occupation": "",
+        "interest": "10",
+        "growth": "",
+        "other": "40"
+      },
+      {
+        "name": "考古学",
+        "category": "TK",
+        "value": 68,
+        "initial": "1",
+        "occupation": "",
+        "interest": "",
+        "growth": "18",
+        "other": "49"
+      },
+      {
+        "name": "コンピューター",
+        "category": "TK",
+        "value": 80,
+        "initial": "1",
+        "occupation": "",
+        "interest": "30",
+        "growth": "",
+        "other": "49"
+      },
+      {
+        "name": "心理学",
+        "category": "TK",
+        "value": 5,
+        "initial": "5",
+        "occupation": "",
+        "interest": "",
+        "growth": "",
+        "other": ""
+      },
+      {
+        "name": "人類学",
+        "category": "TK",
+        "value": 1,
+        "initial": "1",
+        "occupation": "",
+        "interest": "",
+        "growth": "",
+        "other": ""
+      },
+      {
+        "name": "生物学",
+        "category": "TK",
+        "value": 1,
+        "initial": "1",
+        "occupation": "",
+        "interest": "",
+        "growth": "",
+        "other": ""
+      },
+      {
+        "name": "地質学",
+        "category": "TK",
+        "value": 1,
+        "initial": "1",
+        "occupation": "",
+        "interest": "",
+        "growth": "",
+        "other": ""
+      },
+      {
+        "name": "電子工学",
+        "category": "TK",
+        "value": 1,
+        "initial": "1",
+        "occupation": "",
+        "interest": "",
+        "growth": "",
+        "other": ""
+      },
+      {
+        "name": "天文学",
+        "category": "TK",
+        "value": 1,
+        "initial": "1",
+        "occupation": "",
+        "interest": "",
+        "growth": "",
+        "other": ""
+      },
+      {
+        "name": "博物学",
+        "category": "TK",
+        "value": 55,
+        "initial": "10",
+        "occupation": "",
+        "interest": "5",
+        "growth": "",
+        "other": "40"
+      },
+      {
+        "name": "物理学",
+        "category": "TK",
+        "value": 1,
+        "initial": "1",
+        "occupation": "",
+        "interest": "",
+        "growth": "",
+        "other": ""
+      },
+      {
+        "name": "法律",
+        "category": "TK",
+        "value": 5,
+        "initial": "5",
+        "occupation": "",
+        "interest": "",
+        "growth": "",
+        "other": ""
+      },
+      {
+        "name": "薬学",
+        "category": "TK",
+        "value": 1,
+        "initial": "1",
+        "occupation": "",
+        "interest": "",
+        "growth": "",
+        "other": ""
+      },
+      {
+        "name": "歴史",
+        "category": "TK",
+        "value": 60,
+        "initial": "20",
+        "occupation": "10",
+        "interest": "",
+        "growth": "",
+        "other": "30"
+      }
+    ],
+    "sanMax": "91",
+    "profile": {
+      "name": "核 牡丹 // せかいのかなめ　ぼたん",
+      "job": "ディレッタント",
+      "age": "17",
+      "sex": "女"
+    },
+    "db": "1d4",
+    "items": [
+      {
+        "name": "携帯",
+        "quantity": "1",
+        "description": ""
+      },
+      {
+        "name": "スマホ",
+        "quantity": "1",
+        "description": ""
+      },
+      {
+        "name": "財布",
+        "quantity": "1",
+        "description": ""
+      },
+      {
+        "name": "学生手帳",
+        "quantity": "1",
+        "description": ""
+      },
+      {
+        "name": "身だしなみセット",
+        "quantity": "1",
+        "description": ""
+      },
+      {
+        "name": "ショットガン",
+        "quantity": "1",
+        "description": ""
+      },
+      {
+        "name": "扇子",
+        "quantity": "1",
+        "description": ""
+      },
+      {
+        "name": "自走式レッドカーペット",
+        "quantity": "1",
+        "description": ""
+      },
+      {
+        "name": "ーーーここからお部屋のもの",
+        "quantity": "1",
+        "description": ""
+      },
+      {
+        "name": "香セット",
+        "quantity": "1",
+        "description": ""
+      },
+      {
+        "name": "ライフル",
+        "quantity": "1",
+        "description": ""
+      },
+      {
+        "name": "ティーセット",
+        "quantity": "1",
+        "description": ""
+      },
+      {
+        "name": "美顔器",
+        "quantity": "1",
+        "description": ""
+      },
+      {
+        "name": "専用食器一式",
+        "quantity": "1",
+        "description": ""
+      },
+      {
+        "name": "もう浮かばないよ～～！！！",
+        "quantity": "1",
+        "description": ""
+      }
+    ],
+    "weapons": [
+      {
+        "name": "ショットガン",
+        "hit": "80",
+        "damage": "",
+        "range": "",
+        "attacks": "",
+        "capacity": "",
+        "durability": ""
+      },
+      {
+        "name": "ライフル",
+        "hit": "80",
+        "damage": "",
+        "range": "",
+        "attacks": "",
+        "capacity": "",
+        "durability": ""
+      }
+    ],
+    "money": "",
+    "debt": "",
+    "englishName": "",
+    "traits": [],
+    "eras": [
+      "Modern"
+    ],
+    "scenarios": [],
+    "frontProfile": {
+      "status": "継続",
+      "era": "現代",
+      "job": "高校生,超高校級の武器商人",
+      "gender": "女",
+      "age": "17歳",
+      "birth": "08月08日",
+      "mbti": "ISTJ",
+      "sign": "獅子座",
+      "area": "アメリカ",
+      "color": "#745399"
+    },
+    "intro": "",
+    "sourceUrl": "https://charasheet.vampire-blood.net/4054736"
+  },
   "97": {
     "stats": {
       "STR": "13",
@@ -705,9 +1473,196 @@
         "url": "https://sarsland.notion.site/f1a212f2cc5745d1a299510527ff809d"
       }
     ],
+    "frontProfile": {
+      "status": "継続",
+      "era": "現代",
+      "job": "高校生,鳶職",
+      "gender": "男",
+      "age": "18歳",
+      "birth": "02月21日",
+      "mbti": "ISFJ",
+      "sign": "水瓶座",
+      "area": "",
+      "color": "#e6b422"
+    },
+    "intro": "",
     "sourceUrl": "https://charasheet.vampire-blood.net/4373977"
   },
   "143": {
+    "record": {
+      "profile": [
+        [
+          "status",
+          "継続"
+        ],
+        [
+          "era",
+          "現代"
+        ],
+        [
+          "job",
+          "フリーター"
+        ],
+        [
+          "gender",
+          "男"
+        ],
+        [
+          "age",
+          "21歳"
+        ],
+        [
+          "birth",
+          "01月24日"
+        ],
+        [
+          "mbti",
+          ""
+        ],
+        [
+          "sign",
+          "水瓶座"
+        ],
+        [
+          "area",
+          "東京"
+        ],
+        [
+          "attr",
+          "福の文字、おかめ"
+        ]
+      ],
+      "sections": [
+        [
+          "基本情報",
+          [
+            [
+              "名前",
+              "御多福 来迎（みたふく らいこう）"
+            ],
+            [
+              "名付け由来",
+              "→おたふく\n→来迎（らいごう）の別読み"
+            ],
+            [
+              "キャラメイク・参考",
+              "おかめちゃん"
+            ],
+            [
+              "人称",
+              "一人称　俺\n二人称　君\n三人称　〇〇ちゃん/〇〇くん　よっぽど目上相手は〇〇さん"
+            ],
+            [
+              "態度・口調・声質・声量など",
+              "誰にでもタメ。"
+            ],
+            [
+              "プラス",
+              "いい事！"
+            ],
+            [
+              "1d100の結果など",
+              ""
+            ]
+          ]
+        ],
+        [
+          "社会生活",
+          [
+            [
+              "略史",
+              "5歳で叔父のもとに。中学卒業後は適当にバイトを転々として今に至る。"
+            ],
+            [
+              "血縁・自宅関係",
+              "母と名の知らぬ父"
+            ],
+            [
+              "世帯構成、ペット",
+              "叔父と二人暮らし"
+            ],
+            [
+              "職業・経済活動",
+              "スナックの荷運びとか。タイミーとか。短気労働とか。"
+            ],
+            [
+              "知的活動・学歴など",
+              "中卒。割と成績が良かった。\n金銭管理が甘い。"
+            ],
+            [
+              "趣味・クラブ・習い事など",
+              ""
+            ],
+            [
+              "友人関係・社会的豊かさ",
+              "いろんなところに友達がいて幸せそう。"
+            ],
+            [
+              "恋愛関係・情緒的豊かさ",
+              ""
+            ]
+          ]
+        ],
+        [
+          "生活環境",
+          [
+            [
+              "衣服に関して",
+              "叔父のおさがりだったり古着屋だったり、たまに人がくれる。\n財布は景品。"
+            ],
+            [
+              "食生活に関して",
+              "まかないとカップ麺とか。たまに競馬場飯とか。\n近所の食堂や出前も食べる。"
+            ],
+            [
+              "住居に関して",
+              "2階建て木造アパートの2階。住民はフルでいるし結構場所がいい。"
+            ],
+            [
+              "美容・健康に関して",
+              "よく寝る！"
+            ]
+          ]
+        ],
+        [
+          "探索者姿勢",
+          [
+            [
+              "キャラクターの核になる理念・希望・宗教観・世界観・他者観",
+              "幸せは他人に分けなければならない"
+            ],
+            [
+              "平時の精神の拠り所、またその依存度（嗜好品の依存度含む）",
+              "人と接すること。"
+            ],
+            [
+              "追い詰められた時に切り捨てるもの・残すもの",
+              "自分"
+            ],
+            [
+              "探索に対する態度",
+              "恐れ知らずのため、気軽。"
+            ],
+            [
+              "探索中の他者に対する態度",
+              "ともだち！！！！！！！！！！！！！"
+            ],
+            [
+              "戦闘に対する態度",
+              "喧嘩だ(^^♪"
+            ],
+            [
+              "超常生物に対する姿勢・興味",
+              "ゲームだ(^^♪"
+            ],
+            [
+              "魔術知識・冒涜的知識に対する姿勢・興味",
+              "わかんね(^^♪"
+            ]
+          ]
+        ]
+      ]
+    },
     "stats": {
       "STR": "14",
       "CON": "11",
@@ -1406,181 +2361,21 @@
         "url": "https://sarsland.notion.site/3014fddb0aaa80d58a70db0276ad380d"
       }
     ],
-    "sourceUrl": "https://charasheet.vampire-blood.net/5488994",
-    "record": {
-      "profile": [
-        [
-          "status",
-          "継続"
-        ],
-        [
-          "era",
-          "現代"
-        ],
-        [
-          "job",
-          "フリーター"
-        ],
-        [
-          "gender",
-          "男"
-        ],
-        [
-          "age",
-          "21歳"
-        ],
-        [
-          "birth",
-          "01月24日"
-        ],
-        [
-          "mbti",
-          ""
-        ],
-        [
-          "sign",
-          "水瓶座"
-        ],
-        [
-          "area",
-          "東京"
-        ],
-        [
-          "attr",
-          "福の文字、おかめ"
-        ]
-      ],
-      "sections": [
-        [
-          "基本情報",
-          [
-            [
-              "名前",
-              "御多福 来迎（みたふく らいこう）"
-            ],
-            [
-              "名付け由来",
-              "→おたふく\n→来迎（らいごう）の別読み"
-            ],
-            [
-              "キャラメイク・参考",
-              "おかめちゃん"
-            ],
-            [
-              "人称",
-              "一人称　俺\n二人称　君\n三人称　〇〇ちゃん/〇〇くん　よっぽど目上相手は〇〇さん"
-            ],
-            [
-              "態度・口調・声質・声量など",
-              "誰にでもタメ。"
-            ],
-            [
-              "プラス",
-              "いい事！"
-            ],
-            [
-              "1d100の結果など",
-              ""
-            ]
-          ]
-        ],
-        [
-          "社会生活",
-          [
-            [
-              "略史",
-              "5歳で叔父のもとに。中学卒業後は適当にバイトを転々として今に至る。"
-            ],
-            [
-              "血縁・自宅関係",
-              "母と名の知らぬ父"
-            ],
-            [
-              "世帯構成、ペット",
-              "叔父と二人暮らし"
-            ],
-            [
-              "職業・経済活動",
-              "スナックの荷運びとか。タイミーとか。短気労働とか。"
-            ],
-            [
-              "知的活動・学歴など",
-              "中卒。割と成績が良かった。\n金銭管理が甘い。"
-            ],
-            [
-              "趣味・クラブ・習い事など",
-              ""
-            ],
-            [
-              "友人関係・社会的豊かさ",
-              "いろんなところに友達がいて幸せそう。"
-            ],
-            [
-              "恋愛関係・情緒的豊かさ",
-              ""
-            ]
-          ]
-        ],
-        [
-          "生活環境",
-          [
-            [
-              "衣服に関して",
-              "叔父のおさがりだったり古着屋だったり、たまに人がくれる。\n財布は景品。"
-            ],
-            [
-              "食生活に関して",
-              "まかないとカップ麺とか。たまに競馬場飯とか。\n近所の食堂や出前も食べる。"
-            ],
-            [
-              "住居に関して",
-              "2階建て木造アパートの2階。住民はフルでいるし結構場所がいい。"
-            ],
-            [
-              "美容・健康に関して",
-              "よく寝る！"
-            ]
-          ]
-        ],
-        [
-          "探索者姿勢",
-          [
-            [
-              "キャラクターの核になる理念・希望・宗教観・世界観・他者観",
-              "幸せは他人に分けなければならない"
-            ],
-            [
-              "平時の精神の拠り所、またその依存度（嗜好品の依存度含む）",
-              "人と接すること。"
-            ],
-            [
-              "追い詰められた時に切り捨てるもの・残すもの",
-              "自分"
-            ],
-            [
-              "探索に対する態度",
-              "恐れ知らずのため、気軽。"
-            ],
-            [
-              "探索中の他者に対する態度",
-              "ともだち！！！！！！！！！！！！！"
-            ],
-            [
-              "戦闘に対する態度",
-              "喧嘩だ(^^♪"
-            ],
-            [
-              "超常生物に対する姿勢・興味",
-              "ゲームだ(^^♪"
-            ],
-            [
-              "魔術知識・冒涜的知識に対する姿勢・興味",
-              "わかんね(^^♪"
-            ]
-          ]
-        ]
-      ]
-    }
+    "frontProfile": {
+      "status": "継続",
+      "era": "現代",
+      "job": "フリーター",
+      "gender": "男",
+      "age": "21歳",
+      "birth": "01月24日",
+      "mbti": "",
+      "sign": "水瓶座",
+      "area": "東京",
+      "attr": "福の文字、おかめ",
+      "color": "#e95464"
+    },
+    "intro": "世界に幸せを分けまくる男。\n夜職の母の弟である叔父に、借金の帳消し代わりに預けられた。\nおかげで母は好条件の男性と結婚でき、叔父も借金に苦しまずに済み、自分も叔父と住めたので、幸せいっぱい。",
+    "sourceUrl": "https://charasheet.vampire-blood.net/5488994"
   },
   "144": {
     "stats": {
@@ -2256,6 +3051,19 @@
         "url": "https://sarsland.notion.site/2ff4fddb0aaa805a9511d716ac899364"
       }
     ],
+    "frontProfile": {
+      "status": "継続",
+      "era": "現代",
+      "job": "高校生",
+      "gender": "女",
+      "age": "17歳",
+      "birth": "04月08日",
+      "mbti": "",
+      "sign": "",
+      "area": "",
+      "color": "#db7093"
+    },
+    "intro": "",
     "sourceUrl": "https://charasheet.vampire-blood.net/5489741"
   }
 }
