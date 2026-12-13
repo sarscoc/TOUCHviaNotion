@@ -3,19 +3,19 @@ page.className='archive-front';
 f.className='af-sheet';
 Object.assign(f.style,{left:'-8.45%',top:'-4.45%',width:'115%',height:'109%',containerType:'inline-size'});
 page.append(f);f.style.background='white url("archive-sheet.svg#svgView(preserveAspectRatio(none))") center / 100% 100% no-repeat';const add=(cls,t,p=f)=>{const e=document.createElement('div');e.className=cls;Object.assign(e.style,{position:'absolute',boxSizing:'border-box'});e.textContent=t||'';p.append(e);return e};const field=(el,key,val)=>{const span=document.createElement('span');span.className='entry-text';span.textContent=val;el.append(key+'　',span)};
-const number=add('af-file',String(c.id??''));Object.assign(number.style,{left:'20%',right:'33%',border:'none',color:'#151515',overflow:'hidden'});const hasProfile=Array.isArray(d.record?.profile)&&d.record.profile.length>0;
+const number=add('af-file',String(c.id??''));Object.assign(number.style,{left:'20%',right:'33%',border:'none',color:'#151515',overflow:'hidden'});const hasProfile=true;
 const bounds={left:10.5,right:91.2,center:50.85,gap:3};
 if(hasProfile){
- const profile=Object.fromEntries(d.record.profile);
+ const profile={job:d.profile?.job||'',gender:d.profile?.sex||'',age:d.profile?.age||'',...Object.fromEntries(d.record?.profile||[]),...d.frontProfile};
  const row=(cls,top)=>{const e=add(cls);Object.assign(e.style,{left:bounds.left+'%',right:(100-bounds.right)+'%',top:(top+1.5)+'%',height:'1.95%',font:'1.65cqw/1.35 Lato,Arial,sans-serif',letterSpacing:'0',whiteSpace:'nowrap',overflow:'hidden',display:'grid',gridTemplateColumns:'24% 26% 26% 24%',alignItems:'center'});return e};
  const group=(e,key,val,col,span=1)=>{const cell=document.createElement('span');Object.assign(cell.style,{gridColumn:col+' / span '+span,paddingLeft:col===3?'1.5cqw':'0',minWidth:'0',whiteSpace:'nowrap',overflow:'hidden',display:'grid',gridTemplateColumns:'6.7cqw minmax(0,1fr)',alignItems:'baseline'});const label=document.createElement('span');label.textContent=key.toUpperCase();const value=document.createElement('span');value.className='entry-text';value.textContent=val||'—';value.style.cssText='min-width:0;overflow:hidden';cell.append(label,value);e.append(cell);return value};
  const name=row('af-name',16.8);
  const fullName=String(d.profile?.name||c.name||'').replace(/[（(]([^）)]+)[）)]\s*$/,' / $1');
  group(name,'NAME',fullName,1,3);
- if(String(c.id)==='143'){const hex=group(name,'color','#E95464',4);hex.style.color='#e95464';hex.style.fontWeight='bold'}
+ {const color=profile.color||(String(c.id)==='143'?'#E95464':'');const hex=group(name,'color',color,4);if(/^#[0-9a-f]{6}$/i.test(color)){hex.style.color=color;hex.style.fontWeight='bold'}}
  const status=row('af-id',18.75);group(status,'status',profile.status,1);group(status,'era',profile.era,2);group(status,'job',profile.job,3);group(status,'gender',profile.gender,4);
  const details=row('af-registration',20.7);for(const [j,k] of ['age','birth','mbti','sign'].entries())group(details,k,profile[k],j+1);
- const last=row('af-registration',22.65);group(last,'attr',profile.attr,1,4);
+ const last=row('af-registration',22.65);group(last,'area',profile.area,1);group(last,'attr',profile.attr,2,3);
 }else{field(add('af-name'),'NAME',(c.name||'')+' / '+(d.englishName||''));field(add('af-id'),'ID',c.id);field(add('af-registration'),'REGISTRATION DAY',d.registrationDay||'—');}const grid=add('af-figure','');
 const half=(bounds.right-bounds.left-bounds.gap)/2;
 const photoHeight=29,photoWidth=photoHeight*(109/115)*(310/220)*(4/5);
