@@ -707,7 +707,7 @@ function openArchivePage(card,data,kind){
  if(data.participants?.length){const group=el('div',null);group.className='notion-participants';for(const p of data.participants){const row=el('div',null,group);el('small',p.role+' ',row);if(p.url){const button=el('button',p.name,row);button.onclick=()=>openArchivePage(card,p,'PERSON')}else el('span',p.name,row)}}
  if(data.content?.properties?.length){const dl=el('dl',null);for(const [k,v] of data.content.properties){el('dt',k,dl);el('dd',v,dl)}}
  }
- if(data.content?.blocks?.length){const items=data.content.blocks;const first=items.findIndex(b=>b.type!=='unsupported'&&!(b.type==='paragraph'&&!(b.text||[]).some(t=>t.text?.trim())));blocks(isReport&&items[first]?.type==='image'?items.filter((b,n)=>n!==first):items);}
+ if(data.content?.blocks?.length){const items=data.content.blocks;const first=items.findIndex(b=>b.type!=='unsupported'&&!(b.type==='paragraph'&&!(b.text||[]).some(t=>t.text?.trim())));blocks(items);}
  else{if(isReport){const report=data.content?.properties?.find(([k])=>k.trim().toLowerCase()==='report')?.[1];if(report){const section=el('section',report);section.className='notion-callout'}}for(const src of (data.images||[]).slice(1))image(src);if(!data.content)el('p','Notion本文は同期後に表示されます。現在は保存済みの資料を表示しています。')}
  if(data.content?.partial)el('p','一部の本文は取得できませんでした。');
  if(url)external(url,'Notionで元ページを開く ↗');
