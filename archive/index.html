@@ -435,6 +435,10 @@ header #soundSwitch{background:transparent;color:#ccc;border:1px solid #555;font
 #expandedDesk .case-network .case-threads path{stroke-linejoin:round;stroke-linecap:round;stroke-width:1}
 #expandedDesk .case-network .case-threads path.case-shared-thread{stroke-width:.9;opacity:.75}
 #expandedDesk .case-network :is(.case-person,.case-event):hover,#expandedDesk .case-network :is(.case-person,.case-event):focus-within{z-index:6}
+
+/* Scale labels with report density without losing the photo-card hierarchy. */
+#expandedDesk .case-network .case-name{font-size:calc(11px * var(--case-font-scale,1));line-height:1.25}
+#expandedDesk .case-network :is(.case-person,.case-event) small{font-size:calc(9px * var(--case-font-scale,1))}
 </style>
 <script>
 (()=>{function fitBase(){if(!matchMedia('(hover:hover) and (pointer:fine)').matches)return;const z=outerWidth>0&&innerWidth>0?outerWidth/innerWidth:1;const w=Math.max(220,Math.min((innerHeight*z-32)*220/310,innerWidth*z-210));document.documentElement.style.setProperty('--archive-base-width',w+'px')}fitBase();window.addEventListener('resize',fitBase)})();
@@ -929,12 +933,21 @@ function attachProfileIndex(host,card,record,reportData,character){
    if(!stage.isConnected||!stage.clientWidth)return;
    const w=stage.clientWidth,available=Math.max(300,card.offsetHeight-82),n=events.length;
    const nodes=Array.from(persons.values()),left=nodes.filter((p,k)=>k%2===0),right=nodes.filter((p,k)=>k%2===1);
-   const pw=Math.max(36,Math.min(78,w*.17,w/(Math.sqrt(n+nodes.length+1)*2.1)));
-   const ew=Math.max(70,Math.min(210,w*.45,(available-90-Math.max(0,n-1)*8)/Math.max(1,n)/.85,nodes.length?w-2*pw-46:w*.66));
-   origin.style.width=(pw*1.1)+'px';for(const e of events)e.card.style.width=ew+'px';for(const p of nodes)p.card.style.width=pw+'px';
-   const oh=origin.offsetHeight||pw*1.5,heights=events.map(e=>e.card.offsetHeight||ew*.625+36);
-   const sideH=Math.max(pw*1.35+25,...nodes.map(p=>p.card.offsetHeight||0));
-   const centralH=heights.reduce((a,b)=>a+b,0)+oh+Math.max(0,n)*15;
+   const count=n+nodes.length;
+   const density=Math.max(.48,Math.min(1.55,Math.sqrt(7/Math.max(1,count))));
+   let pw=Math.max(34,Math.min(120,78*density,w*.17*density,w/(Math.sqrt(count+1)*1.95)));
+   let ew=Math.max(66,Math.min(320,210*density,w*.45*density,(available-90-Math.max(0,n-1)*8)/Math.max(1,n)/.85,nodes.length?w-2*pw-40:w*.76));
+   let gap=Math.max(5,Math.min(23,15*density)),oh,heights,sideH,centralH;
+   const measure=()=>{
+    origin.style.width=(pw*1.1)+'px';for(const e of events)e.card.style.width=ew+'px';for(const p of nodes)p.card.style.width=pw+'px';
+    const fontScale=Math.max(.68,Math.min(1.2,density));for(const item of [origin,...events.map(e=>e.card),...nodes.map(p=>p.card)]){item.style.setProperty('--case-font-scale',String(fontScale));item.style.padding=Math.max(3,5*density)+'px'}
+    oh=origin.offsetHeight||pw*1.5;heights=events.map(e=>e.card.offsetHeight||ew*.625+36);
+    sideH=Math.max(pw*1.35+25*density,...nodes.map(p=>p.card.offsetHeight||0));
+    centralH=heights.reduce((a,b)=>a+b,0)+oh+Math.max(0,n)*gap;
+   };
+   measure();
+   // First reduce photo sizes to fit the notebook; extremely crowded boards may still extend.
+   for(let j=0;j<8;j++){const required=Math.max(centralH+24,Math.max(left.length,right.length)*(sideH+8)+20);if(required<=available+12)break;const factor=Math.max(.8,Math.min(.96,Math.sqrt(available/required)));const nextP=Math.max(34,pw*factor),nextE=Math.max(66,ew*factor);if(nextP===pw&&nextE===ew)break;pw=nextP;ew=nextE;gap=Math.max(5,gap*factor);measure()}
    const height=Math.max(available,centralH+24,Math.max(left.length,right.length)*(sideH+8)+20);
    stage.style.height=height+'px';
    const cx=w/2,positions=new Map();
@@ -945,8 +958,8 @@ function attachProfileIndex(host,card,record,reportData,character){
    let y=(height-centralH)/2,cy=height/2;
    const originAfter=Math.ceil(n/2);
    for(let j=0;j<=n;j++){
-    if(j===originAfter){cy=y+oh/2;place(origin,cx+(jitter.get(origin).x-.5)*w*.10,cy);y+=oh+15}
-    if(j<n){const e=events[j];place(e.card,clamp(cx+(jitter.get(e.card).x-.5)*w*.19,ew/2+12,w-ew/2-20),y+heights[j]/2);y+=heights[j]+15}
+    if(j===originAfter){cy=y+oh/2;place(origin,cx+(jitter.get(origin).x-.5)*w*.10,cy);y+=oh+gap}
+    if(j<n){const e=events[j];place(e.card,clamp(cx+(jitter.get(e.card).x-.5)*w*.19,ew/2+12,w-ew/2-20),y+heights[j]/2);y+=heights[j]+gap}
    }
    // Give the small photos room to breathe; use their own stable jitter as a preference, not a forced position.
    for(const [side,items] of [[-1,left],[1,right]]){
