@@ -639,6 +639,7 @@
         "other": ""
       }
     ],
+    "sanMax": "96",
     "profile": {
       "name": "蠅取 豹",
       "job": "",
@@ -647,7 +648,35 @@
     },
     "db": "1d4",
     "items": [],
-    "weapons": [],
+    "weapons": [
+      {
+        "name": "ライフル",
+        "hit": "50",
+        "damage": "1d4+1",
+        "range": "",
+        "attacks": "",
+        "capacity": "",
+        "durability": ""
+      },
+      {
+        "name": "キック",
+        "hit": "65",
+        "damage": "1d6+1d4",
+        "range": "",
+        "attacks": "",
+        "capacity": "",
+        "durability": ""
+      },
+      {
+        "name": "投擲",
+        "hit": "57",
+        "damage": "1d4+1d4/2",
+        "range": "",
+        "attacks": "",
+        "capacity": "",
+        "durability": ""
+      }
+    ],
     "money": "",
     "debt": "",
     "sourceUrl": "https://charasheet.vampire-blood.net/4373977"
@@ -1292,6 +1321,7 @@
         "other": ""
       }
     ],
+    "sanMax": "99",
     "profile": {
       "name": "衣通 夕（いとおし ゆう）",
       "job": "",
