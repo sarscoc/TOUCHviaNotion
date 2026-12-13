@@ -1565,7 +1565,8 @@ if(new URLSearchParams(location.search).has('archiveCharacter'))document.documen
 </style><style>
 .archive-touch body #game :is(#clockArea,#clockBottomRow,#newsTicker,#diceButton,#characterName,#personalPage,#openMenu,#menu){display:none!important;visibility:hidden!important}
 .archive-touch #game{touch-action:pan-y}
-@media(min-width:480px){.archive-touch #game #message{width:fit-content!important;max-width:min(720px,60%)!important}}
+@media(min-width:480px){.archive-touch #game #message{width:min(1000px,calc(var(--mobile-content-width) - 52px))!important;max-width:calc(var(--mobile-content-width) - 52px)!important;padding:26px 34px!important;line-height:1.55!important}}
+.archive-touch #game #message{font-size:max(var(--talk-min),var(--archive-dialogue-size,34px))!important}
 </style></head>
 <body>
 
@@ -1642,7 +1643,7 @@ function resizeGame() {
     const container = document.getElementById("game-container");
     if(document.documentElement.classList.contains('archive-touch')){
         const px=1080/Math.max(1,Math.min(innerHeight,innerWidth*1.35));
-        document.documentElement.style.setProperty('--talk-min',15*px+'px');
+        document.documentElement.style.setProperty('--talk-min',18*px+'px');
         document.documentElement.style.setProperty('--ui-min',12*px+'px');
     }
     if(archivePlayer){container.style.translate='';panorama=0}
