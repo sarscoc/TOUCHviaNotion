@@ -343,23 +343,29 @@ header #soundSwitch{background:transparent;color:#ccc;border:1px solid #555;font
 
 
 /* One ruled report notebook sheet beneath the Record, pulled out to the left. */
-#expandedDesk .report-sliding-paper.profile-page.report-paper{position:absolute;inset:auto!important;left:var(--report-left,12px)!important;top:var(--report-top,16px)!important;width:var(--report-width,0px);height:var(--report-height,0px);box-sizing:border-box;padding:28px calc(var(--report-overlap,24px) + 10px) 14px 14px;background:repeating-linear-gradient(to bottom,transparent 0,transparent 23px,#bac2c766 23px,#bac2c766 24px),#fffef9;border:1px solid #d0d0c9;box-shadow:-2px 3px 8px #0003;z-index:1;transform:translate(-9px,-5px);transition:transform .22s cubic-bezier(.2,.75,.25,1);overflow:hidden;pointer-events:none}
+#expandedDesk .report-sliding-paper.profile-page.report-paper{position:absolute;inset:auto!important;left:var(--report-left,12px)!important;top:var(--report-top,16px)!important;width:var(--report-width,0px);height:var(--report-height,0px);box-sizing:border-box;padding:28px calc(var(--report-overlap,24px) + 10px) 14px 14px;background:repeating-linear-gradient(to bottom,transparent 0,transparent 23px,#bac2c766 23px,#bac2c766 24px),#fffef9;border:1px solid #d0d0c9;box-shadow:-2px 3px 8px #0003;z-index:1;transform:translate(-9px,-5px) rotate(-.7deg);transition:transform .22s cubic-bezier(.2,.75,.25,1);overflow:hidden;pointer-events:none}
 #expandedDesk .report-sliding-paper.profile-page.report-paper:before,#expandedDesk .report-sliding-paper.profile-page.report-paper:after{display:none}
 #expandedDesk .report-letterhead{display:flex;position:static;flex:none;align-items:center;justify-content:space-between;gap:8px;min-height:24px;margin:0 0 6px;padding:0 0 5px;border-bottom:1px solid #777;background:transparent;color:#333;font:700 clamp(9px,2.7cqw,13px) Lato,Arial,sans-serif;letter-spacing:.08em;white-space:nowrap}
-#expandedDesk .report-letterhead strong{font-size:1.05em;letter-spacing:.12em;color:#333}
+#expandedDesk .report-letterhead strong{font-size:1.05em;letter-spacing:.12em;color:#a33333}
 #expandedDesk .report-sliding-paper .profile-body{visibility:hidden;pointer-events:none;overflow:auto!important;height:auto!important;flex:1!important;min-height:0;overscroll-behavior:contain;background:transparent}
 #expandedDesk .report-sliding-paper .case-board,#expandedDesk .report-sliding-paper .case-stage{background:transparent!important}
-#expandedDesk.report-open .report-sliding-paper.profile-page.report-paper{transform:translate(calc(-1 * var(--report-shift,12px)),0);pointer-events:auto}
+#expandedDesk.report-open .report-sliding-paper.profile-page.report-paper{transform:translate(calc(-1 * var(--report-shift,12px)),0) rotate(-1.35deg);pointer-events:auto}
 #expandedDesk.report-open .report-sliding-paper .profile-body,#expandedDesk.report-closing .report-sliding-paper .profile-body{visibility:visible}
 #expandedDesk.report-open .report-sliding-paper .profile-body{pointer-events:auto}
 #expandedDesk.browse .paper.current{transition:translate .22s cubic-bezier(.2,.75,.25,1),box-shadow .22s ease}
-#expandedDesk.report-open .paper.current{translate:var(--record-shift,0px) 0;box-shadow:-10px 5px 20px #0005,0 8px 24px #0003!important}
+#expandedDesk.report-open .paper.current{translate:var(--record-shift,0px) 0;box-shadow:-3px 2px 5px #0005,0 2px 5px #0002!important}
 #expandedDesk .report-note-index{position:absolute;z-index:35;left:calc(var(--report-left,12px) - 6px);top:calc(var(--report-top,16px) + var(--report-height,0px) * .075);transform:translateX(-100%);transition:left .22s cubic-bezier(.2,.75,.25,1),top .22s cubic-bezier(.2,.75,.25,1),transform .22s cubic-bezier(.2,.75,.25,1);touch-action:manipulation}
 #expandedDesk.report-open .report-note-index{left:calc(var(--report-left,12px) - var(--report-shift,12px) + 12px);top:calc(var(--report-top,16px) + 3px);transform:translateX(0)}
 #expandedDesk .report-note-tab{background:#dedbd2;color:#444;border:1px solid #b9b5aa;border-radius:2px 0 0 2px;box-shadow:1px 2px 3px #0002;font:700 10px Lato,Arial,sans-serif;letter-spacing:.04em;padding:5px 9px;cursor:pointer;white-space:nowrap}
 #expandedDesk .report-note-tab[aria-expanded=true]{background:#c6c2b8}
 #expandedDesk > .paper.cs-back ~ .report-note-index,#expandedDesk > .paper.cs-back ~ .report-sliding-paper,#expandedDesk > .paper[style*="visibility: hidden"] ~ .report-note-index,#expandedDesk > .paper[style*="visibility: hidden"] ~ .report-sliding-paper{visibility:hidden!important}
 @media(prefers-reduced-motion:reduce){#expandedDesk .report-sliding-paper,#expandedDesk .report-note-index,#expandedDesk.browse .paper.current{transition:none!important;animation:none!important}}
+
+#expandedDesk .report-letterhead{width:auto;height:auto;inset:auto;flex-direction:row;overflow:visible}
+#expandedDesk .report-sliding-paper>[hidden]{display:none!important}
+#expandedDesk .report-sliding-paper .profile-body{display:block!important;min-width:0}
+#expandedDesk .report-sliding-paper .case-stage{width:100%}
+#expandedDesk.report-open .report-note-index{transform:translateX(0) rotate(-1.35deg)}
 </style>
 <header lang="en"><h1>SARSLAND / ARCHIVE</h1><button id="refresh">REFRESH</button><button id="grid" aria-pressed="true">GRID</button><button id="browse">BROWSE</button><button id="scatter">SCATTER</button><button id="stack">STACK</button><button type="button" id="soundSwitch">SOUND ON</button><a href="../">TOUCH</a></header><p id="status" role="status"></p><main id="desk" class="grid"></main><nav id="browseControls" hidden><button id="prev">← PREV</button><input id="pageNumber" type="number" min="1" aria-label="File number"><span id="pageTotal"></span><button id="next">NEXT →</button></nav><footer id="credits" lang="en">Call of Cthulhu is copyright ©1981, 2015, 2019 by Chaosium Inc. ;all rights reserved. Arranged by Arclight Inc. Call of Cthulhu is a registered trademark of Chaosium Inc. PUBLISHED BY KADOKAWA CORPORATION　<span lang="ja">「クトゥルフ神話TRPG」</span></footer>
 <script>
@@ -831,9 +837,9 @@ function attachProfileIndex(host,card,record,reportData,character){
    events.forEach((e,k)=>{const above=k%2===0,row=Math.floor(k/2);place(e.card,cx,cy+(above?-1:1)*(ph*.55+eh*.5+23+row*(eh+28)),ew)});
    for(const [side,items] of [[-1,left],[1,right]])items.forEach((p,k)=>{const related=p.events.map(e=>parseFloat(e.card.style.top));const preferred=related.length?related.reduce((a,b)=>a+b,0)/related.length:cy; p.preferred=preferred});
    for(const [side,items] of [[-1,left],[1,right]]){items.sort((a,b)=>a.preferred-b.preferred);let last=ph/2-10;items.forEach((p,k)=>{const y=Math.min(height-ph/2-(items.length-1-k)*(ph+18),Math.max(last+ph+18,p.preferred));place(p.card,cx+side*(w/2-pw/2-14),y,pw);last=y})}
-   const b=stage.getBoundingClientRect();svg.setAttribute('viewBox','0 0 '+b.width+' '+b.height);
+   svg.setAttribute('viewBox','0 0 '+stage.clientWidth+' '+stage.clientHeight);
    const cards=[origin,...events.map(e=>e.card),...nodes.map(p=>p.card)];
-   const rect=node=>{const r=node.getBoundingClientRect();return {l:r.left-b.left,r:r.right-b.left,t:r.top-b.top,b:r.bottom-b.top,x:r.left+r.width/2-b.left,y:r.top+r.height/2-b.top}};
+   const rect=node=>{const x=node.offsetLeft,y=node.offsetTop,w=node.offsetWidth,h=node.offsetHeight;const matrix=new DOMMatrix(getComputedStyle(node).transform);const rx=(Math.abs(matrix.a)*w+Math.abs(matrix.c)*h)/2,ry=(Math.abs(matrix.b)*w+Math.abs(matrix.d)*h)/2;return {l:x-rx,r:x+rx,t:y-ry,b:y+ry,x,y}};
    const boxes=new Map(cards.map(n=>[n,rect(n)]));
    const port=(r,t)=>{const dx=t.x-r.x,dy=t.y-r.y,k=Math.min((r.r-r.l)/2/Math.max(.001,Math.abs(dx)),(r.b-r.t)/2/Math.max(.001,Math.abs(dy)));return [r.x+dx*k,r.y+dy*k]};
    function hits(a,b,r){let lo=0,hi=1;for(const [p,q] of [[-(b[0]-a[0]),a[0]-r.l],[b[0]-a[0],r.r-a[0]],[-(b[1]-a[1]),a[1]-r.t],[b[1]-a[1],r.b-a[1]]]){if(Math.abs(p)<1e-8){if(q<0)return false}else{const v=q/p;if(p<0)lo=Math.max(lo,v);else hi=Math.min(hi,v);if(lo>hi)return false}}return true}
@@ -853,7 +859,7 @@ function attachProfileIndex(host,card,record,reportData,character){
  }
  const tab=el('button','REPORT',tabs,'report-note-tab');tab.type='button';tab.setAttribute('aria-expanded','false');
  tabs.className='report-note-index';tabs.setAttribute('aria-label','Reportを開く・閉じる');
- page.classList.add('report-paper','report-sliding-paper');page.hidden=false;title.hidden=true;nav.hidden=true;const letterhead=el('header',null,page,'report-letterhead');el('span','FILE '+(card.dataset.characterId||character.id||''),letterhead);el('strong','CLASSIFIED',letterhead);page.prepend(letterhead);
+ page.classList.add('report-paper','report-sliding-paper');page.hidden=false;title.hidden=true;nav.hidden=true;const letterhead=el('div',null,page,'report-letterhead');el('span','FILE NO. '+(card.dataset.characterId||character.id||''),letterhead);el('strong','CLASSIFIED',letterhead);page.prepend(letterhead);
  host.append(page,tabs);
  let opened=false,closingTimer=0,rendered=false;
  const alignIndex=()=>{
