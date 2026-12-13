@@ -1546,7 +1546,10 @@ if(new URLSearchParams(location.search).has('archiveCharacter'))document.documen
 </script>
 <style>
 .archive-touch body{background:#101010}
-.archive-touch #clockBottomRow{display:none!important}
+.archive-touch :is(#clockArea,#openMenu,#diceButton,#personalPage,#characterName,#menu){display:none!important}
+.archive-touch #leftControls{pointer-events:none}
+.archive-touch #costumeSelectWrap{pointer-events:auto}
+.archive-touch #costumeSelect{width:100%!important;height:auto!important;min-height:54px}
 .archive-touch #menu{background:rgba(14,14,14,.91);padding-top:120px}
 .archive-touch .menu-buttons{bottom:auto!important;top:30px!important;right:auto!important;left:50%!important;transform:translateX(-50%)!important;width:max-content}
 .archive-touch :is(.ctrl-btn,#costumeSelect,#diceButton,#openMenu,.menu-button,#message,.choice-button){border-radius:0!important;background:#111!important;color:white!important;border:1px solid white!important;box-shadow:none!important;text-shadow:none!important}
@@ -1554,6 +1557,11 @@ if(new URLSearchParams(location.search).has('archiveCharacter'))document.documen
 .archive-touch #characterName{background:white!important;color:#111!important;text-shadow:none!important;border-radius:0!important}
 .archive-touch :is(.menu-button,.ctrl-btn,#costumeSelect){letter-spacing:.08em;text-transform:uppercase}
 .archive-touch .menu-button:hover{background:#353535!important}
+</style><style>
+.archive-touch #message{width: min(1000px,calc(var(--mobile-content-width) - 52px))!important;line-height:1.4!important}
+.archive-touch #choiceBox .choice-btn{font-size:max(34px,var(--talk-min))!important}
+.archive-touch :is(#characterName,#costumeSelectLabel,#personalPage,.menu-button,.costume-option){font-size:max(24px,var(--ui-min))!important}
+.archive-touch #leftControls{width:max(210px,calc(var(--ui-min) * 7.5))}
 </style></head>
 <body>
 
@@ -1626,6 +1634,11 @@ if(new URLSearchParams(location.search).has('archiveCharacter'))document.documen
 /* 画面全体の自動レスポンシブスケール処理（1920x1080基準） */
 function resizeGame() {
     const container = document.getElementById("game-container");
+    if(document.documentElement.classList.contains('archive-touch')){
+        const px=1080/Math.max(1,Math.min(innerHeight,innerWidth*1.35));
+        document.documentElement.style.setProperty('--talk-min',15*px+'px');
+        document.documentElement.style.setProperty('--ui-min',12*px+'px');
+    }
     const baseWidth = 1920;
     const baseHeight = 1080;
     const mobile = window.innerWidth <= 768 || window.innerWidth / window.innerHeight < 0.82;
@@ -3046,7 +3059,8 @@ function applyMessageTextStyle(talk, layout) {
     } else if (defaults.size !== undefined && defaults.size !== null && String(defaults.size) !== "" && Number.isFinite(defaultSize) && defaultSize > 0) {
         fontSize = defaultSize;
     }
-    messageText.style.fontSize = fontSize + "px";
+    messageText.style.fontSize = document.documentElement.classList.contains('archive-touch')
+        ? 'max(var(--talk-min), '+fontSize+'px)' : fontSize + "px";
 
     const animation = String(style.animation || "");
     const allowed = ["tremble","shake","sway","float","pulse","bounce","blink","glitch"];
@@ -3808,7 +3822,10 @@ function setBackground(bg) {
 }
 
 function setupBackground() {
-    const initial = backgrounds.find(bg => bg.image === "nomal.jpg") || backgrounds[0];
+    const pool=backgrounds.filter(bg=>bg&&(bg.image||bg.video));
+    const initial = document.documentElement.classList.contains('archive-touch') && pool.length
+        ? pool[Math.floor(Math.random()*pool.length)]
+        : backgrounds.find(bg => bg.image === "nomal.jpg") || backgrounds[0];
     if (initial) setBackground(initial);
 }
 
@@ -4121,6 +4138,10 @@ setInterval(loadNewsTicker, 10 * 60 * 1000);
 /* 起動 */
 window.addEventListener("resize", () => {
     resizeGame();
+    if(document.documentElement.classList.contains('archive-touch')){
+        if(message.offsetHeight)message.style.top=Math.max(26,Math.min(parseFloat(message.style.top)||26,1054-message.offsetHeight))+'px';
+        positionChoiceBox();
+    }
     applyMobileCharacterTransform();
     updateDiceIconForViewport();
 });
