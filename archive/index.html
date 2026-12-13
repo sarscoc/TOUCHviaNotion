@@ -107,9 +107,9 @@ header #soundSwitch{background:transparent;color:#ccc;border:1px solid #555;font
 .expanded-copy{position:absolute;left:12px;top:-27px;z-index:5;border:1px solid #888;background:#222;color:#fff;font:11px Arial,sans-serif;padding:4px 8px;cursor:pointer}.expanded-copy:hover{background:#444}.expanded-dialog:has(.profile-index) .expanded-copy{position:fixed;left:12px;top:12px}
 
 /* Paper-side index: profile uses the existing archive paper background. */
-#expandedDesk .profile-index{position:absolute;left:3%;top:0;transform:translateY(-25%);display:flex;flex-direction:row;align-items:flex-end;gap:3px;z-index:35;touch-action:manipulation}
-#expandedDesk .profile-index button{display:block;width:auto;min-height:0;padding:7px 9px 10px;border:0;border-radius:2px 2px 0 0;background:var(--tab-color,#e8dca9);color:#38352f;font:700 11px Lato,Arial,sans-serif;cursor:pointer;box-shadow:1px -1px 3px #0002;white-space:nowrap}
-#expandedDesk .profile-index button[aria-pressed="true"]{padding-top:12px;box-shadow:0 -2px 3px #0003;color:#111;filter:saturate(1.25)}
+#expandedDesk .profile-index{position:absolute;right:100%;left:auto;top:5%;transform:none;display:flex;flex-direction:column;align-items:flex-end;gap:4px;z-index:35;margin-right:-2px;touch-action:manipulation}
+#expandedDesk .profile-index button{display:block;width:auto;min-height:0;writing-mode:vertical-rl;transform:rotate(180deg);padding:10px 6px;border:0;border-radius:0 2px 2px 0;background:var(--tab-color,#e8dca9);color:#38352f;font:700 11px Lato,Arial,sans-serif;cursor:pointer;box-shadow:1px 1px 3px #0002;white-space:nowrap}
+#expandedDesk .profile-index button[aria-pressed="true"]{padding-right:10px;box-shadow:2px 1px 3px #0003;color:#111;filter:saturate(1.25)}
 #expandedDesk.profile-open .paper.current .af-sheet>:not(.af-file){visibility:hidden!important}
 #expandedDesk.profile-open .paper.current::after{display:none!important}
 #expandedDesk .profile-page{container-type:inline-size;position:absolute;inset:16.5% 7% 5%;z-index:30;display:flex;flex-direction:column;min-height:0;overflow:hidden;color:#222;text-align:left;touch-action:pan-y;user-select:text;-webkit-user-select:text;font-family:Lato,Arial,sans-serif}
@@ -122,7 +122,7 @@ header #soundSwitch{background:transparent;color:#ccc;border:1px solid #555;font
 #expandedDesk .profile-body h3{font:700 clamp(9px,2.65cqw,14px) Lato,Arial,sans-serif;color:#403b33;border-bottom:1px solid #a69c8b;margin:0 0 .35em;padding:.3em 0}
 #expandedDesk .profile-body p{font:clamp(9px,2.7cqw,14px)/1.65 Lato,Arial,sans-serif;white-space:pre-wrap;overflow-wrap:anywhere;margin:0 0 1em}
 
-@media(max-width:480px){#expandedDesk .profile-index button{padding:6px 5px 9px;font-size:9px}}
+@media(max-width:480px){#expandedDesk .profile-index button{padding:8px 4px;font-size:9px}#expandedDesk .profile-index button[aria-pressed="true"]{padding-right:6px}}
 
 #expandedDesk .profile-body a{color:inherit;text-decoration:underline;text-underline-offset:2px}
 #expandedDesk .report-image{display:block;width:100%;height:auto;max-height:240px;object-fit:contain;margin:6px 0 10px;border:1px solid #a99f8e}
