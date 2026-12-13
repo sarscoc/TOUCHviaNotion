@@ -967,7 +967,7 @@ function attachProfileIndex(host,card,record,reportData,character){
    closingTimer=setTimeout(()=>{host.classList.remove('report-closing');alignIndex()},240)
   }
  }
- page.inert=true;tab.onclick=()=>setOpen(!opened);
+ page.inert=false;body.inert=true;tab.onclick=()=>setOpen(!opened);
  card._closeReport=()=>{if(opened)setOpen(false)};
  const observer=new ResizeObserver(alignIndex);observer.observe(card);observer.observe(host);
  window.addEventListener('resize',alignIndex);
