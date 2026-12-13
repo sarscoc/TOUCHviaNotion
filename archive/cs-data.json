@@ -9,7 +9,43 @@
       "SIZ": "12",
       "INT": "18",
       "EDU": "12",
-      "SAN": "81"
+      "SAN": "81",
+      "HP": "12",
+      "MP": "17"
+    },
+    "ability": {
+      "STR": {
+        "other": "",
+        "temporary": ""
+      },
+      "CON": {
+        "other": "",
+        "temporary": ""
+      },
+      "POW": {
+        "other": "",
+        "temporary": ""
+      },
+      "DEX": {
+        "other": "",
+        "temporary": ""
+      },
+      "APP": {
+        "other": "",
+        "temporary": ""
+      },
+      "SIZ": {
+        "other": "",
+        "temporary": ""
+      },
+      "INT": {
+        "other": "",
+        "temporary": ""
+      },
+      "EDU": {
+        "other": "",
+        "temporary": ""
+      }
     },
     "skills": [
       {
@@ -626,7 +662,43 @@
       "SIZ": "12",
       "INT": "11",
       "EDU": "11",
-      "SAN": "75"
+      "SAN": "75",
+      "HP": "13",
+      "MP": "15"
+    },
+    "ability": {
+      "STR": {
+        "other": "",
+        "temporary": ""
+      },
+      "CON": {
+        "other": "",
+        "temporary": ""
+      },
+      "POW": {
+        "other": "",
+        "temporary": ""
+      },
+      "DEX": {
+        "other": "",
+        "temporary": ""
+      },
+      "APP": {
+        "other": "",
+        "temporary": ""
+      },
+      "SIZ": {
+        "other": "",
+        "temporary": ""
+      },
+      "INT": {
+        "other": "",
+        "temporary": ""
+      },
+      "EDU": {
+        "other": "",
+        "temporary": ""
+      }
     },
     "skills": [
       {
