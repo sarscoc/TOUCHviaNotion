@@ -949,7 +949,7 @@ function attachProfileIndex(host,card,record,reportData,character){
    if(dense){
     const clamp=(v,a,b)=>Math.max(a,Math.min(Math.max(a,b),v));
     const cols=w>=340?3:2,rows=Math.max(1,Math.ceil(n/cols));
-    const ew=Math.max(65,Math.min(138,w/(cols+1.75)));
+    const ew=Math.max(65,Math.min(132,w/(cols+1.95)));
     const pw=Math.max(30,Math.min(50,w*.087,Math.sqrt(w*available/Math.max(1,count))*.44));
     origin.style.width=(pw*1.65)+'px';
     for(const e of events)e.card.style.width=(ew*reportWeight(e))+'px';
@@ -960,7 +960,7 @@ function attachProfileIndex(host,card,record,reportData,character){
     const boxes=new Map(),sizes=new Map();
     const extent=node=>{if(sizes.has(node))return sizes.get(node);const r=jitter.get(node).angle*.72*Math.PI/180,c=Math.abs(Math.cos(r)),s=Math.abs(Math.sin(r)),v={hx:(node.offsetWidth*c+node.offsetHeight*s)/2,hy:(node.offsetWidth*s+node.offsetHeight*c)/2};sizes.set(node,v);return v};
     function put(node,x,y){node.style.left=x+'px';node.style.top=y+'px';node.style.transform='translate(-50%,-50%) rotate('+jitter.get(node).angle*.72+'deg)';boxes.set(node,{x,y,...extent(node)})}
-    const originSize=extent(origin),rowGap=Math.max(22,pw*.62),selfBand=originSize.hy*2+rowGap;
+    const originSize=extent(origin),rowGap=Math.max(40,pw*1.02),selfBand=originSize.hy*2+Math.max(12,pw*.32);
     const maxPersonH=Math.max(0,...nodes.map(p=>extent(p.card).hy*2));
     const rowInfo=Array.from({length:rows},(_,j)=>{const items=events.slice(j*cols,(j+1)*cols);return {items,h:Math.max(20,...items.map(e=>extent(e.card).hy*2))+rowGap}});
     const rowTotal=rowInfo.reduce((sum,row)=>sum+row.h,0);
@@ -985,19 +985,35 @@ function attachProfileIndex(host,card,record,reportData,character){
      if(dx&&dy){const r=dx*dy/Math.max(1,Math.min(4*a.hx*a.hy,4*b.hx*b.hy));score+=r*r*400000+r*2500}
      const nearX=Math.max(0,a.hx+b.hx+7-Math.abs(x-b.x)),nearY=Math.max(0,a.hy+b.hy+7-Math.abs(y-b.y));score+=nearX*nearY*.35;
     }return score}
-    const peopleOrder=[...nodes].sort((a,b)=>b.events.length-a.events.length||jitter.get(a.card).y-jitter.get(b.card).y);
+    // Spread people over the whole page, not just the central empty band.
+    const personalBoxes=[];
+    const ranked=nodes.map(p=>{
+     const r=jitter.get(p.card),related=p.events.map(e=>boxes.get(e.card)).filter(Boolean);
+     const meanY=related.length?related.reduce((sum,b)=>sum+b.y,0)/related.length:cy;
+     const closeness=Math.min(.20,p.events.length*.028);
+     const desired=(meanY/height)*.42+r.y*.58;
+     return {p,rank:desired*(1-closeness)+(cy/height)*closeness};
+    }).sort((a,b)=>a.rank-b.rank);
+    const peopleOrder=ranked.map((item,k)=>({...item,slot:(k+.5)/Math.max(1,ranked.length)}));
+    // Place frequent contacts first, but keep their allotted vertical zones.
+    peopleOrder.sort((a,b)=>b.p.events.length-a.p.events.length||a.slot-b.slot);
     for(let k=0;k<peopleOrder.length;k++){
-     const p=peopleOrder[k],a=extent(p.card),r=jitter.get(p.card),side=k%2===0?-1:1;
-     const related=p.events.map(e=>boxes.get(e.card)).filter(Boolean);
-     const meanY=related.length?related.reduce((s,b)=>s+b.y,0)/related.length:cy;
-     const targetY=clamp(meanY*.64+height*(.12+.76*r.y)*.36,a.hy+5,height-a.hy-5);
-     const minX=Math.max(a.hx-8,0),maxX=Math.max(minX,w-a.hx-13),minY=a.hy+5,maxY=Math.max(minY,height-a.hy-5);
-     const targetX=clamp(side<0?a.hx+w*.10*r.x:w-a.hx-20-w*.10*r.x,minX,maxX);
+     const {p,slot}=peopleOrder[k],a=extent(p.card),r=jitter.get(p.card),side=r.x<.5?-1:1;
+     const minX=Math.max(a.hx-10,0),maxX=Math.max(minX,w-a.hx-13),minY=a.hy+5,maxY=Math.max(minY,height-a.hy-5);
+     const targetY=clamp(height*(.045+.91*slot)+(r.y-.5)*Math.min(32,height/Math.max(1,nodes.length)),minY,maxY);
+     const targetX=clamp(side<0?a.hx+w*.32*r.x*2:w-a.hx-16-w*.32*(1-r.x)*2,minX,maxX);
+     const windowY=Math.max(65,height/Math.max(3,Math.min(7,nodes.length*.52)));
      let best={x:targetX,y:targetY,cost:Infinity};
-     const xs=[targetX,...Array.from({length:19},(_,j)=>minX+(maxX-minX)*j/18)];
-     const samples=Math.max(20,Math.ceil(height/17));const ys=[targetY,...Array.from({length:samples},(_,j)=>minY+(maxY-minY)*j/(samples-1))];
-     for(const x of xs)for(const y of ys){const cost=collision(p.card,x,y)+.11*(x-targetX)**2+.018*(y-targetY)**2;if(cost<best.cost)best={x,y,cost}}
-     put(p.card,best.x,best.y);
+     const xs=[targetX,...Array.from({length:27},(_,j)=>minX+(maxX-minX)*j/26)];
+     const samples=Math.max(30,Math.ceil(height/12)),ys=[targetY,...Array.from({length:samples},(_,j)=>minY+(maxY-minY)*j/(samples-1))];
+     for(const x of xs)for(const y of ys){
+      let spread=0;
+      for(const b of personalBoxes){const d=Math.hypot((x-b.x)*.8,y-b.y);spread+=Math.max(0,pw*2.45-d)**2*.45}
+      const vertical=Math.max(0,Math.abs(y-targetY)-windowY*.45);
+      const cost=collision(p.card,x,y)+.045*(x-targetX)**2+.18*(y-targetY)**2+vertical**2*.65+spread;
+      if(cost<best.cost)best={x,y,cost};
+     }
+     put(p.card,best.x,best.y);personalBoxes.push(boxes.get(p.card));
     }
     drawThreads(w,height,true);return;
    }
