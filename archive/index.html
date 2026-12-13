@@ -91,6 +91,10 @@ html,body,button,a,dialog,.paper{-webkit-tap-highlight-color:transparent} .paper
 .touch-deck span::before{content:'';display:block;width:7px;height:10px;margin-top:-3px;background:linear-gradient(90deg,#888,#fff,#888);border-radius:1px}
 .touch-deck small{color:#eee;font:11px monospace}
 .touch-grip{width:30px;height:30px;clip-path:none;background:repeating-linear-gradient(135deg,transparent 0 2px,#aaa 2px 4px) right 4px bottom 4px/14px 14px no-repeat}
+.touch-dialog.wide iframe{aspect-ratio:16/9;box-sizing:content-box;width:calc(100% - 4px)}
+.touch-dialog.wide .touch-grip{display:none}
+.touch-deck{pointer-events:auto;touch-action:none;cursor:grab}
+.touch-head *:not(button),.touch-deck *{pointer-events:none}
 </style>
 <header><h1>SARSLAND / ARCHIVE</h1><button id="refresh">更新</button><button id="grid" aria-pressed="true">グリッド</button><button id="browse">資料束</button><button id="scatter">散らす</button><button id="stack">重ねる</button><a href="../">TOUCH</a></header><p id="status" role="status">接続確認中……</p><p id="hint">ドラッグで移動・ダブルタップで閲覧</p><main id="desk" class="grid"></main><nav id="browseControls" hidden><button id="prev">← 前へ</button><input id="pageNumber" type="number" min="1" aria-label="資料番号"><span id="pageTotal"></span><button id="next">次へ →</button></nav>
 <dialog id="detail"><button id="close">閉じる</button><div class="band">INVESTIGATOR RECORD</div><img id="portrait" class="portrait" alt=""><div id="name" class="name"></div><p id="info"></p><div id="links"><a id="notion" target="_blank" rel="noopener">Notion資料 ↗</a><a href="../">TOUCHを開く ↗</a></div><small>聞き込みの探索者自動選択・CS・リレーション取得は未実装です。</small></dialog>
@@ -154,7 +158,7 @@ function touchAt(card,e){
  const ctx=pixel.getContext('2d');
  try{ctx.drawImage(img,u,v,1,1,0,0,1,1);if(!ctx.getImageData(0,0,1,1).data[3])return false}catch{return false}
  const url=new URL('../index.html',location.href);
- url.searchParams.set('archiveCharacter',card.dataset.characterId);
+ url.searchParams.set('v','17');url.searchParams.set('archiveCharacter',card.dataset.characterId);
  const previous=document.querySelector('.touch-dialog');
  if(previous?.dataset.id===card.dataset.characterId){if(previous.classList.contains('folded'))previous.querySelector('button').click();previous.fit();return true}
  const modal=document.createElement('div'),view=document.createElement('iframe'),head=document.createElement('div');
@@ -162,7 +166,7 @@ function touchAt(card,e){
  modal.setAttribute('role','dialog');modal.setAttribute('aria-label','TOUCH');
  head.className='touch-head';
  head.innerHTML='<b aria-hidden="true">▶</b><span></span><button aria-label="最小化">−</button><button aria-label="閉じる">×</button>';
- const label='FILE NO. '+card.dataset.characterId+'  /  '+card.querySelector('.name').textContent;
+ const label='FILE NO. '+card.dataset.characterId;
  head.querySelector('span').textContent=label;view.title='TOUCH '+label;view.src=url.href;
  const [mini,close]=head.querySelectorAll('button');
  const old=previous?.getBoundingClientRect();previous?.remove();
@@ -174,7 +178,7 @@ function touchAt(card,e){
  }
  const grip=document.createElement('div');
  grip.className='touch-grip';grip.title='ドラッグでサイズ変更';const deck=document.createElement('div');deck.className='touch-deck';deck.setAttribute('aria-hidden','true');
- deck.innerHTML='<b>▶</b><i>Ⅱ</i><i>■</i><span></span><small>00:00</small>';
+ deck.innerHTML='<b>▶</b><i>Ⅱ</i><i>■</i><span></span>';
  modal.append(deck,grip);
  const zoom=document.createElement('button');zoom.className='zoom';zoom.textContent='□';zoom.title='拡大・元のサイズ';head.insertBefore(zoom,close);
  const limit=()=>Math.min(760,innerWidth,innerHeight-66);
@@ -182,7 +186,13 @@ function touchAt(card,e){
    modal.style.width=Math.min(limit(),Math.max(230,width))+'px';
    move(left,top)
  }
- modal.fit=()=>resize(modal.offsetWidth);
+ function maximize(){
+   modal.classList.add('wide');
+   modal.style.width=Math.min(innerWidth,12+Math.max(1,innerHeight-70)*16/9)+'px';
+   move((innerWidth-modal.offsetWidth)/2,(innerHeight-modal.offsetHeight)/2);
+   zoom.textContent='❐'
+ }
+ modal.fit=()=>modal.classList.contains('wide')&&!modal.classList.contains('folded')?maximize():resize(modal.offsetWidth);
  if(old)resize(old.width);
  let sizing,restoreSize;
  grip.onpointerdown=ev=>{
@@ -198,18 +208,24 @@ function touchAt(card,e){
  grip.onpointerup=grip.onpointercancel=grip.onlostpointercapture=ev=>{if(sizing?.id===ev.pointerId){sizing=null;modal.classList.remove('moving')}};
  zoom.onclick=()=>{
    if(modal.classList.contains('folded'))mini.click();
-   if(modal.offsetWidth>=limit()-1)resize(restoreSize||Math.min(355,innerWidth*.68));
-   else{restoreSize=modal.offsetWidth;resize(limit())}
+   if(restoreSize){
+     modal.classList.remove('wide');zoom.textContent='□';
+     resize(restoreSize.w,restoreSize.x,restoreSize.y);restoreSize=null
+   }else{
+     restoreSize={w:modal.offsetWidth,x:modal.offsetLeft,y:modal.offsetTop};maximize()
+   }
  };
  move(old?.left??(origin.left+origin.width/2>innerWidth/2?12:innerWidth-modal.offsetWidth-12),old?.top??(innerWidth<600?innerHeight-modal.offsetHeight-12:Math.max(60,origin.top)));
  let drag;
- head.onpointerdown=ev=>{
+ for(const handle of [head,deck]){
+ handle.onpointerdown=ev=>{
    if(ev.button!==0||ev.target.closest('button')||drag)return;
-   ev.preventDefault();head.setPointerCapture(ev.pointerId);modal.classList.add('moving');
+   ev.preventDefault();handle.setPointerCapture(ev.pointerId);modal.classList.add('moving');
    drag={id:ev.pointerId,x:ev.clientX-modal.offsetLeft,y:ev.clientY-modal.offsetTop}
  };
- head.onpointermove=ev=>{if(drag?.id===ev.pointerId)move(ev.clientX-drag.x,ev.clientY-drag.y)};
- head.onlostpointercapture=head.onpointerup=head.onpointercancel=ev=>{if(drag?.id===ev.pointerId){drag=null;modal.classList.remove('moving')}};
+ handle.onpointermove=ev=>{if(drag?.id===ev.pointerId)move(ev.clientX-drag.x,ev.clientY-drag.y)};
+ handle.onlostpointercapture=handle.onpointerup=handle.onpointercancel=ev=>{if(drag?.id===ev.pointerId){drag=null;modal.classList.remove('moving')}};
+ }
  mini.onclick=()=>{const small=modal.classList.toggle('folded');mini.textContent=small?'□':'−';mini.setAttribute('aria-label',small?'元に戻す':'最小化');modal.fit()};
  close.onclick=()=>modal.remove();
  view.onload=()=>view.contentDocument?.addEventListener('keydown',ev=>{if(ev.key==='Escape')modal.remove()});
