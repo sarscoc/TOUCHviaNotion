@@ -185,6 +185,35 @@ header #soundSwitch{background:transparent;color:#ccc;border:1px solid #555;font
 @media(min-width:900px) and (hover:hover) and (pointer:fine){
 .touch-dialog[data-kind="TOUCH"]:not(.wide):not(.folded)>iframe{aspect-ratio:4/3;height:auto}
 }
+
+/* Monochrome investigation board with red thread and free-text relationship labels. */
+#expandedDesk .case-board-body{padding:0 3px 12px}
+#expandedDesk .case-board{position:relative;isolation:isolate;background:repeating-linear-gradient(0deg,#e2e1dd 0px,#e2e1dd 1px,#e9e8e4 1px,#e9e8e4 4px);border:1px solid #999;padding:12px 9px 9px;margin:0 0 14px;color:#272727;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.2fr);gap:10px 12px;align-items:center}
+#expandedDesk .case-person,#expandedDesk .case-event{position:relative;box-sizing:border-box;background:#faf9f5;padding:5px 5px 7px;box-shadow:2px 3px 5px #0003;border:1px solid #b4b4b4;min-width:0;text-align:center;z-index:2}
+#expandedDesk .case-person:before,#expandedDesk .case-event:before{content:'';position:absolute;width:5px;height:5px;border-radius:50%;top:2px;left:calc(50% - 2px);background:#782b2b;box-shadow:1px 1px 2px #0005;z-index:3}
+#expandedDesk .case-origin{transform:rotate(-2deg)}
+#expandedDesk .case-main{transform:rotate(1deg)}
+#expandedDesk .case-photo{overflow:hidden;background:#d3d3d3;aspect-ratio:4/5}
+#expandedDesk .case-main .case-photo{aspect-ratio:16/10}
+#expandedDesk .case-photo img{width:100%;height:100%;object-fit:cover;display:block;filter:grayscale(1) contrast(.92)}
+#expandedDesk .case-placeholder{width:100%;height:100%;display:grid;place-items:center;color:#777;font:9px monospace}
+#expandedDesk .case-placeholder svg{width:70%;height:70%;fill:#888}
+#expandedDesk .case-name{font:700 clamp(9px,2.8cqw,14px)/1.3 Lato,Arial,sans-serif;margin-top:5px;overflow-wrap:anywhere}
+#expandedDesk .case-name a{text-decoration:none}
+#expandedDesk .case-person small,#expandedDesk .case-event small{display:block;font:9px monospace;color:#666;margin-top:3px}
+#expandedDesk .case-event-thread{position:absolute;top:19%;left:26%;right:59%;height:1px;background:#8d3939;z-index:1}
+#expandedDesk .case-event-thread .case-edge-label{position:absolute;top:-10px;left:50%;transform:translateX(-50%)}
+#expandedDesk .case-people{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 12px;position:relative;padding-top:12px}
+#expandedDesk .case-branch{position:relative;min-width:0;display:flex;flex-direction:column;align-items:center}
+#expandedDesk .case-branch .case-person{width:min(100%,110px)}
+#expandedDesk .case-branch:nth-child(odd) .case-person{transform:rotate(-2deg)}
+#expandedDesk .case-branch:nth-child(even) .case-person{transform:rotate(2deg)}
+#expandedDesk .case-edge{position:relative;min-height:23px;width:100%;display:flex;align-items:center;justify-content:center;padding:5px 0}
+#expandedDesk .case-edge-label{position:relative;z-index:3;max-width:100%;white-space:pre-wrap;overflow-wrap:anywhere;background:#f5f3ec;border:1px solid #b8b6b0;padding:2px 5px;font:clamp(9px,2.4cqw,12px)/1.45 Lato,Arial,sans-serif;color:#333;text-align:center;box-shadow:1px 1px 2px #0001}
+#expandedDesk .case-meta{grid-column:1/-1;border-top:1px solid #aaa;padding-top:5px;font:clamp(8px,2.3cqw,11px)/1.5 Lato,Arial,sans-serif;color:#555}
+#expandedDesk .case-threads{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1;overflow:visible}
+#expandedDesk .case-threads line{stroke:#8d3939;stroke-width:1.15}
+#expandedDesk .case-no-event .case-origin{grid-column:1/-1;width:min(100%,110px);justify-self:center}
 </style>
 <header lang="en"><h1>SARSLAND / ARCHIVE</h1><button id="refresh">REFRESH</button><button id="grid" aria-pressed="true">GRID</button><button id="browse">BROWSE</button><button id="scatter">SCATTER</button><button id="stack">STACK</button><button type="button" id="soundSwitch">SOUND ON</button><a href="../">TOUCH</a></header><p id="status" role="status"></p><main id="desk" class="grid"></main><nav id="browseControls" hidden><button id="prev">← PREV</button><input id="pageNumber" type="number" min="1" aria-label="File number"><span id="pageTotal"></span><button id="next">NEXT →</button></nav><footer id="credits" lang="en">Call of Cthulhu is copyright ©1981, 2015, 2019 by Chaosium Inc. ;all rights reserved. Arranged by Arclight Inc. Call of Cthulhu is a registered trademark of Chaosium Inc. PUBLISHED BY KADOKAWA CORPORATION　<span lang="ja">「クトゥルフ神話TRPG」</span></footer>
 <script>
@@ -574,24 +603,48 @@ function attachProfileIndex(host,card,record,reportData,character){
  const el=(tag,text,parent=body,cls)=>{const e=document.createElement(tag);if(text!=null)e.textContent=text;if(cls)e.className=cls;parent.append(e);return e};
  const link=(parent,text,url)=>{const a=el('a',text,parent);const u=safeUrl(url);if(u&&url){a.href=u;a.target='_blank';a.rel='noopener noreferrer'}return a};
  const empty=text=>el('p',text);
- const definitions=['File','Profile','Report','Investigators'];
+ const definitions=['File','Profile','Investigators'];
  let sectionIndex=0,reportIndex=0;
  function showSection(n){sectionIndex=n;body.replaceChildren();[...nav.children].forEach((b,i)=>b.setAttribute('aria-pressed',String(i===n)));for(const [k,v] of sections[n]?.[1]||[]){el('h3',k);el('p',v||'—')}body.scrollTop=0}
  function renderProfile(){if(!sections.length){empty('プロフィールは未登録です。');return}sections.forEach(([label],n)=>{const b=el('button',label,nav);b.type='button';b.onclick=()=>showSection(n)});showSection(sectionIndex)}
- function showReport(n){reportIndex=n;body.replaceChildren();const r=reports[n];if(!r)return;[...nav.children].forEach((b,i)=>b.setAttribute('aria-pressed',String(i===n)));el('h3',r.name);if(r.date)el('p',r.date);for(const src of r.images||[]){if(!/^report-images\/[a-f0-9-]+\.(png|jpg|webp|gif|avif)$/i.test(src))continue;const im=el('img',null,body,'report-image');im.src=src;im.loading='lazy';im.alt=r.name}
- if(r.url)link(body,'卓報告を開く ↗',r.url);
- const participants=el('div',null,body,'report-participants');for(const p of r.participants||[]){const item=el('div',null,participants,'report-person');if(p.image){const im=el('img',null,item);im.src=p.image;im.alt=''}const info=el('div',null,item);el('small',p.role,info);if(p.url)link(info,p.name,p.url);else el('span',p.name,info)}body.scrollTop=0}
- function renderReports(){if(!reports.length){empty(reportData?'関連の卓報告は未登録です。':'卓報告データは同期されていません。');return}reports.forEach((r,n)=>{const b=el('button',r.name,nav);b.type='button';b.onclick=()=>showReport(n)});showReport(Math.min(reportIndex,reports.length-1))}
- function renderInvestigators(){if(!reports.length){empty('関連卓の参加探索者データがありません。');return}
- const self=el('div',character.name||'FILE '+card.dataset.characterId,body,'investigator-self');
- const graph=el('div',null,body,'investigator-graph');let count=0;
- for(const r of reports){const people=(r.participants||[]).filter(p=>/INVESTIGATOR/.test(p.role)&&p.id!==reportData?.selfId&&p.characterId!==card.dataset.characterId);const branch=el('div',null,graph,'investigator-branch');const event=el('div',null,branch,'investigator-event');if(r.url)link(event,r.name,r.url);else el('span',r.name,event);const nodes=el('div',null,branch,'investigator-nodes');const seen=new Set();for(const p of people){const key=p.id||p.name;if(seen.has(key))continue;seen.add(key);count++;const node=el('div',null,nodes,'investigator-node');if(p.image){const im=el('img',null,node);im.src=p.image;im.alt=''}if(p.url)link(node,p.name,p.url);else el('span',p.name,node)}if(!seen.size)el('small','同行探索者の記録なし',nodes)}
- el('p','線は同じ卓への参加を示します。',body,'investigator-caption')}
- function setTab(name){if(csDrag?.card===card)return;const on=name!=='File';if(on)card.classList.remove('cs-back');host.classList.toggle('profile-open',on);page.hidden=!on;for(const b of tabs.children)b.setAttribute('aria-pressed',String(b.textContent===name));if(!on)return;title.textContent=name.toUpperCase();nav.replaceChildren();body.replaceChildren();if(name==='Profile')renderProfile();else if(name==='Report')renderReports();else renderInvestigators();body.scrollTop=0}
+ function renderInvestigators(){
+  if(!reports.length&&!(reportData?.relatedPeople||[]).length){empty('関連卓・関係者のデータがありません。');return}
+  body.classList.add('case-board-body');
+  const own=character.name||'FILE '+card.dataset.characterId;
+  const safeImage=src=>typeof src==='string'&&(/^(?:report-images\/[a-f0-9]+-(?:\d+|portrait)\.(?:png|jpg|webp|gif|avif)|\.\.\/characters\/[\w./-]+)$/i.test(src));
+  function photo(parent,src,name,person){
+   const frame=el('div',null,parent,'case-photo');
+   if(safeImage(src)){const im=el('img',null,frame);im.src=src;im.alt=name;im.loading='lazy';im.onerror=()=>{im.remove();fallback()}}
+   else fallback();
+   function fallback(){const holder=el('div',null,frame,'case-placeholder');if(person){const ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg');svg.setAttribute('viewBox','0 0 80 80');svg.setAttribute('aria-hidden','true');const head=document.createElementNS(ns,'circle');head.setAttribute('cx','40');head.setAttribute('cy','25');head.setAttribute('r','14');const shoulders=document.createElementNS(ns,'path');shoulders.setAttribute('d','M10 74 Q10 45 40 45 Q70 45 70 74Z');svg.append(head,shoulders);holder.append(svg)}else el('span','NO IMAGE',holder)}
+   return frame
+  }
+  function paperCard(parent,name,url,src,person,meta){const item=el('div',null,parent,person?'case-person':'case-event');photo(item,src,name,person);const cap=el('div',null,item,'case-name');if(url)link(cap,name,url);else el('span',name,cap);if(meta)el('small',meta,item);return item}
+  const self=reports.flatMap(r=>r.participants||[]).find(p=>p.id===reportData?.selfId||p.characterId===card.dataset.characterId);
+  const addBoard=(r,people)=>{
+   const board=el('section',null,body,'case-board');
+   const origin=paperCard(board,own,self?.url,self?.image,true,'FILE '+card.dataset.characterId);origin.classList.add('case-origin');
+   if(r){const center=paperCard(board,r.name,r.url,r.images?.[0],false,r.date||'');center.classList.add('case-main');const thread=el('div',null,board,'case-event-thread');el('span','参加卓',thread,'case-edge-label');}
+   else board.classList.add('case-no-event');
+   const nodes=el('div',null,board,'case-people');const seen=new Set();
+   for(const p of people){const key=p.id||p.name;if(!key||seen.has(key)||p.id===reportData?.selfId||p.characterId===card.dataset.characterId)continue;seen.add(key);
+    const branch=el('div',null,nodes,'case-branch');const edge=el('div',null,branch,'case-edge');if(p.relationship)el('span',p.relationship,edge,'case-edge-label');else if(p.role!=='RELATED')el('span','同卓',edge,'case-edge-label');paperCard(branch,p.name,p.url,p.image,true,'');
+   }
+   if(!seen.size)el('small','関係者の記録なし',nodes);
+   if(r){const meta=el('div',null,board,'case-meta');const kp=(r.participants||[]).filter(p=>p.role==='KEEPER').map(p=>p.name).join(' / '),pl=(r.participants||[]).filter(p=>p.role==='PLAYER').map(p=>p.name).join(' / ');if(kp)el('div','KP  '+kp,meta);if(pl)el('div','PL  '+pl,meta)}
+   // Route threads from the central character to each branch, using actual layout coordinates.
+   const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.classList.add('case-threads');svg.setAttribute('aria-hidden','true');board.prepend(svg);
+   const redraw=()=>{if(!board.isConnected)return;const b=board.getBoundingClientRect(),o=origin.getBoundingClientRect();if(!b.width||!b.height)return;svg.setAttribute('viewBox','0 0 '+b.width+' '+b.height);svg.replaceChildren();const line=(x1,y1,x2,y2)=>{const l=document.createElementNS(svg.namespaceURI,'line');l.setAttribute('x1',x1);l.setAttribute('y1',y1);l.setAttribute('x2',x2);l.setAttribute('y2',y2);svg.append(l)};const ox=o.left+o.width/2-b.left,oy=o.bottom-b.top;for(const branch of nodes.querySelectorAll('.case-branch')){const e=branch.querySelector('.case-edge').getBoundingClientRect();const n=branch.querySelector('.case-person').getBoundingClientRect();line(ox,oy,e.left+e.width/2-b.left,e.top+e.height/2-b.top);line(e.left+e.width/2-b.left,e.top+e.height/2-b.top,n.left+n.width/2-b.left,n.top-b.top)}};
+   const ro=new ResizeObserver(redraw);ro.observe(board);ro.observe(origin);ro.observe(nodes);board._threadCleanup=()=>ro.disconnect();requestAnimationFrame(redraw);
+  };
+  for(const r of reports)addBoard(r,(r.participants||[]).filter(p=>/INVESTIGATOR|RELATED/.test(p.role)));
+  if(reportData?.relatedPeople?.length)addBoard(null,reportData.relatedPeople);
+ }
+ function setTab(name){if(csDrag?.card===card)return;const on=name!=='File';if(on)card.classList.remove('cs-back');host.classList.toggle('profile-open',on);page.hidden=!on;for(const b of tabs.children)b.setAttribute('aria-pressed',String(b.textContent===name));if(!on)return;title.textContent=name.toUpperCase();nav.replaceChildren();for(const b of body.querySelectorAll('.case-board'))b._threadCleanup?.();body.replaceChildren();body.classList.remove('case-board-body');if(name==='Profile')renderProfile();else renderInvestigators();body.scrollTop=0}
  for(const name of definitions){const b=el('button',name,tabs);b.type='button';b.onclick=()=>setTab(name)}
  card._showProfile=()=>setTab('Profile');host.append(page,tabs);setTab('File');
  const alignIndex=()=>{tabs.style.setProperty('--paper-edge-x',(card.offsetLeft+2)+'px');tabs.style.setProperty('--paper-edge-y',(card.offsetTop+card.offsetHeight*.05)+'px')};
- const observer=new ResizeObserver(alignIndex);observer.observe(card);observer.observe(host);card._indexCleanup=()=>observer.disconnect();requestAnimationFrame(alignIndex)
+ const observer=new ResizeObserver(alignIndex);observer.observe(card);observer.observe(host);card._indexCleanup=()=>{observer.disconnect();for(const b of body.querySelectorAll('.case-board'))b._threadCleanup?.()};requestAnimationFrame(alignIndex)
 }
 function openExpanded(source,c){archiveSound('double');const dialog=document.createElement('dialog');dialog.className='expanded-dialog';const close=document.createElement('button');close.textContent='閉じる';const host=document.createElement('div');host.id='expandedDesk';host.className='browse';const card=source.cloneNode(true);card.className='paper current';card.style.cssText='';host.append(card);attachProfileIndex(host,card,source._profileRecord,source._reportData,c);close.className='expanded-close';close.setAttribute('aria-label','閉じる');close.textContent='×';dialog.append(close,host);document.body.append(dialog);close.onclick=()=>dialog.close();const originalVisibility=source.style.visibility;source.style.visibility='hidden';dialog.addEventListener('close',()=>{for(const player of dialog.querySelectorAll('.touch-dialog')){player._stopTheme?.();player.remove()}for(const player of dialog.querySelectorAll('.song-window'))player.remove();source.style.visibility=originalVisibility;card._indexCleanup?.();if(csDrag?.card===card){const g=csDrag;csDrag=null;g.layer.remove();g.dispose()}dialog.remove()});let dismiss=null;host.addEventListener('pointerdown',e=>{if(e.target.closest('.cs-original,.cs-toggle,.profile-index,.profile-page')||host.classList.contains('profile-open'))return;const r=card.getBoundingClientRect();if(e.clientX>=r.right-58&&e.clientX<=r.right&&e.clientY>=r.bottom-58&&e.clientY<=r.bottom){e.preventDefault();turnCS(card,e,host);return}if(e.target.closest('.af-file,.af-name,.af-id,.af-registration,.af-info,.af-note,.af-stamp,.cs-scroll'))return;if(e.button!==0||csDrag||host.querySelector('.cs-bend'))return;dismiss={id:e.pointerId,x:e.clientX,y:e.clientY,dx:0,dy:0};host.setPointerCapture(e.pointerId)});host.addEventListener('pointermove',e=>{if(dismiss&&dismiss.id===e.pointerId){dismiss.dx=e.clientX-dismiss.x;dismiss.dy=e.clientY-dismiss.y;card.style.transform='translateY('+((dismiss.dy<0&&Math.abs(dismiss.dx)<=-dismiss.dy*.5)?dismiss.dy:0)+'px)';return}if(!csDrag||csDrag.card!==card||e.pointerId!==csDrag.id)return;const g=csDrag,dist=Math.max(0,g.x-e.clientX+(g.y-e.clientY)*.35),threshold=g.returning?8:22;g.p=Math.min(.98,dist<threshold?dist/threshold*.035:.035+(dist-threshold)/(g.W*(g.returning?.75:1.05)));if(g.p>.07&&!g.rustled){g.rustled=true;archiveSound('page')}g.draw(g.p)});host.addEventListener('pointerup',e=>{if(dismiss&&dismiss.id===e.pointerId){const g=dismiss;dismiss=null;const dist=Math.hypot(g.dx,g.dy);if(dist<=8&&Math.hypot(e.clientX-g.x,e.clientY-g.y)<=8&&touchAt(card,e)){card.style.transform='';return}card.style.transition='transform .22s ease,opacity .22s ease';if(-g.dy>Math.min(100,card.offsetWidth*.3)&&Math.abs(g.dx)<=-g.dy*.5){card.style.transform='translateY('+(-Math.max(innerHeight,Math.abs(g.dy)*5))+'px)';card.style.opacity='0';setTimeout(()=>{if(dialog.open)dialog.close()},220)}else{card.style.transform='';setTimeout(()=>card.style.transition='',230)}return}if(csDrag?.card===card&&e.pointerId===csDrag.id)finishCS(false)});host.addEventListener('pointercancel',()=>{dismiss=null;card.style.transform='';if(csDrag?.card===card)finishCS(true)});dialog.showModal();if(dialog.moveBefore)for(const player of document.body.querySelectorAll(':scope > .touch-dialog,:scope > .song-window'))dialog.moveBefore(player,null)}
 function finishCS(cancel){const g=csDrag;if(!g)return;csDrag=null;g.card.classList.remove('corner-peek');const commit=!cancel&&g.p>=(g.returning?.43:.65),target=commit?1:0,t=performance.now(),duration=commit?(g.returning?Math.max(320,(1-g.p)*850):Math.max(650,(1-g.p)*1500)):420;function frame(now){if(!g.layer.isConnected)return;const q=Math.min(1,(now-t)/duration);g.draw(g.p+(target-g.p)*(q*q*(3-2*q)));if(q<1)requestAnimationFrame(frame);else{if(!commit)g.card.classList.toggle('cs-back');g.card.style.visibility='visible';g.layer.remove();g.dispose()}}requestAnimationFrame(frame)}
