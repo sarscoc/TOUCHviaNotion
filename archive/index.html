@@ -366,6 +366,12 @@ header #soundSwitch{background:transparent;color:#ccc;border:1px solid #555;font
 #expandedDesk .report-sliding-paper .profile-body{display:block!important;min-width:0}
 #expandedDesk .report-sliding-paper .case-stage{width:100%}
 #expandedDesk.report-open .report-note-index{transform:translateX(0) rotate(-1.35deg)}
+
+/* Green notebook margin and character-colored pull index, attached to the left edge. */
+#expandedDesk .report-sliding-paper.profile-page.report-paper{background:linear-gradient(to right,transparent 0,transparent calc(26% - .5px),#7fa38b calc(26% - .5px),#7fa38b calc(26% + .5px),transparent calc(26% + .5px)),repeating-linear-gradient(to bottom,transparent 0,transparent 23px,#bac2c766 23px,#bac2c766 24px),#fffef9}
+#expandedDesk .report-note-index{left:calc(var(--report-left,12px) - 9px);top:calc(var(--report-top,16px) + var(--report-height,0px) * .075 - 5px);transform:translateX(-100%) rotate(-.7deg);transform-origin:right center}
+#expandedDesk.report-open .report-note-index{left:calc(var(--report-left,12px) - var(--report-shift,12px) - 9px);top:calc(var(--report-top,16px) + var(--report-height,0px) * .075);transform:translateX(-100%) rotate(-1.35deg)}
+#expandedDesk .report-note-tab,#expandedDesk .report-note-tab[aria-expanded=true]{background:linear-gradient(to right,var(--report-accent,#aaa69e) 0,var(--report-accent,#aaa69e) 12px,#f4f1e8 12px,#f4f1e8 100%);border:1px solid #b9b5aa;border-right:0;border-radius:0;padding:6px 9px 6px 18px;box-shadow:0 1px 2px #0002;outline-offset:2px}
 </style>
 <header lang="en"><h1>SARSLAND / ARCHIVE</h1><button id="refresh">REFRESH</button><button id="grid" aria-pressed="true">GRID</button><button id="browse">BROWSE</button><button id="scatter">SCATTER</button><button id="stack">STACK</button><button type="button" id="soundSwitch">SOUND ON</button><a href="../">TOUCH</a></header><p id="status" role="status"></p><main id="desk" class="grid"></main><nav id="browseControls" hidden><button id="prev">← PREV</button><input id="pageNumber" type="number" min="1" aria-label="File number"><span id="pageTotal"></span><button id="next">NEXT →</button></nav><footer id="credits" lang="en">Call of Cthulhu is copyright ©1981, 2015, 2019 by Chaosium Inc. ;all rights reserved. Arranged by Arclight Inc. Call of Cthulhu is a registered trademark of Chaosium Inc. PUBLISHED BY KADOKAWA CORPORATION　<span lang="ja">「クトゥルフ神話TRPG」</span></footer>
 <script>
@@ -858,6 +864,7 @@ function attachProfileIndex(host,card,record,reportData,character){
   const ro=new ResizeObserver(layout);ro.observe(stage);board._threadCleanup=()=>ro.disconnect();requestAnimationFrame(layout);
  }
  const tab=el('button','REPORT',tabs,'report-note-tab');tab.type='button';tab.setAttribute('aria-expanded','false');
+ const headerColor=Array.from(card.querySelectorAll('.af-name .entry-text')).map(x=>x.textContent.trim()).find(x=>/^#[0-9a-f]{6}$/i.test(x));const characterColor=headerColor||[character.textColor,character.color,character.themeColor].find(x=>typeof x==='string'&&/^#[0-9a-f]{6}$/i.test(x))||'#aaa69e';tabs.style.setProperty('--report-accent',characterColor);
  tabs.className='report-note-index';tabs.setAttribute('aria-label','Reportを開く・閉じる');
  page.classList.add('report-paper','report-sliding-paper');page.hidden=false;title.hidden=true;nav.hidden=true;const letterhead=el('div',null,page,'report-letterhead');el('span','FILE NO. '+(card.dataset.characterId||character.id||''),letterhead);el('strong','CLASSIFIED',letterhead);page.prepend(letterhead);
  host.append(page,tabs);
@@ -867,8 +874,8 @@ function attachProfileIndex(host,card,record,reportData,character){
   host.style.setProperty('--report-left',left+'px');host.style.setProperty('--report-top',top+'px');host.style.setProperty('--report-width',w+'px');host.style.setProperty('--report-height',h+'px');
   const side=innerWidth>=1.92*w+44;
   const overlap=Math.max(18,Math.min(38,w*.075));
-  const shift=side?(w-overlap)/2:Math.max(0,Math.min(65,(innerWidth-w)/2-12));
-  const recordShift=side?shift:Math.max(0,w-overlap-shift);
+  const baseLeft=host.getBoundingClientRect().left+left;const tabSpace=tab.offsetWidth+14;const shift=Math.max(0,Math.min(side?(w-overlap)/2:65,baseLeft-tabSpace));
+  const recordShift=Math.max(0,w-overlap-shift);
   host.classList.toggle('report-side',side);
   host.style.setProperty('--report-shift',shift+'px');
   host.style.setProperty('--record-shift',recordShift+'px');
