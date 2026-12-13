@@ -1,0 +1,536 @@
+{
+  "97": {
+    "stats": {
+      "STR": "13",
+      "CON": "11",
+      "POW": "17",
+      "DEX": "14",
+      "APP": "10",
+      "SIZ": "12",
+      "INT": "18",
+      "EDU": "12",
+      "SAN": "81"
+    },
+    "skills": [
+      {
+        "name": "回避",
+        "value": 55
+      },
+      {
+        "name": "キック",
+        "value": 65
+      },
+      {
+        "name": "組みつき",
+        "value": 25
+      },
+      {
+        "name": "こぶし",
+        "value": 50
+      },
+      {
+        "name": "頭突き",
+        "value": 10
+      },
+      {
+        "name": "投擲",
+        "value": 57
+      },
+      {
+        "name": "マーシャルアーツ",
+        "value": 1
+      },
+      {
+        "name": "拳銃",
+        "value": 20
+      },
+      {
+        "name": "サブマシンガン",
+        "value": 15
+      },
+      {
+        "name": "ショットガン",
+        "value": 30
+      },
+      {
+        "name": "マシンガン",
+        "value": 15
+      },
+      {
+        "name": "ライフル",
+        "value": 50
+      },
+      {
+        "name": "応急手当",
+        "value": 60
+      },
+      {
+        "name": "鍵開け",
+        "value": 1
+      },
+      {
+        "name": "隠す",
+        "value": 15
+      },
+      {
+        "name": "隠れる",
+        "value": 10
+      },
+      {
+        "name": "聞き耳",
+        "value": 63
+      },
+      {
+        "name": "忍び歩き",
+        "value": 10
+      },
+      {
+        "name": "写真術",
+        "value": 10
+      },
+      {
+        "name": "精神分析",
+        "value": 66
+      },
+      {
+        "name": "追跡",
+        "value": 10
+      },
+      {
+        "name": "登攀",
+        "value": 40
+      },
+      {
+        "name": "図書館",
+        "value": 75
+      },
+      {
+        "name": "目星",
+        "value": 64
+      },
+      {
+        "name": "運転",
+        "value": 27
+      },
+      {
+        "name": "機械修理",
+        "value": 20
+      },
+      {
+        "name": "重機械操作",
+        "value": 1
+      },
+      {
+        "name": "乗馬",
+        "value": 5
+      },
+      {
+        "name": "水泳",
+        "value": 25
+      },
+      {
+        "name": "制作",
+        "value": 5
+      },
+      {
+        "name": "操縦",
+        "value": 1
+      },
+      {
+        "name": "跳躍",
+        "value": 25
+      },
+      {
+        "name": "電気修理",
+        "value": 10
+      },
+      {
+        "name": "ナビゲート",
+        "value": 30
+      },
+      {
+        "name": "変装",
+        "value": 1
+      },
+      {
+        "name": "言いくるめ",
+        "value": 5
+      },
+      {
+        "name": "信用",
+        "value": 75
+      },
+      {
+        "name": "説得",
+        "value": 15
+      },
+      {
+        "name": "値切り",
+        "value": 5
+      },
+      {
+        "name": "母国語",
+        "value": 60
+      },
+      {
+        "name": "医学",
+        "value": 5
+      },
+      {
+        "name": "オカルト",
+        "value": 71
+      },
+      {
+        "name": "化学",
+        "value": 1
+      },
+      {
+        "name": "クトゥルフ神話",
+        "value": 3
+      },
+      {
+        "name": "芸術",
+        "value": 5
+      },
+      {
+        "name": "経理",
+        "value": 10
+      },
+      {
+        "name": "考古学",
+        "value": 1
+      },
+      {
+        "name": "コンピューター",
+        "value": 1
+      },
+      {
+        "name": "心理学",
+        "value": 5
+      },
+      {
+        "name": "人類学",
+        "value": 1
+      },
+      {
+        "name": "生物学",
+        "value": 24
+      },
+      {
+        "name": "地質学",
+        "value": 1
+      },
+      {
+        "name": "電子工学",
+        "value": 1
+      },
+      {
+        "name": "天文学",
+        "value": 1
+      },
+      {
+        "name": "博物学",
+        "value": 10
+      },
+      {
+        "name": "物理学",
+        "value": 1
+      },
+      {
+        "name": "法律",
+        "value": 5
+      },
+      {
+        "name": "薬学",
+        "value": 1
+      },
+      {
+        "name": "歴史",
+        "value": 30
+      }
+    ],
+    "profile": {
+      "name": "蠅取 豹",
+      "job": "",
+      "age": "",
+      "sex": ""
+    },
+    "db": "1d4",
+    "items": [],
+    "weapons": [],
+    "money": "",
+    "debt": ""
+  },
+  "144": {
+    "stats": {
+      "STR": "13",
+      "CON": "13",
+      "POW": "15",
+      "DEX": "15",
+      "APP": "18",
+      "SIZ": "12",
+      "INT": "11",
+      "EDU": "11",
+      "SAN": "75"
+    },
+    "skills": [
+      {
+        "name": "回避",
+        "value": 60
+      },
+      {
+        "name": "キック",
+        "value": 25
+      },
+      {
+        "name": "組みつき",
+        "value": 25
+      },
+      {
+        "name": "こぶし",
+        "value": 50
+      },
+      {
+        "name": "頭突き",
+        "value": 10
+      },
+      {
+        "name": "投擲",
+        "value": 25
+      },
+      {
+        "name": "マーシャルアーツ",
+        "value": 1
+      },
+      {
+        "name": "拳銃",
+        "value": 20
+      },
+      {
+        "name": "サブマシンガン",
+        "value": 15
+      },
+      {
+        "name": "ショットガン",
+        "value": 30
+      },
+      {
+        "name": "マシンガン",
+        "value": 15
+      },
+      {
+        "name": "ライフル",
+        "value": 25
+      },
+      {
+        "name": "応急手当",
+        "value": 30
+      },
+      {
+        "name": "鍵開け",
+        "value": 1
+      },
+      {
+        "name": "隠す",
+        "value": 15
+      },
+      {
+        "name": "隠れる",
+        "value": 70
+      },
+      {
+        "name": "聞き耳",
+        "value": 50
+      },
+      {
+        "name": "忍び歩き",
+        "value": 40
+      },
+      {
+        "name": "写真術",
+        "value": 10
+      },
+      {
+        "name": "精神分析",
+        "value": 31
+      },
+      {
+        "name": "追跡",
+        "value": 10
+      },
+      {
+        "name": "登攀",
+        "value": 40
+      },
+      {
+        "name": "図書館",
+        "value": 45
+      },
+      {
+        "name": "目星",
+        "value": 65
+      },
+      {
+        "name": "運転",
+        "value": 20
+      },
+      {
+        "name": "機械修理",
+        "value": 20
+      },
+      {
+        "name": "重機械操作",
+        "value": 1
+      },
+      {
+        "name": "乗馬",
+        "value": 5
+      },
+      {
+        "name": "水泳",
+        "value": 25
+      },
+      {
+        "name": "制作",
+        "value": 55
+      },
+      {
+        "name": "操縦",
+        "value": 1
+      },
+      {
+        "name": "跳躍",
+        "value": 25
+      },
+      {
+        "name": "電気修理",
+        "value": 10
+      },
+      {
+        "name": "ナビゲート",
+        "value": 10
+      },
+      {
+        "name": "変装",
+        "value": 1
+      },
+      {
+        "name": "言いくるめ",
+        "value": 5
+      },
+      {
+        "name": "信用",
+        "value": 45
+      },
+      {
+        "name": "説得",
+        "value": 15
+      },
+      {
+        "name": "値切り",
+        "value": 5
+      },
+      {
+        "name": "母国語",
+        "value": 55
+      },
+      {
+        "name": "医学",
+        "value": 5
+      },
+      {
+        "name": "オカルト",
+        "value": 5
+      },
+      {
+        "name": "化学",
+        "value": 21
+      },
+      {
+        "name": "クトゥルフ神話",
+        "value": 0
+      },
+      {
+        "name": "芸術",
+        "value": 5
+      },
+      {
+        "name": "経理",
+        "value": 10
+      },
+      {
+        "name": "考古学",
+        "value": 1
+      },
+      {
+        "name": "コンピューター",
+        "value": 1
+      },
+      {
+        "name": "心理学",
+        "value": 5
+      },
+      {
+        "name": "人類学",
+        "value": 1
+      },
+      {
+        "name": "生物学",
+        "value": 36
+      },
+      {
+        "name": "地質学",
+        "value": 1
+      },
+      {
+        "name": "電子工学",
+        "value": 1
+      },
+      {
+        "name": "天文学",
+        "value": 1
+      },
+      {
+        "name": "博物学",
+        "value": 10
+      },
+      {
+        "name": "物理学",
+        "value": 1
+      },
+      {
+        "name": "法律",
+        "value": 5
+      },
+      {
+        "name": "薬学",
+        "value": 1
+      },
+      {
+        "name": "歴史",
+        "value": 20
+      }
+    ],
+    "profile": {
+      "name": "衣通 夕（いとおし ゆう）",
+      "job": "",
+      "age": "",
+      "sex": "4/8(1/26)"
+    },
+    "db": "1d4",
+    "items": [],
+    "weapons": [
+      {
+        "name": "絞殺紐",
+        "hit": "65",
+        "damage": "1d6+1d4",
+        "range": "",
+        "attacks": "",
+        "capacity": "",
+        "durability": ""
+      }
+    ],
+    "money": "",
+    "debt": ""
+  }
+}
