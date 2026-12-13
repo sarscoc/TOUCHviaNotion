@@ -293,6 +293,17 @@ header #soundSwitch{background:transparent;color:#ccc;border:1px solid #555;font
 .touch-dialog[data-kind="TOUCH"]>iframe{aspect-ratio:16/9!important;height:auto}
 
 .touch-dialog[data-kind="TOUCH"].wide>iframe{box-sizing:border-box;width:100%;aspect-ratio:16/9!important}
+
+/* Classic Japanese bulletin-board colors, scoped to the report document only. */
+.notion-reader-body.report-bbs{background:#efefef;color:#111;font:14px/1.6 "MS PGothic","ＭＳ Ｐゴシック","Yu Gothic",Meiryo,sans-serif;padding:15px 16px;border:1px solid #aaa}
+.notion-reader-body.report-bbs .notion-callout{white-space:pre-wrap;overflow-wrap:anywhere;background:#e2f0d5;border:1px solid #aaa;padding:12px 14px;margin:0 0 14px;border-radius:0;box-shadow:none}
+.notion-reader-body.report-bbs .notion-callout>div:first-child{color:#075d18}
+.notion-reader-body.report-bbs .notion-callout p{margin:6px 0}
+.notion-reader-body.report-bbs .notion-callout hr{border:0;border-top:1px solid #b6c4ad;margin:10px 0}
+.notion-reader-body.report-bbs a{color:#0000cc;text-decoration:underline}
+.notion-reader-body.report-bbs a:visited{color:#800080}
+.notion-reader-body.report-bbs h2,.notion-reader-body.report-bbs h3,.notion-reader-body.report-bbs h4{font-size:1em;margin:6px 0}
+.notion-reader-body.report-bbs figure{margin:10px 0}
 </style>
 <header lang="en"><h1>SARSLAND / ARCHIVE</h1><button id="refresh">REFRESH</button><button id="grid" aria-pressed="true">GRID</button><button id="browse">BROWSE</button><button id="scatter">SCATTER</button><button id="stack">STACK</button><button type="button" id="soundSwitch">SOUND ON</button><a href="../">TOUCH</a></header><p id="status" role="status"></p><main id="desk" class="grid"></main><nav id="browseControls" hidden><button id="prev">← PREV</button><input id="pageNumber" type="number" min="1" aria-label="File number"><span id="pageTotal"></span><button id="next">NEXT →</button></nav><footer id="credits" lang="en">Call of Cthulhu is copyright ©1981, 2015, 2019 by Chaosium Inc. ;all rights reserved. Arranged by Arclight Inc. Call of Cthulhu is a registered trademark of Chaosium Inc. PUBLISHED BY KADOKAWA CORPORATION　<span lang="ja">「クトゥルフ神話TRPG」</span></footer>
 <script>
@@ -684,19 +695,20 @@ function openArchivePage(card,data,kind){
  modal.setAttribute('role','dialog');modal.setAttribute('aria-label',data.name||kind);
  const head=document.createElement('div');head.className='touch-head';head.innerHTML='<b aria-hidden="true">▤</b><span></span><button aria-label="最小化">−</button><button aria-label="拡大">□</button><button aria-label="閉じる">×</button>';head.querySelector('span').textContent=kind+' / '+(data.name||'');
  const [mini,zoom,close]=head.querySelectorAll('button');
- const body=document.createElement('article');body.className='notion-reader-body';
+ const body=document.createElement('article');body.className='notion-reader-body';const isReport=kind==='REPORT';if(isReport)body.classList.add('report-bbs');
  const el=(tag,value,parent=body)=>{const x=document.createElement(tag);if(value!=null)x.textContent=value;parent.append(x);return x};
  const image=(src,parent=body)=>{if(typeof src!=='string'||! /^(?:report-images\/[a-f0-9]+-(?:\d+|portrait|block\d+)\.(?:png|jpg|webp|gif|avif)|\.\.\/characters\/[\w./-]+)$/i.test(src))return;const im=el('img',null,parent);im.src=src;im.loading='lazy';im.alt=''};
  const external=(url,text,parent=body)=>{const u=safeUrl(url);if(!u)return;const a=el('a',text,parent);a.href=u;a.target='_blank';a.rel='noopener noreferrer';return a};
  const rich=(parts,parent)=>{for(const p of parts||[]){let node=p.url?external(p.url,p.text,parent):el('span',p.text,parent);if(node){if(p.bold)node.style.fontWeight='700';if(p.italic)node.style.fontStyle='italic'}}};
- function blocks(items,parent=body){for(const b of items||[]){let node;const type=b.type;if(type==='image'){const f=el('figure',null,parent);image(b.image,f);if(b.caption)el('figcaption',b.caption,f);continue}if(type==='divider'){el('hr',null,parent);continue}if(type==='toggle'){node=el('details',null,parent);rich(b.text,el('summary',null,node))}else if(type==='column_list'||type==='column'){node=el('div',null,parent)}else if(type==='child_page'){node=el('p',b.title,parent)}else if(type==='table'){node=el('div',null,parent)}else{node=el(({heading_1:'h2',heading_2:'h3',heading_3:'h4',quote:'blockquote',code:'pre',bulleted_list_item:'li',numbered_list_item:'li'})[type]||'p',null,parent);rich(b.text,node);if(b.url)external(b.url,'リンクを開く ↗',node)}if(b.children?.length)blocks(b.children,node)}}
- el('h1',data.name||'');if(data.date)el('small',data.date);if(data.image)image(data.image);
+ function blocks(items,parent=body){for(const b of items||[]){let node;const type=b.type;if(type==='image'){const f=el('figure',null,parent);image(b.image,f);if(b.caption)el('figcaption',b.caption,f);continue}if(type==='divider'){el('hr',null,parent);continue}if(type==='unsupported')continue;if(type==='callout'){node=el('section',null,parent);node.className='notion-callout';rich(b.text,el('div',null,node))}else if(type==='toggle'){node=el('details',null,parent);rich(b.text,el('summary',null,node))}else if(type==='column_list'||type==='column'){node=el('div',null,parent)}else if(type==='child_page'){node=el('p',b.title,parent)}else if(type==='table'){node=el('div',null,parent)}else{node=el(({heading_1:'h2',heading_2:'h3',heading_3:'h4',quote:'blockquote',code:'pre',bulleted_list_item:'li',numbered_list_item:'li'})[type]||'p',null,parent);rich(b.text,node);if(b.url)external(b.url,'リンクを開く ↗',node)}if(b.children?.length)blocks(b.children,node)}}
+ if(!isReport){el('h1',data.name||'');if(data.date)el('small',data.date);if(data.image)image(data.image);
  if(data.images?.length)image(data.images[0]);
  if(data.relationship){const p=el('p',data.relationship);p.className='notion-relationship'}
  if(data.participants?.length){const group=el('div',null);group.className='notion-participants';for(const p of data.participants){const row=el('div',null,group);el('small',p.role+' ',row);if(p.url){const button=el('button',p.name,row);button.onclick=()=>openArchivePage(card,p,'PERSON')}else el('span',p.name,row)}}
  if(data.content?.properties?.length){const dl=el('dl',null);for(const [k,v] of data.content.properties){el('dt',k,dl);el('dd',v,dl)}}
- if(data.content?.blocks?.length)blocks(data.content.blocks);
- else{for(const src of (data.images||[]).slice(1))image(src);if(!data.content)el('p','Notion本文は同期後に表示されます。現在は保存済みの資料を表示しています。')}
+ }
+ if(data.content?.blocks?.length){const items=data.content.blocks;const first=items.findIndex(b=>b.type!=='unsupported'&&!(b.type==='paragraph'&&!(b.text||[]).some(t=>t.text?.trim())));blocks(isReport&&items[first]?.type==='image'?items.filter((b,n)=>n!==first):items);}
+ else{if(isReport){const report=data.content?.properties?.find(([k])=>k.trim().toLowerCase()==='report')?.[1];if(report){const section=el('section',report);section.className='notion-callout'}}for(const src of (data.images||[]).slice(1))image(src);if(!data.content)el('p','Notion本文は同期後に表示されます。現在は保存済みの資料を表示しています。')}
  if(data.content?.partial)el('p','一部の本文は取得できませんでした。');
  if(url)external(url,'Notionで元ページを開く ↗');
  modal.append(head,body);root.append(modal);archiveSound('open');
