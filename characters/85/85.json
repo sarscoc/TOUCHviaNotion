@@ -1,0 +1,28 @@
+{
+  "id": 85,
+  "name": "セカイノカナメ ボタン",
+  "image": "85.webp",
+  "position": {
+    "x": 986,
+    "y": 1646,
+    "scale": 799.0157298424948
+  },
+  "page": "https://sarsland.notion.site/372004829a994f5c983946a7e02acffd",
+  "birthday": {
+    "month": 8,
+    "day": 8
+  },
+  "_editorNormalOpen": true,
+  "menu": {
+    "icon": {
+      "image": "85.webp",
+      "crop": {
+        "x": 529,
+        "y": 87,
+        "size": 584,
+        "sourceWidth": 1762,
+        "sourceHeight": 3477
+      }
+    }
+  }
+}
