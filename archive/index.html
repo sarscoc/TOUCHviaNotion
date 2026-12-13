@@ -277,6 +277,18 @@ header #soundSwitch{background:transparent;color:#ccc;border:1px solid #555;font
 #expandedDesk:has(.case-board-body){overflow:visible!important}
 #expandedDesk .case-network .case-network-label{background:none;border:0;box-shadow:none;color:#9d3030;font-weight:700;padding:0 2px;text-shadow:1px 1px #fff,-1px -1px #fff;transform:translate(-50%,-115%) rotate(-2deg)}
 @media(min-width:800px){#expandedDesk:has(.case-board-body) .profile-page{left:5%;right:5%}#expandedDesk:has(.case-board-body) .profile-page.case-crowded{left:-5%;right:-5%}}
+
+.notion-reader{width:min(550px,calc(100vw - 16px));max-width:calc(100vw - 8px)}
+.notion-reader-body{background:#fff;color:#222;overflow:auto;overscroll-behavior:contain;padding:20px 22px;line-height:1.65;font:14px/1.65 Lato,Arial,sans-serif;user-select:text;touch-action:pan-y;box-sizing:border-box;border:1px solid #aaa}
+.notion-reader-body h1{font-size:24px;margin:0 0 12px;border-bottom:2px solid #222}
+.notion-reader-body img{display:block;max-width:100%;max-height:600px;object-fit:contain;margin:12px auto}
+.notion-reader-body p,.notion-reader-body dd{white-space:pre-wrap;overflow-wrap:anywhere}
+.notion-reader-body dl{display:grid;grid-template-columns:minmax(80px,30%) 1fr;gap:6px;border-top:1px solid #ccc;padding-top:10px}
+.notion-reader-body dt{color:#666;font-size:12px}.notion-reader-body dd{margin:0}
+.notion-reader-body figure{margin:12px 0}.notion-reader-body figcaption{font-size:12px;color:#666}
+.notion-reader-body a{color:#444;text-decoration:underline}.notion-reader-body button{color:#222;background:#eee;border:1px solid #aaa;padding:2px 6px;cursor:pointer}
+.notion-reader-body .notion-relationship{color:#993737}.notion-reader-body .notion-participants{margin:14px 0}
+.notion-reader.folded .notion-reader-body{display:none}
 </style>
 <header lang="en"><h1>SARSLAND / ARCHIVE</h1><button id="refresh">REFRESH</button><button id="grid" aria-pressed="true">GRID</button><button id="browse">BROWSE</button><button id="scatter">SCATTER</button><button id="stack">STACK</button><button type="button" id="soundSwitch">SOUND ON</button><a href="../">TOUCH</a></header><p id="status" role="status"></p><main id="desk" class="grid"></main><nav id="browseControls" hidden><button id="prev">← PREV</button><input id="pageNumber" type="number" min="1" aria-label="File number"><span id="pageTotal"></span><button id="next">NEXT →</button></nav><footer id="credits" lang="en">Call of Cthulhu is copyright ©1981, 2015, 2019 by Chaosium Inc. ;all rights reserved. Arranged by Arclight Inc. Call of Cthulhu is a registered trademark of Chaosium Inc. PUBLISHED BY KADOKAWA CORPORATION　<span lang="ja">「クトゥルフ神話TRPG」</span></footer>
 <script>
@@ -659,6 +671,42 @@ function archiveText(c,d={}){
  if(d.items?.length)lines.push('','所持品',...d.items.map(v=>typeof v==='string'?v:Object.values(v).join(' / ')));
  return lines.join('\n')
 }
+function openArchivePage(card,data,kind){
+ const url=safeUrl(data.url);const key=String(data.id||data.url||data.name);
+ const root=card.closest('.expanded-dialog')||document.body;
+ const existing=[...root.querySelectorAll('.notion-reader')].find(w=>w.dataset.pageKey===key);
+ if(existing){existing.classList.remove('folded');existing.fit();existing.raise();return}
+ const modal=document.createElement('div');modal.className='touch-dialog notion-reader';modal.dataset.kind='NOTION';modal.dataset.pageKey=key;
+ modal.setAttribute('role','dialog');modal.setAttribute('aria-label',data.name||kind);
+ const head=document.createElement('div');head.className='touch-head';head.innerHTML='<b aria-hidden="true">▤</b><span></span><button aria-label="最小化">−</button><button aria-label="拡大">□</button><button aria-label="閉じる">×</button>';head.querySelector('span').textContent=kind+' / '+(data.name||'');
+ const [mini,zoom,close]=head.querySelectorAll('button');
+ const body=document.createElement('article');body.className='notion-reader-body';
+ const el=(tag,value,parent=body)=>{const x=document.createElement(tag);if(value!=null)x.textContent=value;parent.append(x);return x};
+ const image=(src,parent=body)=>{if(typeof src!=='string'||! /^(?:report-images\/[a-f0-9]+-(?:\d+|portrait|block\d+)\.(?:png|jpg|webp|gif|avif)|\.\.\/characters\/[\w./-]+)$/i.test(src))return;const im=el('img',null,parent);im.src=src;im.loading='lazy';im.alt=''};
+ const external=(url,text,parent=body)=>{const u=safeUrl(url);if(!u)return;const a=el('a',text,parent);a.href=u;a.target='_blank';a.rel='noopener noreferrer';return a};
+ const rich=(parts,parent)=>{for(const p of parts||[]){let node=p.url?external(p.url,p.text,parent):el('span',p.text,parent);if(node){if(p.bold)node.style.fontWeight='700';if(p.italic)node.style.fontStyle='italic'}}};
+ function blocks(items,parent=body){for(const b of items||[]){let node;const type=b.type;if(type==='image'){const f=el('figure',null,parent);image(b.image,f);if(b.caption)el('figcaption',b.caption,f);continue}if(type==='divider'){el('hr',null,parent);continue}if(type==='toggle'){node=el('details',null,parent);rich(b.text,el('summary',null,node))}else if(type==='column_list'||type==='column'){node=el('div',null,parent)}else if(type==='child_page'){node=el('p',b.title,parent)}else if(type==='table'){node=el('div',null,parent)}else{node=el(({heading_1:'h2',heading_2:'h3',heading_3:'h4',quote:'blockquote',code:'pre',bulleted_list_item:'li',numbered_list_item:'li'})[type]||'p',null,parent);rich(b.text,node);if(b.url)external(b.url,'リンクを開く ↗',node)}if(b.children?.length)blocks(b.children,node)}}
+ el('h1',data.name||'');if(data.date)el('small',data.date);if(data.image)image(data.image);
+ if(data.images?.length)image(data.images[0]);
+ if(data.relationship){const p=el('p',data.relationship);p.className='notion-relationship'}
+ if(data.participants?.length){const group=el('div',null);group.className='notion-participants';for(const p of data.participants){const row=el('div',null,group);el('small',p.role+' ',row);if(p.url){const button=el('button',p.name,row);button.onclick=()=>openArchivePage(card,p,'PERSON')}else el('span',p.name,row)}}
+ if(data.content?.properties?.length){const dl=el('dl',null);for(const [k,v] of data.content.properties){el('dt',k,dl);el('dd',v,dl)}}
+ if(data.content?.blocks?.length)blocks(data.content.blocks);
+ else{for(const src of (data.images||[]).slice(1))image(src);if(!data.content)el('p','Notion本文は同期後に表示されます。現在は保存済みの資料を表示しています。')}
+ if(data.content?.partial)el('p','一部の本文は取得できませんでした。');
+ if(url)external(url,'Notionで元ページを開く ↗');
+ modal.append(head,body);root.append(modal);archiveSound('open');
+ modal.raise=()=>{for(const w of document.querySelectorAll('.touch-dialog'))w.style.zIndex=w===modal?'2147483647':'2147483646'};
+ modal.addEventListener('pointerdown',modal.raise,true);modal.raise();
+ const move=(x,y)=>{modal.style.left=Math.max(0,Math.min(innerWidth-modal.offsetWidth,x))+'px';modal.style.top=Math.max(0,Math.min(innerHeight-modal.offsetHeight,y))+'px'};
+ modal.fit=()=>{if(modal.classList.contains('wide')){modal.style.width=Math.max(240,innerWidth-24)+'px';body.style.height=Math.max(120,innerHeight-70)+'px';move(12,12)}else{modal.style.width=Math.min(550,innerWidth-16)+'px';body.style.height=Math.min(640,innerHeight-90)+'px';move(modal.offsetLeft,modal.offsetTop)}};
+ modal.style.width=Math.min(550,innerWidth-16)+'px';body.style.height=Math.min(640,innerHeight-90)+'px';
+ const r=card.getBoundingClientRect();move(r.left>innerWidth-r.right?Math.max(8,r.left-modal.offsetWidth-16):Math.min(innerWidth-modal.offsetWidth-8,r.right+16),Math.max(8,r.top+18));
+ mini.onclick=()=>{const folded=modal.classList.toggle('folded');mini.textContent=folded?'□':'−';mini.setAttribute('aria-label',folded?'元に戻す':'最小化');modal.fit()};
+ zoom.onclick=()=>{modal.classList.remove('folded');mini.textContent='−';modal.classList.toggle('wide');zoom.textContent=modal.classList.contains('wide')?'❐':'□';modal.fit()};
+ close.onclick=()=>modal.remove();
+ let drag;head.onpointerdown=e=>{if(e.button!==0||e.target.closest('button'))return;e.preventDefault();head.setPointerCapture(e.pointerId);drag=[e.pointerId,e.clientX-modal.offsetLeft,e.clientY-modal.offsetTop]};head.onpointermove=e=>{if(drag?.[0]===e.pointerId)move(e.clientX-drag[1],e.clientY-drag[2])};head.onpointerup=head.onpointercancel=head.onlostpointercapture=()=>drag=null;
+}
 function attachProfileIndex(host,card,record,reportData,character){
  const sections=record?.sections||[],reports=reportData?.reports||[];
  const tabs=document.createElement('div');tabs.className='profile-index';tabs.setAttribute('aria-label','ファイルのインデックス');
@@ -683,7 +731,7 @@ function attachProfileIndex(host,card,record,reportData,character){
    function fallback(){const holder=el('div',null,frame,'case-placeholder');if(person){const ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg');svg.setAttribute('viewBox','0 0 80 80');svg.setAttribute('aria-hidden','true');const head=document.createElementNS(ns,'circle');head.setAttribute('cx','40');head.setAttribute('cy','25');head.setAttribute('r','14');const shoulders=document.createElementNS(ns,'path');shoulders.setAttribute('d','M10 74 Q10 45 40 45 Q70 45 70 74Z');svg.append(head,shoulders);holder.append(svg)}else el('span','NO IMAGE',holder)}
    return frame
   }
-  function paperCard(parent,name,url,src,person,meta){const item=el('div',null,parent,person?'case-person':'case-event');photo(item,src,name,person);const cap=el('div',null,item,'case-name');if(url){link(cap,name,url);const photo=item.querySelector('.case-photo');const a=link(item,'',url);a.className='case-photo-link';a.setAttribute('aria-label',name+'のページを開く');a.append(photo);item.prepend(a)}else el('span',name,cap);if(meta)el('small',meta,item);return item}
+  function paperCard(parent,name,url,src,person,meta,data){const item=el('div',null,parent,person?'case-person':'case-event');photo(item,src,name,person);const cap=el('div',null,item,'case-name');if(url){link(cap,name,url);const photo=item.querySelector('.case-photo');const a=link(item,'',url);a.className='case-photo-link';a.setAttribute('aria-label',name+'のページを開く');a.append(photo);item.prepend(a);if(data)for(const anchor of item.querySelectorAll('a'))anchor.onclick=e=>{e.preventDefault();e.stopPropagation();openArchivePage(card,data,person?'PERSON':'REPORT')}}else el('span',name,cap);if(meta)el('small',meta,item);return item}
   const self=reports.flatMap(r=>r.participants||[]).find(p=>p.id===reportData?.selfId||p.characterId===card.dataset.characterId);
   const board=el('section',null,body,'case-board case-network'),stage=el('div',null,board,'case-stage');
   const origin=paperCard(stage,own,'','',true,'FILE '+card.dataset.characterId);origin.classList.add('case-origin');
@@ -691,8 +739,8 @@ function attachProfileIndex(host,card,record,reportData,character){
   if(standing?.src){const frame=origin.querySelector('.case-photo');frame.replaceChildren();const img=el('img',null,frame);img.src=cropped?.src||standing.src;img.alt=own}
   else if(self?.image){const frame=origin.querySelector('.case-photo');frame.replaceChildren();const img=el('img',null,frame);img.src=self.image;img.alt=own}
   const events=[],persons=new Map(),edges=[];
-  function addPerson(p,event){if(!p.name||p.id===reportData?.selfId||p.characterId===card.dataset.characterId)return;const key=p.id||p.name;let node=persons.get(key);if(!node){node={...p,events:[],card:paperCard(stage,p.name,p.url,p.standingImage||p.image,true,'')};node.card.classList.add('case-network-person');persons.set(key,node)}if(p.relationship&&!node.relationship)node.relationship=p.relationship;if(event&&!node.events.includes(event))node.events.push(event)}
-  for(const r of reports){const item=paperCard(stage,r.name,r.url,r.images?.[0],false,r.date||'');item.classList.add('case-main');el('span',null,item,'case-clip');const event={r,card:item};events.push(event);for(const p of r.participants||[])if(/INVESTIGATOR|RELATED/.test(p.role))addPerson(p,event)}
+  function addPerson(p,event){if(!p.name||p.id===reportData?.selfId||p.characterId===card.dataset.characterId)return;const key=p.id||p.name;let node=persons.get(key);if(!node){node={...p,events:[],card:paperCard(stage,p.name,p.url,p.standingImage||p.image,true,'',p)};node.card.classList.add('case-network-person');persons.set(key,node)}if(p.relationship&&!node.relationship)node.relationship=p.relationship;if(event&&!node.events.includes(event))node.events.push(event)}
+  for(const r of reports){const item=paperCard(stage,r.name,r.url,r.images?.[0],false,r.date||'',r);item.classList.add('case-main');el('span',null,item,'case-clip');const event={r,card:item};events.push(event);for(const p of r.participants||[])if(/INVESTIGATOR|RELATED/.test(p.role))addPerson(p,event)}
   for(const p of reportData?.relatedPeople||[])addPerson(p,null);
   for(const event of events)edges.push({a:origin,b:event.card});
   for(const p of persons.values()){edges.push({a:origin,b:p.card,label:p.relationship||'',relation:true});for(const event of p.events)edges.push({a:event.card,b:p.card,shared:true})}
