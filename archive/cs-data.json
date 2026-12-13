@@ -685,6 +685,9 @@
         "name": "5-4 ペット"
       }
     ],
+    "eras": [
+      "Modern"
+    ],
     "sourceUrl": "https://charasheet.vampire-blood.net/4373977"
   },
   "144": {
@@ -1351,6 +1354,9 @@
     "debt": "",
     "englishName": "",
     "traits": [],
+    "eras": [
+      "Modern"
+    ],
     "sourceUrl": "https://charasheet.vampire-blood.net/5489741"
   }
 }
