@@ -162,15 +162,18 @@
       "rotation": 20.198365924951645
     },
     "intro": {
-      "x": 58.51529710144927,
-      "y": 56.72125403755669,
-      "w": 33.47606930282446,
+      "x": 58.88129091242982,
+      "y": 52.61709421848982,
+      "w": 31.53379498673456,
       "material": "memo_07",
       "original": false,
       "rotation": -11,
-      "h": 12.67783599769757,
-      "textRotation": 2,
-      "color": "#ebebeb"
+      "h": 16.772342692345656,
+      "textRotation": -5,
+      "color": "#ebebeb",
+      "textScale": 77,
+      "textX": 9.5,
+      "textY": 17.5
     },
     "decoration:mxnb6txftwus": {
       "x": 49.24397826086956,
