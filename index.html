@@ -1604,7 +1604,16 @@ updateArchivePhoneUI();
 .archive-touch.archive-phone #game #choiceBox{width:790px!important;max-width:calc(100% - 72px)!important;gap:10px!important}
 .archive-touch.archive-phone #game #choiceBox .choice-btn{font-size:max(28px,var(--talk-min))!important;padding:12px 18px!important;min-height:0!important;line-height:1.35!important}
 </style>
-</head>
+<style>
+/* TOUCH is an interactive scene, not selectable document text. */
+html.archive-touch,html.archive-touch *{-webkit-tap-highlight-color:transparent!important}
+html.archive-touch #game,html.archive-touch #game *{-webkit-user-select:none!important;user-select:none!important;-webkit-touch-callout:none}
+html.archive-touch #game *::selection{background:transparent;color:inherit}
+html.archive-touch #game :is(button,a,[tabindex]):focus:not(:focus-visible){outline:none!important}
+@media (hover:none),(pointer:coarse){
+ html.archive-touch #game #choiceBox .choice-btn:is(:hover,:active,:focus){background:linear-gradient(90deg,transparent,rgba(40,40,40,.84) 24%,rgba(28,28,28,.94) 50%,rgba(40,40,40,.84) 76%,transparent)!important;box-shadow:none!important;outline:none!important;transform:none!important}
+}
+</style></head>
 <body>
 
 <div id="game-container">
