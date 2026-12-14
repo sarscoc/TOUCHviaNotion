@@ -629,6 +629,27 @@ html,body,body *{-webkit-tap-highlight-color:transparent!important}
 #expandedDesk .case-news-stack .case-news-clipping{background:#dfd8c9 url("data:image/webp;base64,UklGRrwAAABXRUJQVlA4ILAAAACQBgCdASqgACIAPtVkqVKoJSQno1VaEQAaiWkDsB7CgGuUxVnyta1lQTBF4u1a1bInOxYn/qckYr0IJfEAAP7umZCP51NeIufzd6IBHikF6qBo1KB2OR/oY4OJ4mLs6peIU23U3qnEPOyzXz+xLCesUyB1Lzxw6fvpPkDfC3c+SHEO4XAh5tgY3/5a7KmkC7HV9gxczhDsOQHytOfkIw9PZUW4j+hy15eLGW/He0sAAA==") center / 100% 100%;scale:.5;clip-path:polygon(0 0,100% 0,100% 97%,82% 97%,82% 100%,0 100%)}
 #expandedDesk .case-news-stack .case-news-clipping:nth-child(3n + 2){clip-path:polygon(0 0,100% 0,100% 100%,19% 100%,19% 98%,0 98%)}
 #expandedDesk .case-news-stack .case-news-clipping:nth-child(3n){clip-path:polygon(0 0,100% 0,100% 100%,0 100%)}
+
+/* Clean contemporary photo-print variants, mixed deterministically by record. */
+#expandedDesk .case-network :is(.case-event,.case-person)[data-photo-frame]:not(:has(.case-placeholder)){border-image:none!important;border:0!important;background:linear-gradient(135deg,#fff,#f5f5f5 65%,#fdfdfd)!important;box-shadow:0 0 0 .5px #b9b9b9,1px 2px 4px #0003;padding:var(--frame-t,4px) var(--frame-r,4px) var(--frame-b,4px) var(--frame-l,4px)!important;border-radius:var(--frame-radius,0px)}
+#expandedDesk .case-network [data-photo-frame="instant"]{--frame-t:5px;--frame-r:5px;--frame-b:16px;--frame-l:5px;--frame-radius:1px}
+#expandedDesk .case-network [data-photo-frame="instant-wide"]{--frame-t:4px;--frame-r:4px;--frame-b:13px;--frame-l:4px;--frame-radius:1px}
+#expandedDesk .case-network [data-photo-frame="instant-mini"]{--frame-t:4px;--frame-r:4px;--frame-b:12px;--frame-l:4px;--frame-radius:1.5px}
+#expandedDesk .case-network [data-photo-frame="print"]{--frame-t:3px;--frame-r:3px;--frame-b:3px;--frame-l:3px}
+#expandedDesk .case-network [data-photo-frame="borderless"]{--frame-t:0px;--frame-r:0px;--frame-b:0px;--frame-l:0px}
+#expandedDesk .case-network [data-photo-frame="matte"]{--frame-t:5px;--frame-r:5px;--frame-b:5px;--frame-l:5px}
+#expandedDesk .case-network [data-photo-frame="film"]:not(:has(.case-placeholder)){--frame-t:8px;--frame-r:3px;--frame-b:8px;--frame-l:3px;background:repeating-linear-gradient(90deg,transparent 0 5px,#eee 5px 9px,transparent 9px 13px) top 2px left/100% 4px no-repeat,repeating-linear-gradient(90deg,transparent 0 5px,#eee 5px 9px,transparent 9px 13px) bottom 2px left/100% 4px no-repeat,#272727!important}
+#expandedDesk .case-network [data-photo-frame="slide"]:not(:has(.case-placeholder)){--frame-t:7px;--frame-r:8px;--frame-b:7px;--frame-l:8px;--frame-radius:2px;background:linear-gradient(145deg,#444,#242424)!important}
+#expandedDesk .case-network [data-photo-frame="taped"]:not(:has(.case-placeholder)){--frame-t:3px;--frame-r:3px;--frame-b:3px;--frame-l:3px}
+#expandedDesk .case-network [data-photo-frame="taped"]:not(:has(.case-placeholder))::after{content:'';position:absolute;top:-3px;left:35%;width:30%;height:9px;background:linear-gradient(110deg,#e5e3d7b0,#efede0b0);transform:rotate(-6deg);z-index:6;pointer-events:none}
+#expandedDesk .case-network [data-photo-frame="clipped"]:not(:has(.case-placeholder)){--frame-t:3px;--frame-r:3px;--frame-b:3px;--frame-l:3px}
+#expandedDesk .case-network [data-photo-frame="clipped"]:not(:has(.case-placeholder))::after{content:'';position:absolute;top:-4px;left:18%;width:4px;height:14px;border:1px solid #a7a8aa;border-radius:3px;box-shadow:1px 1px 1px #0004;transform:rotate(-9deg);pointer-events:none;z-index:6}
+#expandedDesk .case-network [data-photo-frame] .case-photo{aspect-ratio:var(--photo-ratio,1/1)}
+#expandedDesk .case-network [data-photo-frame="instant-mini"] .case-photo{aspect-ratio:3/4}
+#expandedDesk .case-network [data-photo-frame="instant-wide"] .case-photo{aspect-ratio:5/3}
+#expandedDesk .case-network [data-photo-frame="instant"] .case-photo{aspect-ratio:1/1}
+#expandedDesk .case-network [data-photo-frame="film"] .case-photo{aspect-ratio:3/2}
+#expandedDesk .case-network [data-photo-frame="slide"] .case-photo{aspect-ratio:3/2}
 </style>
 <script>
 (()=>{function fitBase(){if(!matchMedia('(hover:hover) and (pointer:fine)').matches)return;const z=outerWidth>0&&innerWidth>0?outerWidth/innerWidth:1;const w=Math.max(220,Math.min((innerHeight*z-32)*220/310,innerWidth*z-210));document.documentElement.style.setProperty('--archive-base-width',w+'px')}fitBase();window.addEventListener('resize',fitBase)})();
@@ -1221,9 +1242,26 @@ function attachProfileIndex(host,card,record,reportData,character){
    function rand(){hash=(hash+0x6D2B79F5)|0;let t=hash;t=Math.imul(t^(t>>>15),t|1);t^=t+Math.imul(t^(t>>>7),t|61);return ((t^(t>>>14))>>>0)/4294967296}
    jitter.set(node,{x:rand(),y:rand(),angle:(rand()-.5)*14});
   }
-  variation(origin,'self');
-  for(const e of events)variation(e.card,'report:'+String(e.r.id||e.r.url||e.r.name));
-  for(const [key,p] of persons)variation(p.card,'person:'+key);
+  function assignPhotoFrame(node,key,person){
+   let h=2166136261;for(const ch of String(card.dataset.characterId||character.id||own)+'|frame|'+key)h=Math.imul(h^ch.charCodeAt(0),16777619);
+   const portrait=['instant','instant-mini','print','borderless','matte','taped','clipped'];
+   const wide=['instant-wide','print','borderless','matte','film','slide','taped','clipped'];
+   const pool=person?portrait:wide;
+   const choose=()=>{
+    const img=node.querySelector('.case-photo img');
+    let ratio=person?.8:1.6;
+    if(img?.naturalWidth&&img.naturalHeight)ratio=img.naturalWidth/img.naturalHeight;
+    const options=ratio<.95?portrait:ratio>1.25?wide:(person?portrait:wide);
+    node.dataset.photoFrame=options[(h>>>0)%options.length];
+    const bounded=Math.max(.65,Math.min(2.05,ratio));
+    node.style.setProperty('--photo-ratio',String(bounded));
+   };
+   choose();
+   const img=node.querySelector('.case-photo img');if(img&&!img.complete)img.addEventListener('load',()=>{choose();requestAnimationFrame(layout)},{once:true});
+  }
+  variation(origin,'self');assignPhotoFrame(origin,'self',true);
+  for(const e of events){const key='report:'+String(e.r.id||e.r.url||e.r.name);variation(e.card,key);assignPhotoFrame(e.card,key,false)}
+  for(const [key,p] of persons){variation(p.card,'person:'+key);assignPhotoFrame(p.card,'person:'+key,true)}
   const newsScraps=Array.from(titleList.querySelectorAll('.case-news-clipping'));
   const newsHeight=()=>newsScraps.length?Math.max(...newsScraps.map(n=>n.offsetHeight*.5+22),Math.ceil(newsScraps.reduce((sum,n)=>sum+n.offsetHeight*.5+10,0)*.68)):0;
   function placeNewspapers(w,height,photoBoxes){
