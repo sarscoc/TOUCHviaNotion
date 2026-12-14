@@ -532,6 +532,12 @@ header #soundSwitch{background:transparent;color:#ccc;border:1px solid #555;font
  .touch-dialog[data-kind="TOUCH"]:not(.folded)>iframe{width:100%!important;aspect-ratio:16/9!important;height:min(calc((100vw - 6px)*9/16),max(80px,calc(100dvh - 68px)))!important;box-sizing:border-box}
  .touch-dialog[data-kind="TOUCH"] .touch-grip,.touch-dialog[data-kind="TOUCH"] .zoom{display:none!important}
 }
+
+/* Disable native mobile tap flash on archive links, photos and window chrome. */
+html,body,body *{-webkit-tap-highlight-color:transparent!important}
+@media (hover:none),(pointer:coarse){
+ #expandedDesk .case-network,#expandedDesk .case-network *, .touch-dialog[data-kind="TOUCH"],.touch-dialog[data-kind="TOUCH"] *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+}
 </style>
 <script>
 (()=>{function fitBase(){if(!matchMedia('(hover:hover) and (pointer:fine)').matches)return;const z=outerWidth>0&&innerWidth>0?outerWidth/innerWidth:1;const w=Math.max(220,Math.min((innerHeight*z-32)*220/310,innerWidth*z-210));document.documentElement.style.setProperty('--archive-base-width',w+'px')}fitBase();window.addEventListener('resize',fitBase)})();
@@ -755,7 +761,7 @@ function touchAt(card,e){
  const ctx=pixel.getContext('2d');
  try{ctx.drawImage(img,u,v,1,1,0,0,1,1);if(!ctx.getImageData(0,0,1,1).data[3])return false}catch{return false}
  const url=new URL('../index.html',location.href);
- url.searchParams.set('v','111');url.searchParams.set('archiveCharacter',card.dataset.characterId);
+ url.searchParams.set('v','112');url.searchParams.set('archiveCharacter',card.dataset.characterId);
  return showMediaWindow(card,url,false)
 }
 function attachThemeSong(modal,head,raw,close){
