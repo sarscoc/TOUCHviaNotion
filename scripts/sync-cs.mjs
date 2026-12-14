@@ -27,6 +27,28 @@ async function relationIds(page,rel){
  if(!rel?.has_more)return (rel?.relation||[]).map(x=>x.id);
  const ids=[];let cursor;do{const r=await notion('/pages/'+page.id+'/properties/'+encodeURIComponent(rel.id)+'?page_size=100'+(cursor?'&start_cursor='+encodeURIComponent(cursor):''));for(const x of r.results||[])if(x.relation?.id)ids.push(x.relation.id);cursor=r.has_more?r.next_cursor:null}while(cursor);return ids
 }
+async function firstSessions(page){
+ const norm=k=>String(k).normalize('NFKC').replace(/[\s\p{Cf}]/gu,'');
+ const entry=Object.entries(page.properties||{}).find(([k])=>norm(k)==='初卓');
+ if(!entry){console.warn('初卓 property missing; available: '+Object.keys(page.properties||{}).join(', '));return undefined}
+ const [key,v]=entry,out=[];
+ if(v.type==='relation'){
+  for(const id of new Set(await relationIds(page,v))){
+   const p=await notion('/pages/'+id),props=p.properties||{};
+   const scenario=Object.entries(props).find(([k])=>/^(シナリオ|シナリオ名)$/.test(norm(k)))?.[1];
+   let name=propText(scenario)||plain(Object.values(props).find(x=>x.type==='title'));
+   if(scenario?.type==='relation'){
+    const titles=[];for(const sid of await relationIds(p,scenario)){const sp=await notion('/pages/'+sid);const t=plain(Object.values(sp.properties||{}).find(x=>x.type==='title'));if(t)titles.push(t)}if(titles.length)name=titles.join(' / ');
+   }
+   const hp=Object.entries(props).find(([k])=>/^(HO|ハンドアウト)$/i.test(norm(k)))?.[1];
+   let ho=propText(hp);if(hp?.type==='relation'){const names=[];for(const hid of await relationIds(p,hp)){const p=await notion('/pages/'+hid);const t=plain(Object.values(p.properties||{}).find(x=>x.type==='title'));if(t)names.push(t)}ho=names.join(' / ')}
+   if(name)out.push({id,name,url:p.public_url||p.url,...(ho?{ho}:{})});
+  }
+ }else if(v.type==='multi_select'){for(const t of v.multi_select||[])if(t.name)out.push({id:t.id||t.name,name:t.name})}
+ else if(['rich_text','title','select','status','formula'].includes(v.type)){const name=propText(v).trim();if(name)out.push({id:'text',name})}
+ else {console.warn('初卓 unsupported type '+v.type);return undefined}
+ console.log('初卓 '+page.id+' '+v.type+': '+out.length);return out;
+}
 async function ongoingScenarios(page){
  const rel=Object.entries(page.properties||{}).find(([k,v])=>k.trim()==='継続卓'&&v.type==='relation')?.[1];
  if(!rel)throw Error('継続卓 relation not found; source must be identified');
@@ -94,7 +116,7 @@ async function syncRecord(page,record){
  return next
 }
 let old={};try{old=await read('archive/cs-data.json')}catch{}
-let ok=0,profiles=0;for(const p of await read('characters/index.json')){try{const c=await read('characters/'+p);const id=String(c.page||'').match(/[a-f0-9]{32}(?=$|[?#])/i)?.[0];if(!id)throw Error('Notion page ID missing');const page=await notion('/pages/'+id);const fp=frontProfile(page,old[c.id]);old[c.id]={...old[c.id],frontProfile:fp};profiles++;let ids=links(page.properties);if(!ids.length)ids=await blocks(id);ids=[...new Set(ids)];if(ids.length!==1)throw Error('CS link count '+ids.length);const r=await fetch('https://charasheet.vampire-blood.net/'+ids[0]+'.json',{signal:AbortSignal.timeout(20000),redirect:'error'});if(!r.ok)throw Error('CS '+r.status);const d=await r.json();if(!d.pc_name||d.NA1==null)throw Error('Unsupported CS');let meta={englishName:old[c.id]?.englishName||'',traits:old[c.id]?.traits||[]};try{meta=await metadata(page)}catch(e){console.warn('Metadata '+c.id+': '+e.message)}let record=old[c.id]?.record;
+let ok=0,profiles=0;for(const p of await read('characters/index.json')){try{const c=await read('characters/'+p);const id=String(c.page||'').match(/[a-f0-9]{32}(?=$|[?#])/i)?.[0];if(!id)throw Error('Notion page ID missing');const page=await notion('/pages/'+id);const fp=frontProfile(page,old[c.id]);let first=old[c.id]?.firstSessions;try{first=(await firstSessions(page))??first}catch(e){console.warn('初卓 retained '+c.id+': '+e.message)}old[c.id]={...old[c.id],frontProfile:fp,firstSessions:first};profiles++;let ids=links(page.properties);if(!ids.length)ids=await blocks(id);ids=[...new Set(ids)];if(ids.length!==1)throw Error('CS link count '+ids.length);const r=await fetch('https://charasheet.vampire-blood.net/'+ids[0]+'.json',{signal:AbortSignal.timeout(20000),redirect:'error'});if(!r.ok)throw Error('CS '+r.status);const d=await r.json();if(!d.pc_name||d.NA1==null)throw Error('Unsupported CS');let meta={englishName:old[c.id]?.englishName||'',traits:old[c.id]?.traits||[]};try{meta=await metadata(page)}catch(e){console.warn('Metadata '+c.id+': '+e.message)}let record=old[c.id]?.record;
 if(record)try{record=await syncRecord(page,record)}catch(e){console.warn('Record retained:',e.message)}
-const introProp=Object.entries(page.properties||{}).find(([k])=>k.trim()==='イントロ')?.[1];const intro=introProp?propText(introProp):old[c.id]?.intro;old[c.id]={record,...normalize(d),...meta,frontProfile:fp,intro,scenarios:meta.scenarios??old[c.id]?.scenarios??[],sourceUrl:'https://charasheet.vampire-blood.net/'+ids[0]};ok++;console.log('Synced '+c.id)}catch(e){console.warn(p+': '+e.message)}await new Promise(r=>setTimeout(r,400))}
+const introProp=Object.entries(page.properties||{}).find(([k])=>k.trim()==='イントロ')?.[1];const intro=introProp?propText(introProp):old[c.id]?.intro;old[c.id]={record,...normalize(d),...meta,frontProfile:fp,firstSessions:first,intro,scenarios:meta.scenarios??old[c.id]?.scenarios??[],sourceUrl:'https://charasheet.vampire-blood.net/'+ids[0]};ok++;console.log('Synced '+c.id)}catch(e){console.warn(p+': '+e.message)}await new Promise(r=>setTimeout(r,400))}
 if(!ok&&!profiles)throw Error('No sheets or profiles synced; previous data preserved');await writeFile('archive/cs-data.json',JSON.stringify(old,null,2)+'\n');
