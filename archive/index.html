@@ -466,6 +466,17 @@ header #soundSwitch{background:transparent;color:#ccc;border:1px solid #555;font
  #expandedDesk.report-compact .report-sliding-paper .case-stage{width:100%;max-width:100%}
  .touch-dialog{max-width:calc(100vw - 8px)}
 }
+
+/* Notebook index is written directly on the ruled sheet, underneath the photographs. */
+#expandedDesk .case-notebook-titles{position:absolute;inset:0 auto auto 0;width:100%;z-index:-1;pointer-events:none;color:#545b56;opacity:.68;font:10px/24px Lato,"Yu Gothic",sans-serif;letter-spacing:.045em;padding:0 7px;box-sizing:border-box}
+#expandedDesk .case-notebook-title{min-height:24px;line-height:24px;overflow-wrap:anywhere}
+#expandedDesk .case-network .case-stage{isolation:isolate}
+#expandedDesk .case-network .case-name{display:none}
+#expandedDesk .case-network .case-person:has(.case-placeholder) .case-name{display:block;order:-1;margin:0 0 3px;text-align:center;white-space:normal;overflow-wrap:anywhere}
+#expandedDesk .case-network .case-person:has(.case-placeholder){display:flex;flex-direction:column}
+#expandedDesk .case-network .case-person:has(.case-placeholder) .case-name a{color:inherit}
+#expandedDesk .case-network .case-event .case-name,#expandedDesk .case-network :is(.case-event,.case-person) small{display:none}
+#expandedDesk .case-network .case-person .case-photo-link{min-width:0}
 </style>
 <script>
 (()=>{function fitBase(){if(!matchMedia('(hover:hover) and (pointer:fine)').matches)return;const z=outerWidth>0&&innerWidth>0?outerWidth/innerWidth:1;const w=Math.max(220,Math.min((innerHeight*z-32)*220/310,innerWidth*z-210));document.documentElement.style.setProperty('--archive-base-width',w+'px')}fitBase();window.addEventListener('resize',fitBase)})();
@@ -928,7 +939,7 @@ function attachProfileIndex(host,card,record,reportData,character){
    function fallback(){const holder=el('div',null,frame,'case-placeholder');if(person){const ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg');svg.setAttribute('viewBox','0 0 80 80');svg.setAttribute('aria-hidden','true');const head=document.createElementNS(ns,'circle');head.setAttribute('cx','40');head.setAttribute('cy','25');head.setAttribute('r','14');const shoulders=document.createElementNS(ns,'path');shoulders.setAttribute('d','M10 74 Q10 45 40 45 Q70 45 70 74Z');svg.append(head,shoulders);holder.append(svg)}else el('span','NO IMAGE',holder)}
    return frame
   }
-  function paperCard(parent,name,url,src,person,meta,data){const item=el('div',null,parent,person?'case-person':'case-event');photo(item,src,name,person);const cap=el('div',null,item,'case-name');if(url){link(cap,name,url);const photo=item.querySelector('.case-photo');const a=link(item,'',url);a.className='case-photo-link';a.setAttribute('aria-label',name+'のページを開く');a.append(photo);item.prepend(a);if(data)for(const anchor of item.querySelectorAll('a'))anchor.onclick=e=>{e.preventDefault();e.stopPropagation();openArchivePage(card,data,person?'PERSON':'REPORT')}}else el('span',name,cap);if(meta)el('small',meta,item);return item}
+  function paperCard(parent,name,url,src,person,meta,data){const item=el('div',null,parent,person?'case-person':'case-event');photo(item,src,name,person);item.setAttribute('aria-label',name);item.title=name;const cap=el('div',null,item,'case-name');if(url){link(cap,name,url);const photo=item.querySelector('.case-photo');const a=link(item,'',url);a.className='case-photo-link';a.setAttribute('aria-label',name+'のページを開く');a.append(photo);item.prepend(a);if(data)for(const anchor of item.querySelectorAll('a'))anchor.onclick=e=>{e.preventDefault();e.stopPropagation();openArchivePage(card,data,person?'PERSON':'REPORT')}}else el('span',name,cap);return item}
   const self=reports.flatMap(r=>r.participants||[]).find(p=>p.id===reportData?.selfId||p.characterId===card.dataset.characterId);
   const board=el('section',null,body,'case-board case-network'),stage=el('div',null,board,'case-stage');
   const origin=paperCard(stage,own,'','',true,'FILE '+card.dataset.characterId);origin.classList.add('case-origin');
@@ -939,6 +950,12 @@ function attachProfileIndex(host,card,record,reportData,character){
   function addPerson(p,event){if(!p.name||p.id===reportData?.selfId||p.characterId===card.dataset.characterId)return;const key=p.id||p.name;let node=persons.get(key);if(!node){node={...p,events:[],card:paperCard(stage,p.name,p.url,p.standingImage||p.image,true,'',p)};node.card.classList.add('case-network-person');persons.set(key,node)}if(p.relationship&&!node.relationship)node.relationship=p.relationship;if(event&&!node.events.includes(event))node.events.push(event)}
   const dateKey=r=>{const t=Date.parse(r.date||'');return Number.isFinite(t)?t:Infinity};
   const chronological=[...reports].sort((a,b)=>dateKey(a)-dateKey(b));
+  const titleList=el('div',null,stage,'case-notebook-titles');
+  const seenTitles=new Set();
+  for(const r of chronological){const name=String(r.name||'').trim();if(!name||seenTitles.has(name))continue;seenTitles.add(name);el('div',name,titleList,'case-notebook-title')}
+  const noteTitles=card.querySelectorAll('.af-note[data-layout-key^="scenario:"]');
+  for(const note of noteTitles){const name=String(note.firstElementChild?.firstChild?.textContent||'').trim();if(!name||seenTitles.has(name))continue;seenTitles.add(name);el('div',name,titleList,'case-notebook-title')}
+
   for(const r of chronological){const item=paperCard(stage,r.name,r.url,r.images?.[0],false,r.date||'',r);item.classList.add('case-main');el('span',null,item,'case-clip');const event={r,card:item};events.push(event);for(const p of r.participants||[])if(/INVESTIGATOR|RELATED/.test(p.role))addPerson(p,event)}
   for(const p of reportData?.relatedPeople||[])addPerson(p,null);
   for(const event of events)edges.push({a:origin,b:event.card});
