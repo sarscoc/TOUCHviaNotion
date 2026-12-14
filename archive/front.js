@@ -15,7 +15,7 @@ window.archiveRotateText=(el,v={})=>{let t=el.querySelector(':scope > .archive-t
 window.archiveNoteMaterial=(el,v={},fallback='masking_02',color='#e8dca9')=>{const allowed=(window.archiveMaterials||[]).find(a=>a.name===v.material&&['memo','masking','blacktape'].includes(a.category));const id=allowed?.name||fallback;window.archiveMaterial(el,id,v.original?null:(v.color||color),{text:true});if(v.original&&id.startsWith('blacktape'))el.style.color='#fff';};
 })();
 (()=>{window.archiveFront=function(c,d={},l={}){const f=document.createElement('div');const page=document.createElement('div');
-page.className='archive-front';page.dataset.reportMaterial=JSON.stringify(l['report-tab']||{});page.dataset.personMaterial=JSON.stringify(l['person-note']||{});
+page.className='archive-front';page.dataset.reportMaterial=JSON.stringify(l['report-tab']||{});page.dataset.personMaterial=JSON.stringify(l['person-note']||{});page.dataset.reportSettings=JSON.stringify(l.reportSettings||{});
 f.className='af-sheet';
 Object.assign(f.style,{left:'-8.45%',top:'-4.45%',width:'115%',height:'109%',containerType:'inline-size'});
 page.append(f);f.style.background='white url("archive-sheet.svg#svgView(preserveAspectRatio(none))") center / 100% 100% no-repeat';const add=(cls,t,p=f)=>{const e=document.createElement('div');e.className=cls;Object.assign(e.style,{position:'absolute',boxSizing:'border-box'});e.textContent=t||'';p.append(e);return e};const field=(el,key,val)=>{const span=document.createElement('span');span.className='entry-text';span.textContent=val;el.append(key+'　',span)};
