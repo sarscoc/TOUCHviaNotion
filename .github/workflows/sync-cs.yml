@@ -1,6 +1,11 @@
 name: Sync archive CS
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/sync-cs.mjs'
+      - '.github/workflows/sync-cs.yml'
 permissions:
   contents: write
 jobs:
