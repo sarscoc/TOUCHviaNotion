@@ -502,6 +502,24 @@ header #soundSwitch{background:transparent;color:#ccc;border:1px solid #555;font
 /* The left-hand session index is background writing, not a reserved layout column. */
 #expandedDesk .case-notebook-titles{z-index:0;pointer-events:none}
 #expandedDesk .report-sliding-paper .case-network .case-stage{margin-left:0;width:100%;max-width:100%;z-index:1}
+
+/* Mobile: swap the two sheets with a short horizontal slide rather than stacking them. */
+@media (max-width:700px) and (pointer:coarse),(max-width:700px) and (hover:none){
+ #expandedDesk.browse.report-compact{overflow:hidden!important;perspective:none}
+ #expandedDesk.browse.report-compact .paper.current{translate:0 0;transition:translate .24s cubic-bezier(.22,.8,.25,1),opacity .18s ease!important;opacity:1}
+ #expandedDesk.browse.report-compact.report-open .paper.current{translate:calc(100vw + 32px) 0;opacity:0;pointer-events:none}
+ #expandedDesk.report-compact .report-sliding-paper.profile-page.report-paper,
+ #expandedDesk.report-compact.report-open .report-sliding-paper.profile-page.report-paper,
+ #expandedDesk.report-compact.report-closing .report-sliding-paper.profile-page.report-paper{left:12px!important;top:max(46px,calc(env(safe-area-inset-top) + 32px))!important;width:calc(100vw - 24px);height:calc(100dvh - 64px - env(safe-area-inset-bottom));z-index:25;box-shadow:0 3px 12px #0005;transition:transform .24s cubic-bezier(.22,.8,.25,1),opacity .18s ease!important}
+ #expandedDesk.report-compact .report-sliding-paper.profile-page.report-paper{transform:translateX(calc(-100vw - 32px));opacity:0;pointer-events:none}
+ #expandedDesk.report-compact.report-open .report-sliding-paper.profile-page.report-paper{transform:translateX(0);opacity:1;pointer-events:auto}
+ #expandedDesk.report-compact > .report-note-index{position:absolute;left:max(5px,calc(var(--report-left,24px) - 20px));top:calc(var(--report-top,46px) + 12px);transform:none;z-index:35;pointer-events:auto;transition:none}
+ #expandedDesk.report-compact.report-open > .report-note-index,#expandedDesk.report-compact.report-closing > .report-note-index{left:16px;top:max(14px,calc(env(safe-area-inset-top) + 7px));transform:none}
+ #expandedDesk.report-compact > .report-note-index .report-note-tab{min-height:28px;touch-action:manipulation}
+}
+@media (prefers-reduced-motion:reduce){
+ #expandedDesk.browse.report-compact .paper.current,#expandedDesk.report-compact .report-sliding-paper.profile-page.report-paper{transition:none!important}
+}
 </style>
 <script>
 (()=>{function fitBase(){if(!matchMedia('(hover:hover) and (pointer:fine)').matches)return;const z=outerWidth>0&&innerWidth>0?outerWidth/innerWidth:1;const w=Math.max(220,Math.min((innerHeight*z-32)*220/310,innerWidth*z-210));document.documentElement.style.setProperty('--archive-base-width',w+'px')}fitBase();window.addEventListener('resize',fitBase)})();
@@ -1165,6 +1183,12 @@ function attachProfileIndex(host,card,record,reportData,character){
   const w=card.offsetWidth,h=card.offsetHeight,left=card.offsetLeft,top=card.offsetTop;
   host.style.setProperty('--report-left',left+'px');host.style.setProperty('--report-top',top+'px');host.style.setProperty('--report-width',w+'px');host.style.setProperty('--report-height',h+'px');
   const compact=matchMedia('(max-width: 700px) and (pointer: coarse)').matches||matchMedia('(max-width: 700px) and (hover: none)').matches;const desktop=!compact&&matchMedia('(hover:hover) and (pointer:fine)').matches;const side=!compact&&(desktop||innerWidth>=1.92*w+44);host.classList.toggle('report-compact',compact);
+  // Keep the mobile switch outside either moving sheet, so it remains tappable.
+  if(compact){if(tabs.parentElement!==host)host.append(tabs)}else if(tabs.parentElement!==page)page.append(tabs);
+  tab.textContent=compact&&opened?'RECORD':'REPORT';
+  tab.setAttribute('aria-label',opened?'Recordに戻る':'Reportを開く');
+  card.inert=compact&&opened;
+
   const overlap=Math.max(18,Math.min(38,w*.075));
   const baseLeft=host.getBoundingClientRect().left+left;const tabSpace=tab.offsetWidth+14;const shift=desktop?(w-overlap)/2:Math.max(0,Math.min(side?(w-overlap)/2:65,baseLeft-tabSpace));
   const recordShift=compact?0:Math.max(0,w-overlap-shift);
