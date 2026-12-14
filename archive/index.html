@@ -577,7 +577,7 @@ html,body,body *{-webkit-tap-highlight-color:transparent!important}
 #expandedDesk .case-news-clipping .case-notebook-title{width:auto;max-width:100%;min-height:0;height:auto;line-height:1.3;white-space:normal;overflow-wrap:anywhere;padding:5px 0;border-bottom:1px dotted #b5ad9c}
 #expandedDesk .case-news-date{display:block;font:9px/1.2 Georgia,serif;letter-spacing:.055em;color:#6b6356;margin-bottom:2px}
 #expandedDesk .case-news-name{display:block;font-size:clamp(8px,1.85cqw,12px);font-weight:bold}
-#expandedDesk .case-network .case-threads{z-index:12!important;pointer-events:none!important}
+#expandedDesk .case-network .case-threads{z-index:0!important;pointer-events:none!important}
 #expandedDesk .case-network .case-threads path.case-decor-thread{stroke:#9a4843;stroke-width:.9;opacity:.58;fill:none}
 #expandedDesk .case-network .case-threads path:not(.case-decor-thread){stroke:#8d3939;opacity:.94}
 #expandedDesk .case-network .case-network-label{z-index:13!important}
@@ -598,6 +598,12 @@ html,body,body *{-webkit-tap-highlight-color:transparent!important}
 #expandedDesk .case-news-clipping .case-news-pair{display:inline;padding:0;line-height:inherit}
 #expandedDesk .case-news-pair:not(:last-child)::after{content:' / ';color:#8b8170}
 #expandedDesk .case-news-clipping .case-news-details{line-height:1.14;margin-top:1px;text-align:left;overflow-wrap:anywhere}
+
+/* Separate compact news clippings, five recorded sessions per scrap. */
+#expandedDesk .case-news-stack{width:42%;max-width:230px;padding:0;box-sizing:border-box;display:flex;flex-direction:column;gap:9px;opacity:1}
+#expandedDesk .case-news-stack .case-news-clipping{position:relative;width:100%;max-width:none;flex:none;transform:rotate(-2deg);transform-origin:top left}
+#expandedDesk .case-news-stack .case-news-clipping:nth-child(even){transform:translateX(3%) rotate(2deg)}
+#expandedDesk .case-news-stack .case-news-clipping:nth-child(3n){transform:translateX(1%) rotate(-1deg)}
 </style>
 <script>
 (()=>{function fitBase(){if(!matchMedia('(hover:hover) and (pointer:fine)').matches)return;const z=outerWidth>0&&innerWidth>0?outerWidth/innerWidth:1;const w=Math.max(220,Math.min((innerHeight*z-32)*220/310,innerWidth*z-210));document.documentElement.style.setProperty('--archive-base-width',w+'px')}fitBase();window.addEventListener('resize',fitBase)})();
@@ -1105,13 +1111,19 @@ function attachProfileIndex(host,card,record,reportData,character){
   function addPerson(p,event){if(!p.name||p.id===reportData?.selfId||p.characterId===card.dataset.characterId)return;const key=p.id||p.name;let node=persons.get(key);if(!node){node={...p,events:[],card:paperCard(stage,p.name,p.url,p.standingImage||p.image,true,'',p)};node.card.classList.add('case-network-person');persons.set(key,node)}if(p.relationship&&!node.relationship)node.relationship=p.relationship;if(event&&!node.events.includes(event))node.events.push(event)}
   const dateKey=r=>{const t=Date.parse(r.date||'');return Number.isFinite(t)?t:Infinity};
   const chronological=[...reports].sort((a,b)=>dateKey(a)-dateKey(b));
-  const titleList=el('div',null,board,'case-notebook-titles case-news-clipping');
-  el('div','CASE CHRONICLE',titleList,'case-news-masthead');
-  el('div','SESSION INDEX',titleList,'case-news-kicker');
+  const titleList=el('div',null,board,'case-notebook-titles case-news-stack');
   const seenTitles=new Set();
+  let clipping=null,clippingSize=0;
   function addClippingEntry(r){
    const name=String(r.name||'').trim();if(!name||seenTitles.has(name))return;seenTitles.add(name);
-   const row=el('div',null,titleList,'case-notebook-title');
+   if(!clipping||clippingSize>=5){
+    clipping=el('div',null,titleList,'case-news-clipping');
+    el('div','CASE CHRONICLE',clipping,'case-news-masthead');
+    el('div','SESSION INDEX',clipping,'case-news-kicker');
+    clippingSize=0;
+   }
+   clippingSize++;
+   const row=el('div',null,clipping,'case-notebook-title');
    const date=String(r.date||'').trim();
    if(date)el('time',date.replace(/-/g,'.'),row,'case-news-date');
    el('span',name,row,'case-news-name');
