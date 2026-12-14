@@ -4,8 +4,15 @@ window.archiveRenderReportBoard=function({body,card,reportData,character,openArc
  const link=(parent,text,url)=>{const a=el('a',text,parent);try{const u=new URL(url,location.href);if(url&&['http:','https:'].includes(u.protocol)){a.href=u.href;a.target='_blank';a.rel='noopener noreferrer'}}catch{}return a};
  const empty=text=>el('p',text);
  const itemSettings=key=>settings[key]||{};
+ const globalSettings=itemSettings('_board');
+ const keyFor=node=>node.dataset.reportEditKey;
+ const val=(node,k,d)=>num(itemSettings(keyFor(node))[k],d);
+ const sizeNode=(node,px,w)=>{const v=itemSettings(keyFor(node));node.style.width=(v.width!=null?Math.max(2,Math.min(90,num(v.width,20)))*w/100:px)+'px';};
+ const angleNode=(node,a)=>val(node,'rotation',a);
+ const moveNode=(node,x,y,w,h)=>({x:val(node,'x',x/w*100)*w/100,y:val(node,'y',y/h*100)*h/100});
+
  const num=(v,d)=>Number.isFinite(Number(v))?Number(v):d;
- const applyText=(node,key)=>{const v=itemSettings(key);node.dataset.reportEditKey=key;const t=node.classList.contains('case-news-clipping')?node.querySelector('.case-news-articles'):node.querySelector('.case-name');if(t){t.style.setProperty('--report-text-scale',String(num(v.textScale,100)/100));t.style.position='relative';t.style.left=num(v.textX,0)+'%';t.style.top=num(v.textY,0)+'%';t.style.rotate=num(v.textRotation,0)+'deg';t.classList.add('report-adjusted-text');if(!node.classList.contains('case-news-clipping'))t.style.fontSize='calc(11px * var(--case-font-scale,1) * var(--report-text-scale,1))';}if(node.classList.contains('case-news-clipping')&&v.width)node.style.setProperty('width',Math.max(25,Math.min(80,num(v.width,30)))+'%','important');};
+ const applyText=(node,key)=>{const v=itemSettings(key);node.dataset.reportEditKey=key;const t=node.classList.contains('case-news-clipping')?node.querySelector('.case-news-articles'):node.querySelector('.case-name');if(t){t.style.setProperty('--report-text-scale',String(num(v.textScale,100)/100));t.style.position='relative';t.style.left=num(v.textX,0)+'%';t.style.top=num(v.textY,0)+'%';t.style.rotate=num(v.textRotation,0)+'deg';t.classList.add('report-adjusted-text');if(!node.classList.contains('case-news-clipping'))t.style.fontSize='calc(11px * var(--case-font-scale,1) * var(--report-text-scale,1))';}if(node.classList.contains('case-news-clipping')&&v.width)node.style.setProperty('width',Math.max(25,Math.min(90,num(v.width,30)))+'%','important');};
 
   if(!reports.length&&!(reportData?.relatedPeople||[]).length&&!(card._scenarioTitles||[]).length){empty('関連卓・関係者のデータがありません。');return}
   body.classList.add('case-board-body');
@@ -39,7 +46,7 @@ window.archiveRenderReportBoard=function({body,card,reportData,character,openArc
    const name=String(r.name||'').trim();if(!name||seenTitles.has(name))return;seenTitles.add(name);
    if(!clipping||clippingSize>=5){
     clipping=el('div',null,titleList,'case-news-clipping');
-    const variant=newsVariants[clippingIndex++%newsVariants.length];
+    const variant=itemSettings('news:'+clippingIndex).cut||newsVariants[clippingIndex%newsVariants.length];clippingIndex++;
     clipping.dataset.newsCut=variant;
     el('div','CASE CHRONICLE',clipping,'case-news-masthead');
     el('div','SESSION INDEX',clipping,'case-news-kicker');
@@ -88,13 +95,14 @@ window.archiveRenderReportBoard=function({body,card,reportData,character,openArc
   let decorSeed=2166136261;for(const ch of String(card.dataset.characterId||character.id||own))decorSeed=Math.imul(decorSeed^ch.charCodeAt(0),16777619);
   const decorRand=()=>{decorSeed=(Math.imul(decorSeed,1664525)+1013904223)>>>0;return decorSeed/4294967296};
   const threadNodes=[origin,...events.map(e=>e.card),...Array.from(persons.values(),p=>p.card)];
+  origin.dataset.reportEditKey='self';for(const e of events)e.card.dataset.reportEditKey='report:'+String(e.r.id||e.r.url||e.r.name);for(const [k,p] of persons)p.card.dataset.reportEditKey='person:'+k;
   const pins=new Map(),decorativePaths=[],used=new Set();
   const pairKey=(a,b)=>[threadNodes.indexOf(a),threadNodes.indexOf(b)].sort((x,y)=>x-y).join(':');
   for(const e of edges)used.add(pairKey(e.a,e.b));
   function ensurePin(node){
    if(pins.has(node))return;
    const pin=el('span',null,node,'case-thread-pin');pin.setAttribute('aria-hidden','true');
-   pin.style.left=(38+decorRand()*38)+'%';pins.set(node,pin);
+   const defaultX=38+decorRand()*38,v=itemSettings(keyFor(node));pin.style.left=num(v.pinX,defaultX)+'%';pin.style.top=num(v.pinY,0)+'%';pin.style.width=pin.style.height=num(v.pinSize,7)+'px';if(v.pinColor&&/^#[0-9a-f]{6}$/i.test(v.pinColor))pin.style.background=v.pinColor;pin.style.visibility=v.pinHidden?'hidden':'';pins.set(node,pin);
   }
   function addDecor(a,b){
    if(a===b||used.has(pairKey(a,b)))return false;
@@ -106,9 +114,10 @@ window.archiveRenderReportBoard=function({body,card,reportData,character,openArc
    const a=threadNodes[j],b=threadNodes[k];if(!used.has(pairKey(a,b)))candidates.push({a,b,rank:decorRand()});
   }
   candidates.sort((a,b)=>a.rank-b.rank);
-  const target=Math.min(candidates.length,Math.max(2,Math.min(8,Math.round(threadNodes.length*.7)+1)));
+  const target=Math.min(candidates.length,Math.max(0,Math.min(40,num(globalSettings.threadCount,Math.max(2,Math.min(8,Math.round(threadNodes.length*.7)+1))))));
   // A sparse, irregular network. Cycles may appear naturally, but are not imposed.
   for(const pair of candidates){if(decorativePaths.length>=target)break;addDecor(pair.a,pair.b)}
+  const byKey=new Map(threadNodes.map(n=>[keyFor(n),n]));for(const pair of globalSettings.connections||[]){const aa=byKey.get(pair[0]),bb=byKey.get(pair[1]);if(aa&&bb)addDecor(aa,bb)}
   for(const edge of edges){ensurePin(edge.a);ensurePin(edge.b)}
   for(const edge of edges){if(!edge.noThread){edge.line=document.createElementNS(ns,'path');if(edge.shared)edge.line.classList.add('case-shared-thread');if(edge.relation)edge.line.style.strokeWidth=String(Math.min(5,1+Math.max(0,(edge.meetings||0)-1)*.85));svg.append(edge.line)}if(edge.label)edge.tag=el('div',edge.label,stage,'case-edge-label case-network-label')}
   // Stable variation per character and individual photo, across reloads and resizing.
@@ -131,7 +140,7 @@ window.archiveRenderReportBoard=function({body,card,reportData,character,openArc
    const choose=()=>{
     const ratio=img.naturalWidth&&img.naturalHeight?img.naturalWidth/img.naturalHeight:(person?.8:1.6);
     const options=framePools[ratio<.95?'portrait':ratio>1.25?'wide':person?'portrait':'wide'];
-    node.dataset.photoFrame=options[slot%options.length];
+    node.dataset.photoFrame=itemSettings(keyFor(node)).frame||options[slot%options.length];
     node.style.setProperty('--photo-ratio',String(Math.max(.65,Math.min(2.05,ratio))));
    };
    choose();if(!img.complete)img.addEventListener('load',()=>{choose();requestAnimationFrame(layout)},{once:true});
@@ -176,7 +185,7 @@ window.archiveRenderReportBoard=function({body,card,reportData,character,openArc
      if(!best||cost<best.cost)best={...box,lane,cost};
     }
     if(!best)return;
-    paper.style.left=(best.x-pw/2)+'px';paper.style.top=(best.y-ph/2)+'px';laneCount[best.lane]++;placed.push(best);
+    const m=moveNode(paper,best.x,best.y,w,height);paper.style.left=(m.x-pw/2)+'px';paper.style.top=(m.y-ph/2)+'px';if(itemSettings(keyFor(paper)).rotation!=null)paper.style.setProperty('--news-angle',angleNode(paper,0)+'deg');laneCount[best.lane]++;placed.push({...best,...m});
    });
   }
   const layout=()=>{
@@ -196,15 +205,15 @@ window.archiveRenderReportBoard=function({body,card,reportData,character,openArc
     const cols=w>=300?3:2,rows=Math.max(1,Math.ceil(n/cols));
     const ew=Math.max(54,Math.min(132,w/(cols+1.95))*.84);
     const pw=Math.max(26,Math.min(50,w*.087,Math.sqrt(w*available/Math.max(1,count))*.44)*.85);
-    origin.style.width=(pw*1.65)+'px';
-    for(const e of events)e.card.style.width=(ew*reportWeight(e))+'px';
-    for(const p of nodes)p.card.style.width=pw+'px';
+    sizeNode(origin,pw*1.65,w);
+    for(const e of events)sizeNode(e.card,ew*reportWeight(e),w);
+    for(const p of nodes)sizeNode(p.card,pw,w);
     for(const node of [origin,...events.map(e=>e.card),...nodes.map(p=>p.card)]){
      node.style.padding=node===origin?'4px':'3px';node.style.setProperty('--case-font-scale',String(node===origin?.90:Math.max(.63,Math.min(.95,node.offsetWidth/92))));
     }
     const boxes=new Map(),sizes=new Map();
-    const extent=node=>{if(sizes.has(node))return sizes.get(node);const r=jitter.get(node).angle*.72*Math.PI/180,c=Math.abs(Math.cos(r)),s=Math.abs(Math.sin(r)),v={hx:(node.offsetWidth*c+node.offsetHeight*s)/2,hy:(node.offsetWidth*s+node.offsetHeight*c)/2};sizes.set(node,v);return v};
-    function put(node,x,y){node.style.left=x+'px';node.style.top=y+'px';node.style.transform='translate(-50%,-50%) rotate('+jitter.get(node).angle*.72+'deg)';boxes.set(node,{x,y,...extent(node)})}
+    const extent=node=>{if(sizes.has(node))return sizes.get(node);const r=angleNode(node,jitter.get(node).angle*.72)*Math.PI/180,c=Math.abs(Math.cos(r)),s=Math.abs(Math.sin(r)),v={hx:(node.offsetWidth*c+node.offsetHeight*s)/2,hy:(node.offsetWidth*s+node.offsetHeight*c)/2};sizes.set(node,v);return v};
+    function put(node,x,y){({x,y}=moveNode(node,x,y,w,height));node.style.left=x+'px';node.style.top=y+'px';node.style.transform='translate(-50%,-50%) rotate('+angleNode(node,jitter.get(node).angle*.72)+'deg)';boxes.set(node,{x,y,...extent(node)})}
     const originSize=extent(origin),rowGap=Math.max(40,pw*1.02),selfBand=originSize.hy*2+Math.max(12,pw*.32);
     const maxPersonH=Math.max(0,...nodes.map(p=>extent(p.card).hy*2));
     const rowInfo=Array.from({length:rows},(_,j)=>{const items=events.slice(j*cols,(j+1)*cols);return {items,h:Math.max(20,...items.map(e=>extent(e.card).hy*2))+rowGap}});
@@ -267,7 +276,7 @@ window.archiveRenderReportBoard=function({body,card,reportData,character,openArc
    let ew=Math.max(55,Math.min(320,210*density,w*.45*density,(available-90-Math.max(0,n-1)*8)/Math.max(1,n)/.85,nodes.length?w-2*pw-40:w*.76)*.85);
    let gap=Math.max(5,Math.min(23,15*density)),oh,heights,sideH,centralH;
    const measure=()=>{
-    origin.style.width=(pw*1.1)+'px';for(const e of events)e.card.style.width=Math.min(w*.60,ew*reportWeight(e))+'px';for(const p of nodes)p.card.style.width=pw+'px';
+    sizeNode(origin,pw*1.1,w);for(const e of events)sizeNode(e.card,Math.min(w*.60,ew*reportWeight(e)),w);for(const p of nodes)sizeNode(p.card,pw,w);
     const fontScale=Math.max(.68,Math.min(1.2,density));for(const item of [origin,...events.map(e=>e.card),...nodes.map(p=>p.card)]){item.style.setProperty('--case-font-scale',String(fontScale));item.style.padding=Math.max(3,5*density)+'px'}
     oh=origin.offsetHeight||pw*1.5;heights=events.map(e=>e.card.offsetHeight||ew*.625+36);
     sideH=Math.max(pw*1.35+25*density,...nodes.map(p=>p.card.offsetHeight||0));
@@ -279,8 +288,8 @@ window.archiveRenderReportBoard=function({body,card,reportData,character,openArc
    const height=Math.max(available,newsHeight(),centralH+24,Math.max(left.length,right.length)*(sideH+8)+20);
    stage.style.height=height+'px';
    const cx=w/2,positions=new Map();
-   function extent(node){const rad=jitter.get(node).angle*Math.PI/180;const c=Math.abs(Math.cos(rad)),s=Math.abs(Math.sin(rad));return {hx:(node.offsetWidth*c+node.offsetHeight*s)/2,hy:(node.offsetWidth*s+node.offsetHeight*c)/2}}
-   function place(node,x,y){node.style.left=x+'px';node.style.top=y+'px';node.style.transform='translate(-50%,-50%) rotate('+jitter.get(node).angle+'deg)';positions.set(node,{x,y,...extent(node)})}
+   function extent(node){const rad=angleNode(node,jitter.get(node).angle)*Math.PI/180;const c=Math.abs(Math.cos(rad)),s=Math.abs(Math.sin(rad));return {hx:(node.offsetWidth*c+node.offsetHeight*s)/2,hy:(node.offsetWidth*s+node.offsetHeight*c)/2}}
+   function place(node,x,y){({x,y}=moveNode(node,x,y,w,height));node.style.left=x+'px';node.style.top=y+'px';node.style.transform='translate(-50%,-50%) rotate('+angleNode(node,jitter.get(node).angle)+'deg)';positions.set(node,{x,y,...extent(node)})}
    const clamp=(v,a,b)=>Math.max(a,Math.min(Math.max(a,b),v));
    function penalty(node,x,y){const a=extent(node);let cost=0;for(const [other,b] of positions){if(other===node)continue;const dx=Math.max(0,Math.min(x+a.hx,b.x+b.hx)-Math.max(x-a.hx,b.x-b.hx)),dy=Math.max(0,Math.min(y+a.hy,b.y+b.hy)-Math.max(y-a.hy,b.y-b.hy));if(dx&&dy){const ratio=dx*dy/Math.max(1,Math.min(4*a.hx*a.hy,4*b.hx*b.hy));cost+=ratio*ratio*180000+ratio*1200}}return cost}
    let y=(height-centralH)/2,cy=height/2;
@@ -331,16 +340,16 @@ window.archiveRenderReportBoard=function({body,card,reportData,character,openArc
     line.setAttribute('d','M '+a.x+' '+a.y+' L '+b.x+' '+b.y);
     const decorative=line.classList.contains('case-decor-thread'),dx=b.x-a.x,dy=b.y-a.y,len=Math.hypot(dx,dy);
     if(!line._material){const rect=document.createElementNS(ns,'rect');rect.setAttribute('fill','url(#'+threadPatternId+')');rect.setAttribute('stroke','none');line.before(rect);line._material=rect;line.style.strokeOpacity='0'}
-    const material=line._material,thickness=decorative?1.5:Math.max(2,parseFloat(line.style.strokeWidth)||2);
+    const material=line._material,thickness=(decorative?1.5:Math.max(2,parseFloat(line.style.strokeWidth)||2))*num(globalSettings.threadWidth,100)/100;if(globalSettings.threadColor&&/^#[0-9a-f]{6}$/i.test(globalSettings.threadColor))material.setAttribute('fill',globalSettings.threadColor);
     material.setAttribute('x','0');material.setAttribute('y',String(-thickness/2));material.setAttribute('width',String(len));material.setAttribute('height',String(thickness));
-    material.setAttribute('transform','translate('+a.x+' '+a.y+') rotate('+(Math.atan2(dy,dx)*180/Math.PI)+')');material.setAttribute('opacity',decorative?'.70':'.95');
+    material.setAttribute('transform','translate('+a.x+' '+a.y+') rotate('+(Math.atan2(dy,dx)*180/Math.PI)+')');material.setAttribute('opacity',String((decorative?.70:.95)*num(globalSettings.threadOpacity,100)/100));
    };
-   for(const {path,a,b} of decorativePaths)draw(path,pinPoint(a),pinPoint(b));
+   svg.style.visibility=globalSettings.hideThreads?'hidden':'';for(const {path,a,b} of decorativePaths)draw(path,pinPoint(a),pinPoint(b));
    for(const edge of edges){
     const a=pinPoint(edge.a),b=pinPoint(edge.b);if(!a||!b)continue;
     if(edge.line)draw(edge.line,a,b);
     if(edge.tag){edge.tag.style.left=((a.x+b.x)/2)+'px';edge.tag.style.top=((a.y+b.y)/2)+'px'}
    }
   }
-  const ro=new ResizeObserver(layout);ro.observe(stage);board._threadCleanup=()=>ro.disconnect();requestAnimationFrame(layout);return board;
+  board._reportLayout=layout;const ro=new ResizeObserver(layout);ro.observe(stage);board._threadCleanup=()=>ro.disconnect();requestAnimationFrame(layout);return board;
  };

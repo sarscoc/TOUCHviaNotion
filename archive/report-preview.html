@@ -719,9 +719,17 @@ html,body{margin:0!important;padding:0!important;width:100%;height:100%;backgrou
 #expandedDesk .case-news-stack{pointer-events:none!important}
 #expandedDesk .case-news-stack .case-news-clipping{pointer-events:auto!important}
 #expandedDesk [data-report-edit-key].report-edit-selected{outline:2px dashed #2688ff!important;outline-offset:2px}
-</style><div id="expandedDesk" class="report-open"><div id="reportBody" class="profile-body case-board-body"></div></div><script src="case-materials.js?v=1"></script><script src="front.js?v=reportConfig1"></script><script src="report-board.js?v=1"></script><script>
+#expandedDesk{padding-left:9%!important;padding-right:9%!important}
+#expandedDesk .profile-body{width:122%!important;margin-left:-11%!important;padding:0 9%!important;box-sizing:border-box;overflow-x:hidden!important}
+#expandedDesk [data-report-edit-key]{touch-action:none;cursor:move}
+</style><div id="expandedDesk" class="report-open"><div id="reportBody" class="profile-body case-board-body"></div></div><script src="case-materials.js?v=1"></script><script src="front.js?v=reportConfig1"></script><script src="report-board.js?v=2"></script><script>
 let activeKey='',payload=null;const body=document.getElementById('reportBody');
 window.renderReportPreview=(p)=>{payload=p;const y=body.scrollTop;for(const b of body.querySelectorAll('.case-board'))b._threadCleanup?.();body.replaceChildren();const card=document.createElement('div');card.dataset.characterId=String(p.character.id);card._scenarioTitles=p.data.scenarios||[];card.append(archiveFront(p.character,p.data,p.layout));archiveRenderReportBoard({body,card,reportData:p.reportData,character:p.character,settings:p.layout.reportSettings||{}});body.scrollTop=y;window.selectReportPreview(activeKey);return [...body.querySelectorAll('[data-report-edit-key]')].map(n=>({key:n.dataset.reportEditKey,label:n.dataset.reportEditKey.startsWith('news:')?'新聞 '+(Number(n.dataset.reportEditKey.split(':')[1])+1):n.title||n.getAttribute('aria-label')||n.dataset.reportEditKey}));};
 window.selectReportPreview=k=>{activeKey=k;for(const n of body.querySelectorAll('[data-report-edit-key]'))n.classList.toggle('report-edit-selected',n.dataset.reportEditKey===k)};
 body.addEventListener('click',e=>{const n=e.target.closest('[data-report-edit-key]');if(!n)return;e.preventDefault();e.stopPropagation();parent.selectReportConfigItem?.(n.dataset.reportEditKey)},true);
+let dragItem=null;
+body.addEventListener('pointerdown',e=>{const n=e.target.closest('[data-report-edit-key]');if(!n||e.button!==0)return;const stage=n.closest('.case-stage'),r=stage.getBoundingClientRect(),nr=n.getBoundingClientRect();dragItem={n,stage,r,x:e.clientX,y:e.clientY,cx:(nr.left+nr.width/2-r.left)/r.width*100,cy:(nr.top+nr.height/2-r.top)/r.height*100,old:n.style.translate};n.setPointerCapture(e.pointerId);e.preventDefault();parent.selectReportConfigItem?.(n.dataset.reportEditKey)},true);
+body.addEventListener('pointermove',e=>{if(!dragItem)return;const d=dragItem;d.n.style.translate=(e.clientX-d.x)+'px '+(e.clientY-d.y)+'px'},true);
+body.addEventListener('pointerup',e=>{if(!dragItem)return;const d=dragItem;dragItem=null;d.n.style.translate=d.old;if(Math.hypot(e.clientX-d.x,e.clientY-d.y)>3)parent.updateReportPosition?.(d.n.dataset.reportEditKey,d.cx+(e.clientX-d.x)/d.r.width*100,d.cy+(e.clientY-d.y)/d.r.height*100)},true);
+body.addEventListener('pointercancel',()=>{if(dragItem)dragItem.n.style.translate=dragItem.old;dragItem=null},true);
 </script></html>
