@@ -516,9 +516,9 @@ header #soundSwitch{background:transparent;color:#ccc;border:1px solid #555;font
  #expandedDesk.report-compact.report-swapping .profile-body{visibility:visible}
  #expandedDesk.report-compact > .report-note-index,
  #expandedDesk.report-compact.report-open > .report-note-index,
- #expandedDesk.report-compact.report-closing > .report-note-index{position:absolute;left:calc(var(--report-left,24px) - 20px);top:calc(var(--report-top,46px) + var(--report-height,400px) * .12);transform:var(--rear-paper);transform-origin:20px calc(-1 * var(--report-height,400px) * .12);z-index:4;pointer-events:auto;transition:transform .23s var(--paper-ease)}
+ #expandedDesk.report-compact.report-closing > .report-note-index{position:absolute;left:calc(var(--report-left,24px) + 26px);top:calc(var(--report-top,46px) - 49px);transform:var(--rear-paper);transform-origin:-26px 49px;z-index:4;pointer-events:auto;transition:transform .23s var(--paper-ease)}
  #expandedDesk.report-compact > .report-note-index .report-note-tab,
- #expandedDesk.report-compact > .report-note-index .report-note-tab[aria-expanded=true]{display:block;writing-mode:vertical-rl;text-orientation:mixed;width:28px;min-height:56px;padding:7px 5px 7px 7px;background:linear-gradient(to right,var(--report-accent,#aaa69e) 0,var(--report-accent,#aaa69e) 5px,#f4f1e8 5px,#f4f1e8 100%);border:1px solid #b9b5aa;border-right:0;text-align:center;touch-action:manipulation}
+ #expandedDesk.report-compact > .report-note-index .report-note-tab[aria-expanded=true]{display:block;writing-mode:vertical-rl;text-orientation:mixed;width:28px;height:65px;min-height:65px;padding:7px 5px 15px;background:linear-gradient(to bottom,var(--report-accent,#aaa69e) 0,var(--report-accent,#aaa69e) 6px,#f4f1e8 6px,#f4f1e8 100%);border:1px solid #b9b5aa;border-bottom:0;text-align:center;touch-action:manipulation}
  #expandedDesk.report-compact.report-swapping > .report-note-index{pointer-events:none}
  #expandedDesk.report-compact.report-lift-record > .report-note-index,#expandedDesk.report-compact.report-lift-report > .report-note-index{transform:var(--lift-paper)}
  #expandedDesk.report-compact.report-swapping:not(.report-lift-record):not(.report-lift-report) > .report-note-index{transition:none}
