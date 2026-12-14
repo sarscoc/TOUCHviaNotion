@@ -608,6 +608,14 @@ html,body,body *{-webkit-tap-highlight-color:transparent!important}
 /* Visible pin heads share their exact center with the SVG thread endpoints. */
 #expandedDesk .case-network :is(.case-person,.case-event):has(.case-thread-pin){overflow:visible}
 #expandedDesk .case-network .case-thread-pin{position:absolute;top:0;width:7px;height:7px;transform:translate(-50%,-50%);border-radius:50%;box-sizing:border-box;background:radial-gradient(circle at 32% 25%,#edb4a0 0,#b24e43 34%,#7f2f2b 72%,#652321 100%);border:.5px solid #74332e;box-shadow:1px 2px 2px #0005;z-index:8;pointer-events:none}
+
+/* Scatter newspaper scraps under the photos, with a little physical edge overhang. */
+#expandedDesk .case-notebook-titles.case-news-stack{display:block;inset:0 auto auto 0;width:100%;max-width:none;gap:0;pointer-events:none}
+#expandedDesk .case-news-stack .case-news-clipping{position:absolute;width:42%;max-width:230px;transform:rotate(-2deg);transform-origin:center center}
+#expandedDesk .case-news-stack .case-news-clipping:nth-child(even){transform:rotate(2deg)}
+#expandedDesk .case-news-stack .case-news-clipping:nth-child(3n){transform:rotate(-1deg)}
+#expandedDesk .report-sliding-paper .profile-body.case-board-body{margin-left:-32px;padding-left:32px;margin-right:calc(-1 * (var(--report-overlap,24px) + 26px));padding-right:calc(var(--report-overlap,24px) + 26px)}
+#expandedDesk.report-compact .report-sliding-paper .profile-body.case-board-body{margin-left:-23px;padding-left:23px;margin-right:-23px;padding-right:23px}
 </style>
 <script>
 (()=>{function fitBase(){if(!matchMedia('(hover:hover) and (pointer:fine)').matches)return;const z=outerWidth>0&&innerWidth>0?outerWidth/innerWidth:1;const w=Math.max(220,Math.min((innerHeight*z-32)*220/310,innerWidth*z-210));document.documentElement.style.setProperty('--archive-base-width',w+'px')}fitBase();window.addEventListener('resize',fitBase)})();
@@ -1199,8 +1207,36 @@ function attachProfileIndex(host,card,record,reportData,character){
   variation(origin,'self');
   for(const e of events)variation(e.card,'report:'+String(e.r.id||e.r.url||e.r.name));
   for(const [key,p] of persons)variation(p.card,'person:'+key);
+  const newsScraps=Array.from(titleList.querySelectorAll('.case-news-clipping'));
+  const newsHeight=()=>newsScraps.length?Math.max(...newsScraps.map(n=>n.offsetHeight+22),Math.ceil(newsScraps.reduce((sum,n)=>sum+n.offsetHeight+10,0)*.68)):0;
+  function placeNewspapers(w,height,photoBoxes){
+   titleList.style.width=w+'px';titleList.style.height=height+'px';
+   const placed=[],laneCount=[0,0,0],obstacles=Array.from(photoBoxes.values());
+   const paperStyle=getComputedStyle(page);
+   const leftOver=Math.min(25,(parseFloat(paperStyle.paddingLeft)||10)+7),rightOver=Math.min(48,(parseFloat(paperStyle.paddingRight)||10)+7);
+   const overlap=(a,b)=>Math.max(0,Math.min(a.x+a.hx,b.x+b.hx)-Math.max(a.x-a.hx,b.x-b.hx))*Math.max(0,Math.min(a.y+a.hy,b.y+b.hy)-Math.max(a.y-a.hy,b.y-b.hy));
+   newsScraps.forEach((paper,i)=>{
+    const pw=paper.offsetWidth,ph=paper.offsetHeight;
+    if(!pw||!ph)return;
+    const hx=pw/2+ph*.018,hy=ph/2+pw*.018,margin=5;
+    const minX=Math.min(w/2,hx-leftOver),maxX=Math.max(minX,w-hx+rightOver),minY=hy+margin,maxY=Math.max(minY,height-hy-margin);
+    const xs=[minX,w/2,maxX],preferredY=minY+(maxY-minY)*(i+.5)/newsScraps.length;
+    let best=null;
+    const samples=Math.max(2,Math.min(90,Math.ceil(height/12)));
+    for(let lane=0;lane<3;lane++)for(const y of [preferredY,...Array.from({length:samples},(_,j)=>minY+(maxY-minY)*j/(samples-1))]){
+     const box={x:xs[lane],y,hx,hy},area=Math.max(1,4*hx*hy);
+     let cover=0;for(const b of obstacles)cover+=overlap(box,b)/area;
+     let newsCover=0;for(const b of placed)newsCover+=overlap(box,b)/Math.max(1,Math.min(area,4*b.hx*b.hy));
+     const cost=cover*12+newsCover*100+laneCount[lane]*.8+Math.abs(y-preferredY)/Math.max(1,height)*.7+((lane+i)%3)*.015;
+     if(!best||cost<best.cost)best={...box,lane,cost};
+    }
+    paper.style.left=(best.x-pw/2)+'px';paper.style.top=(best.y-ph/2)+'px';
+    laneCount[best.lane]++;placed.push(best);
+   });
+  }
   const layout=()=>{
    if(!stage.isConnected||!stage.clientWidth)return;
+   titleList.style.width=stage.clientWidth+'px';
    const w=stage.clientWidth,available=Math.max(300,body.clientHeight||card.offsetHeight-82),n=events.length;
    const nodes=Array.from(persons.values()),left=nodes.filter((p,k)=>k%2===0),right=nodes.filter((p,k)=>k%2===1);
    const count=n+nodes.length;
@@ -1228,7 +1264,7 @@ function attachProfileIndex(host,card,record,reportData,character){
     const maxPersonH=Math.max(0,...nodes.map(p=>extent(p.card).hy*2));
     const rowInfo=Array.from({length:rows},(_,j)=>{const items=events.slice(j*cols,(j+1)*cols);return {items,h:Math.max(20,...items.map(e=>extent(e.card).hy*2))+rowGap}});
     const rowTotal=rowInfo.reduce((sum,row)=>sum+row.h,0);
-    const height=Math.ceil(Math.max(available,titleList.offsetHeight,rowTotal+selfBand+22,nodes.length*(maxPersonH+8)/4+32));
+    const height=Math.ceil(Math.max(available,newsHeight(),rowTotal+selfBand+22,nodes.length*(maxPersonH+8)/4+32));
     stage.style.height=height+'px';
     const extra=Math.max(0,(height-selfBand-22-rowTotal)/rows),split=Math.ceil(rows/2);
     let cursor=11,cy=height/2;
@@ -1279,7 +1315,7 @@ function attachProfileIndex(host,card,record,reportData,character){
      }
      put(p.card,best.x,best.y);personalBoxes.push(boxes.get(p.card));
     }
-    drawThreads(w,height,true);return;
+    placeNewspapers(w,height,boxes);drawThreads(w,height,true);return;
    }
    const density=Math.max(.48,Math.min(1.55,Math.sqrt(7/Math.max(1,count))));
    let pw=Math.max(34,Math.min(120,78*density,w*.17*density,w/(Math.sqrt(count+1)*1.95)));
@@ -1295,7 +1331,7 @@ function attachProfileIndex(host,card,record,reportData,character){
    measure();
    // First reduce photo sizes to fit the notebook; extremely crowded boards may still extend.
    for(let j=0;j<8;j++){const required=Math.max(centralH+24,Math.max(left.length,right.length)*(sideH+8)+20);if(required<=available+12)break;const factor=Math.max(.8,Math.min(.96,Math.sqrt(available/required)));const nextP=Math.max(34,pw*factor),nextE=Math.max(66,ew*factor);if(nextP===pw&&nextE===ew)break;pw=nextP;ew=nextE;gap=Math.max(5,gap*factor);measure()}
-   const height=Math.max(available,titleList.offsetHeight,centralH+24,Math.max(left.length,right.length)*(sideH+8)+20);
+   const height=Math.max(available,newsHeight(),centralH+24,Math.max(left.length,right.length)*(sideH+8)+20);
    stage.style.height=height+'px';
    const cx=w/2,positions=new Map();
    function extent(node){const rad=jitter.get(node).angle*Math.PI/180;const c=Math.abs(Math.cos(rad)),s=Math.abs(Math.sin(rad));return {hx:(node.offsetWidth*c+node.offsetHeight*s)/2,hy:(node.offsetWidth*s+node.offsetHeight*c)/2}}
@@ -1338,7 +1374,7 @@ function attachProfileIndex(host,card,record,reportData,character){
     }
     place(e.card,best.x,old.y);
    }
-   drawThreads(w,height,false);
+   placeNewspapers(w,height,positions);drawThreads(w,height,false);
   };
   function drawThreads(w,height,dense){
    svg.setAttribute('viewBox','0 0 '+w+' '+height);
