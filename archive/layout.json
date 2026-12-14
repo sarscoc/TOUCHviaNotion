@@ -117,6 +117,45 @@
       "original": true,
       "rotation": -18.745898430380294,
       "text": ""
+    },
+    "reportSettings": {
+      "report:9872c51a7c844cb89b8d239827b899b1": {
+        "x": 28.2,
+        "y": 72.4,
+        "rotation": -13
+      },
+      "report:3024de13f15b43ff8e3cedd46ee4042a": {
+        "x": 58.7,
+        "y": 15.2
+      },
+      "person:06796c5b85294da3bea24d9c3de4cc2a": {
+        "x": 81.1,
+        "y": 47.9
+      },
+      "news:0": {
+        "x": 25.6,
+        "y": 29.2
+      },
+      "report:f1a212f2cc5745d1a299510527ff809d": {
+        "x": 70.5,
+        "y": 83.4
+      },
+      "self": {
+        "x": 49.5,
+        "y": 47.8
+      },
+      "person:d6b1e4787c454274ae010cf9fcfa738d": {
+        "x": 79.5,
+        "y": 59.5
+      },
+      "person:46a0fd1178704d9e9c99d059aac72ec3": {
+        "x": 81.6,
+        "y": 31.8
+      },
+      "person:0d470d03e48e49f080d2b3bb7fec684f": {
+        "x": 23.9,
+        "y": 52.6
+      }
     }
   },
   "143": {
