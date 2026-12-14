@@ -679,6 +679,34 @@ html,body,body *{-webkit-tap-highlight-color:transparent!important}
 #expandedDesk .case-network .case-stage > :is(.case-person,.case-event){z-index:2}
 #expandedDesk .case-network .case-stage > .case-origin{z-index:4}
 #expandedDesk .case-network .case-stage > :is(.case-person,.case-event):is(:hover,:focus-within){z-index:6}
+
+/* Newspaper cut templates. The paper silhouette and text flow are paired. */
+#expandedDesk .case-news-stack .case-news-clipping[data-news-cut]{--news-paper:#e7e4db;--news-cut:polygon(0 0,100% 0,100% 100%,0 100%);background:transparent!important;clip-path:none!important;box-shadow:none!important;filter:drop-shadow(0 1px 1px #0003);isolation:isolate;box-sizing:border-box;padding:5px 6px 7px;line-height:1.18;letter-spacing:0;transform:rotate(var(--news-angle,-1.5deg));width:30%;max-width:170px;color:#292825}
+#expandedDesk .case-news-stack .case-news-clipping[data-news-cut]::before{content:'';position:absolute;inset:0;z-index:-1;clip-path:var(--news-cut);background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22192%22%20height%3D%22192%22%20viewBox%3D%220%200%20192%20192%22%3E%3Cfilter%20id%3D%22n%22%3E%3CfeTurbulence%20type%3D%22fractalNoise%22%20baseFrequency%3D%22.83%20.94%22%20numOctaves%3D%223%22%20seed%3D%2238%22%20stitchTiles%3D%22stitch%22%2F%3E%3CfeColorMatrix%20type%3D%22matrix%22%20values%3D%220%200%200%200%20.22%200%200%200%200%20.21%200%200%200%200%20.18%20.22%200%200%200%20-.025%22%2F%3E%3C%2Ffilter%3E%3Crect%20width%3D%22192%22%20height%3D%22192%22%20filter%3D%22url(%23n)%22%20opacity%3D%22.48%22%2F%3E%3C%2Fsvg%3E") repeat,linear-gradient(104deg,#ffffff30,transparent 40%,#8e89780c),var(--news-paper);pointer-events:none}
+#expandedDesk .case-news-clipping[data-news-cut] .case-news-masthead{font:700 clamp(7px,1.65cqw,11px)/1.03 Georgia,"Yu Mincho",serif;white-space:normal;overflow-wrap:normal;letter-spacing:-.045em;border-bottom:2px double #625f57;padding:0 0 2px;margin:0 0 1px}
+#expandedDesk .case-news-clipping[data-news-cut] .case-news-kicker{font:600 clamp(4px,.85cqw,6px)/1.1 Georgia,serif;border-bottom:1px solid #8d8981;letter-spacing:.07em;padding:1px 0 2px}
+#expandedDesk .case-news-clipping[data-news-cut] .case-news-articles{display:flow-root;min-width:0}
+#expandedDesk .case-news-clipping[data-news-cut] .case-notebook-title{box-sizing:border-box;width:auto;max-width:100%;height:auto;min-height:0;white-space:normal;overflow-wrap:anywhere;word-break:normal;font:clamp(5px,1.15cqw,7.5px)/1.22 Georgia,"Yu Mincho",serif;padding:3px 0;border-bottom:1px solid #716b602b;break-inside:avoid}
+#expandedDesk .case-news-clipping[data-news-cut] .case-notebook-title:last-child{border-bottom:0}
+#expandedDesk .case-news-clipping[data-news-cut] .case-news-name{font-size:1.22em;line-height:1.14;color:#222;font-weight:800}
+#expandedDesk .case-news-clipping[data-news-cut] .case-news-date{font-size:.85em;color:#59564f;display:inline}
+#expandedDesk .case-news-clipping[data-news-cut] .case-news-details{font:inherit;line-height:1.2;letter-spacing:0;margin-top:1px;color:#45433e}
+#expandedDesk .case-news-clipping[data-news-cut] .case-news-meta,#expandedDesk .case-news-clipping[data-news-cut] .case-news-roster{font:inherit;color:inherit}
+#expandedDesk .case-news-stack .case-news-clipping[data-news-cut="step-right"]{--news-angle:-2.5deg;--news-cut:polygon(0 0,100% 0,100% 56%,72% 56%,72% 100%,0 100%);--news-paper:#e8e5db}
+#expandedDesk [data-news-cut="step-right"] .case-news-articles>.case-notebook-title:nth-child(n+3){margin-right:30%}
+#expandedDesk .case-news-stack .case-news-clipping[data-news-cut="step-left"]{--news-angle:1.8deg;--news-cut:polygon(0 0,100% 0,100% 100%,29% 100%,29% 55%,0 55%);--news-paper:#e1dfd5}
+#expandedDesk [data-news-cut="step-left"] .case-news-articles>.case-notebook-title:nth-child(n+3){margin-left:31%}
+#expandedDesk .case-news-stack .case-news-clipping[data-news-cut="column"]{width:23%;max-width:130px;--news-angle:2.4deg;--news-paper:#ece9e0;--news-cut:polygon(0 0,100% 0,100% 100%,7% 100%,7% 98%,0 98%)}
+#expandedDesk [data-news-cut="column"] .case-news-date{display:block!important;margin-bottom:1px}
+#expandedDesk [data-news-cut="column"] .case-news-name{display:block}
+#expandedDesk .case-news-stack .case-news-clipping[data-news-cut="wide"]{width:43%;max-width:235px;--news-angle:-1deg;--news-paper:#e8e7df;--news-cut:polygon(0 0,100% 0,100% 100%,0 100%)}
+#expandedDesk [data-news-cut="wide"] .case-news-articles{column-count:2;column-gap:7px;column-rule:1px solid #88857a55}
+#expandedDesk [data-news-cut="wide"] .case-notebook-title:first-child .case-news-name{font-size:1.4em}
+#expandedDesk .case-news-stack .case-news-clipping[data-news-cut="corner"]{width:34%;max-width:190px;--news-angle:1.1deg;--news-paper:#e6e2d8;--news-cut:polygon(0 0,76% 0,76% 12px,100% 12px,100% 100%,0 100%)}
+#expandedDesk [data-news-cut="corner"] :is(.case-news-masthead,.case-news-kicker){margin-right:27%}
+#expandedDesk .case-news-stack .case-news-clipping[data-news-cut="digest"]{width:28%;max-width:160px;--news-angle:-.7deg;--news-paper:#eeece4;--news-cut:polygon(0 0,100% 0,100% 100%,0 100%)}
+#expandedDesk [data-news-cut="digest"] .case-news-masthead{font-style:italic;border-bottom:1px solid #625f57}
+#expandedDesk [data-news-cut="digest"] .case-notebook-title:first-child .case-news-name{display:block;font-size:1.65em}
 </style>
 <script>
 (()=>{function fitBase(){if(!matchMedia('(hover:hover) and (pointer:fine)').matches)return;const z=outerWidth>0&&innerWidth>0?outerWidth/innerWidth:1;const w=Math.max(220,Math.min((innerHeight*z-32)*220/310,innerWidth*z-210));document.documentElement.style.setProperty('--archive-base-width',w+'px')}fitBase();window.addEventListener('resize',fitBase)})();
@@ -1188,17 +1216,23 @@ function attachProfileIndex(host,card,record,reportData,character){
   const chronological=[...reports].sort((a,b)=>dateKey(a)-dateKey(b));
   const titleList=el('div',null,stage,'case-notebook-titles case-news-stack');
   const seenTitles=new Set();
-  let clipping=null,clippingSize=0;
+  let clipping=null,clippingSize=0,clippingIndex=0;
+  const newsVariants=['step-right','column','step-left','wide','corner','digest'];
+  let newsSeed=2166136261;for(const ch of String(card.dataset.characterId||character.id||own))newsSeed=Math.imul(newsSeed^ch.charCodeAt(0),16777619);
+  for(let j=newsVariants.length-1;j>0;j--){newsSeed=(Math.imul(newsSeed,1664525)+1013904223)>>>0;const k=newsSeed%(j+1);[newsVariants[j],newsVariants[k]]=[newsVariants[k],newsVariants[j]]}
   function addClippingEntry(r){
    const name=String(r.name||'').trim();if(!name||seenTitles.has(name))return;seenTitles.add(name);
    if(!clipping||clippingSize>=5){
     clipping=el('div',null,titleList,'case-news-clipping');
+    const variant=newsVariants[clippingIndex++%newsVariants.length];
+    clipping.dataset.newsCut=variant;
     el('div','CASE CHRONICLE',clipping,'case-news-masthead');
     el('div','SESSION INDEX',clipping,'case-news-kicker');
+    el('div',null,clipping,'case-news-articles');
     clippingSize=0;
    }
    clippingSize++;
-   const row=el('div',null,clipping,'case-notebook-title');
+   const row=el('div',null,clipping.querySelector('.case-news-articles'),'case-notebook-title');
    const date=String(r.date||'').trim();
    if(date)el('time',date.replace(/-/g,'.'),row,'case-news-date');
    el('span',name,row,'case-news-name');
@@ -1299,6 +1333,12 @@ function attachProfileIndex(host,card,record,reportData,character){
    const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
    newsScraps.forEach((paper,i)=>{
     const pw=paper.offsetWidth,ph=paper.offsetHeight;if(!pw||!ph)return;
+    const cut=paper.dataset.newsCut;
+    if(cut==='step-left'||cut==='step-right'){
+     const rows=paper.querySelectorAll('.case-notebook-title'),third=rows[2];
+     if(third){const y=Math.max(0,Math.min(ph,third.offsetTop));paper.style.setProperty('--news-cut',cut==='step-right'?'polygon(0 0,100% 0,100% '+y+'px,72% '+y+'px,72% 100%,0 100%)':'polygon(0 0,100% 0,100% 100%,29% 100%,29% '+y+'px,0 '+y+'px)');}
+     else paper.style.setProperty('--news-cut','polygon(0 0,100% 0,100% 100%,0 100%)');
+    }
     const hx=pw/2+ph*.025,hy=ph/2+pw*.025,area=4*hx*hy;
     const minX=hx-12,maxX=Math.max(minX,w-hx+12),minY=hy+5,maxY=Math.max(minY,height-hy-5);
     const preferredY=minY+(maxY-minY)*(i+.5)/newsScraps.length;
