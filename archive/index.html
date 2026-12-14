@@ -672,6 +672,13 @@ html,body,body *{-webkit-tap-highlight-color:transparent!important}
 #expandedDesk .case-news-kicker{font-size:5px}
 #expandedDesk .case-network :is(.case-event,.case-person)[data-photo-frame]:not(:has(.case-placeholder)){box-shadow:1px 2px 4px #0003;backface-visibility:hidden;outline:none}
 #expandedDesk .case-network .case-photo img{image-rendering:auto;backface-visibility:hidden}
+
+/* One stacking context: newspaper, thread, photographs, relationship labels. */
+#expandedDesk .case-network .case-stage > .case-news-stack{z-index:0!important}
+#expandedDesk .case-network .case-stage > .case-threads{z-index:1!important;pointer-events:none!important}
+#expandedDesk .case-network .case-stage > :is(.case-person,.case-event){z-index:2}
+#expandedDesk .case-network .case-stage > .case-origin{z-index:4}
+#expandedDesk .case-network .case-stage > :is(.case-person,.case-event):is(:hover,:focus-within){z-index:6}
 </style>
 <script>
 (()=>{function fitBase(){if(!matchMedia('(hover:hover) and (pointer:fine)').matches)return;const z=outerWidth>0&&innerWidth>0?outerWidth/innerWidth:1;const w=Math.max(220,Math.min((innerHeight*z-32)*220/310,innerWidth*z-210));document.documentElement.style.setProperty('--archive-base-width',w+'px')}fitBase();window.addEventListener('resize',fitBase)})();
@@ -1179,7 +1186,7 @@ function attachProfileIndex(host,card,record,reportData,character){
   function addPerson(p,event){if(!p.name||p.id===reportData?.selfId||p.characterId===card.dataset.characterId)return;const key=p.id||p.name;let node=persons.get(key);if(!node){node={...p,events:[],card:paperCard(stage,p.name,p.url,p.standingImage||p.image,true,'',p)};node.card.classList.add('case-network-person');persons.set(key,node)}if(p.relationship&&!node.relationship)node.relationship=p.relationship;if(event&&!node.events.includes(event))node.events.push(event)}
   const dateKey=r=>{const t=Date.parse(r.date||'');return Number.isFinite(t)?t:Infinity};
   const chronological=[...reports].sort((a,b)=>dateKey(a)-dateKey(b));
-  const titleList=el('div',null,board,'case-notebook-titles case-news-stack');
+  const titleList=el('div',null,stage,'case-notebook-titles case-news-stack');
   const seenTitles=new Set();
   let clipping=null,clippingSize=0;
   function addClippingEntry(r){
