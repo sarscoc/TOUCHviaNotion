@@ -193,8 +193,10 @@
       "material": "masking_01",
       "original": false,
       "rotation": 0,
-      "textRotation": -5,
-      "color": "#ac3535"
+      "textRotation": -2,
+      "color": "#ac3535",
+      "textScale": 83,
+      "textY": 0.5
     },
     "decoration:mxnb8r0bo3op": {
       "x": 49.296505797101446,
