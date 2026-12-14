@@ -662,6 +662,16 @@ html,body,body *{-webkit-tap-highlight-color:transparent!important}
 #expandedDesk .case-network [data-photo-frame="instant"]{--frame-b:19px}
 #expandedDesk .case-network [data-photo-frame="instant-wide"]{--frame-b:16px}
 #expandedDesk .case-network [data-photo-frame="instant-mini"]{--frame-b:15px}
+
+/* Collage balance: size at native layout resolution, not scaled raster layers. */
+#expandedDesk .case-news-stack .case-news-clipping{width:29.4%;max-width:161px;scale:none;clip-path:none;background:#eee9dd;box-shadow:0 1px 3px #0002;transform:rotate(-2deg);padding:4px 5px 7px}
+#expandedDesk .case-news-stack .case-news-clipping:nth-child(3n + 2){clip-path:polygon(0 0,100% 0,100% 100%,20% 100%,20% calc(100% - 4px),0 calc(100% - 4px));transform:rotate(2deg)}
+#expandedDesk .case-news-stack .case-news-clipping:nth-child(3n){clip-path:none;transform:rotate(-1deg)}
+#expandedDesk .case-news-clipping .case-notebook-title{font-size:clamp(5px,1.05cqw,6.5px);line-height:1.16}
+#expandedDesk .case-news-masthead{font-size:clamp(6.5px,1.5cqw,9px)}
+#expandedDesk .case-news-kicker{font-size:5px}
+#expandedDesk .case-network :is(.case-event,.case-person)[data-photo-frame]:not(:has(.case-placeholder)){box-shadow:1px 2px 4px #0003;backface-visibility:hidden;outline:none}
+#expandedDesk .case-network .case-photo img{image-rendering:auto;backface-visibility:hidden}
 </style>
 <script>
 (()=>{function fitBase(){if(!matchMedia('(hover:hover) and (pointer:fine)').matches)return;const z=outerWidth>0&&innerWidth>0?outerWidth/innerWidth:1;const w=Math.max(220,Math.min((innerHeight*z-32)*220/310,innerWidth*z-210));document.documentElement.style.setProperty('--archive-base-width',w+'px')}fitBase();window.addEventListener('resize',fitBase)})();
@@ -1252,7 +1262,7 @@ function attachProfileIndex(host,card,record,reportData,character){
    let hash=2166136261;
    for(const ch of seed){hash=Math.imul(hash^ch.charCodeAt(0),16777619)}
    function rand(){hash=(hash+0x6D2B79F5)|0;let t=hash;t=Math.imul(t^(t>>>15),t|1);t^=t+Math.imul(t^(t>>>7),t|61);return ((t^(t>>>14))>>>0)/4294967296}
-   jitter.set(node,{x:rand(),y:rand(),angle:(rand()-.5)*14});
+   jitter.set(node,{x:rand(),y:rand(),angle:(rand()-.5)*9});
   }
   const frameSlots={portrait:0,wide:0};
   const framePools={portrait:['instant-mini','print','instant','borderless','taped','matte','clipped'],wide:['film','instant-wide','print','slide','borderless','taped','matte','clipped']};
@@ -1274,30 +1284,36 @@ function attachProfileIndex(host,card,record,reportData,character){
   for(const e of events){const key='report:'+String(e.r.id||e.r.url||e.r.name);variation(e.card,key);assignPhotoFrame(e.card,key,false)}
   for(const [key,p] of persons){variation(p.card,'person:'+key);assignPhotoFrame(p.card,'person:'+key,true)}
   const newsScraps=Array.from(titleList.querySelectorAll('.case-news-clipping'));
-  const newsHeight=()=>newsScraps.length?Math.max(...newsScraps.map(n=>n.offsetHeight*.5+22),Math.ceil(newsScraps.reduce((sum,n)=>sum+n.offsetHeight*.5+10,0)*.68)):0;
+  const newsHeight=()=>newsScraps.length?Math.max(...newsScraps.map(n=>n.offsetHeight+22),Math.ceil(newsScraps.reduce((sum,n)=>sum+n.offsetHeight+10,0)*.56)):0;
   function placeNewspapers(w,height,photoBoxes){
    titleList.style.width=w+'px';titleList.style.height=height+'px';
-   const placed=[],laneCount=[0,0,0],obstacles=Array.from(photoBoxes.values());
-   const paperStyle=getComputedStyle(page);
-   const leftOver=Math.min(25,(parseFloat(paperStyle.paddingLeft)||10)+7),rightOver=Math.min(48,(parseFloat(paperStyle.paddingRight)||10)+7);
+   const placed=[],obstacles=Array.from(photoBoxes.values()),laneCount=[0,0,0];
    const overlap=(a,b)=>Math.max(0,Math.min(a.x+a.hx,b.x+b.hx)-Math.max(a.x-a.hx,b.x-b.hx))*Math.max(0,Math.min(a.y+a.hy,b.y+b.hy)-Math.max(a.y-a.hy,b.y-b.hy));
+   const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
    newsScraps.forEach((paper,i)=>{
-    const rawW=paper.offsetWidth,rawH=paper.offsetHeight,pw=rawW*.5,ph=rawH*.5;
-    if(!pw||!ph)return;
-    const hx=pw/2+ph*.018,hy=ph/2+pw*.018,margin=5;
-    const minX=Math.min(w/2,hx-leftOver),maxX=Math.max(minX,w-hx+rightOver),minY=hy+margin,maxY=Math.max(minY,height-hy-margin);
-    const xs=[minX,w/2,maxX],preferredY=minY+(maxY-minY)*(i+.5)/newsScraps.length;
+    const pw=paper.offsetWidth,ph=paper.offsetHeight;if(!pw||!ph)return;
+    const hx=pw/2+ph*.025,hy=ph/2+pw*.025,area=4*hx*hy;
+    const minX=hx-12,maxX=Math.max(minX,w-hx+12),minY=hy+5,maxY=Math.max(minY,height-hy-5);
+    const preferredY=minY+(maxY-minY)*(i+.5)/newsScraps.length;
+    const xs=Array.from({length:15},(_,j)=>minX+(maxX-minX)*j/14);
+    const samples=Math.max(4,Math.min(90,Math.ceil(height/10)));
+    const candidatesY=[preferredY,...Array.from({length:samples},(_,j)=>minY+(maxY-minY)*j/(samples-1))];
+    for(const b of obstacles){
+     for(const sign of [-1,1]){xs.push(clamp(b.x+sign*(b.hx+hx*.55),minX,maxX));candidatesY.push(clamp(b.y+sign*(b.hy+hy*.45),minY,maxY))}
+    }
     let best=null;
-    const samples=Math.max(2,Math.min(90,Math.ceil(height/12)));
-    for(let lane=0;lane<3;lane++)for(const y of [preferredY,...Array.from({length:samples},(_,j)=>minY+(maxY-minY)*j/(samples-1))]){
-     const box={x:xs[lane],y,hx,hy},area=Math.max(1,4*hx*hy);
-     let cover=0;for(const b of obstacles)cover+=overlap(box,b)/area;
-     let newsCover=0;for(const b of placed)newsCover+=overlap(box,b)/Math.max(1,Math.min(area,4*b.hx*b.hy));
-     const cost=cover*12+newsCover*100+laneCount[lane]*.8+Math.abs(y-preferredY)/Math.max(1,height)*.7+((lane+i)%3)*.015;
+    for(const x of xs)for(const y of candidatesY){
+     const box={x,y,hx,hy},lane=Math.min(2,Math.max(0,Math.floor(x/w*3)));
+     const covers=obstacles.map(b=>overlap(box,b)/area);
+     const cover=Math.min(1,covers.reduce((a,b)=>a+b,0)),largest=Math.max(0,...covers);
+     const newsCover=placed.reduce((sum,b)=>sum+overlap(box,b)/Math.min(area,4*b.hx*b.hy),0);
+     const desired=obstacles.length?.24:0;
+     const edgePenalty=(Math.max(0,hx-x)+Math.max(0,x+hx-w))/Math.max(1,pw);
+     const cost=Math.abs(cover-desired)*12+Math.max(0,cover-.42)*45+Math.max(0,.10-largest)*5+Math.max(0,newsCover-.07)*75+laneCount[lane]*.24+edgePenalty*2+Math.abs(y-preferredY)/Math.max(1,height)*1.0;
      if(!best||cost<best.cost)best={...box,lane,cost};
     }
-    paper.style.left=(best.x-rawW/2)+'px';paper.style.top=(best.y-rawH/2)+'px';
-    laneCount[best.lane]++;placed.push(best);
+    if(!best)return;
+    paper.style.left=(best.x-pw/2)+'px';paper.style.top=(best.y-ph/2)+'px';laneCount[best.lane]++;placed.push(best);
    });
   }
   const layout=()=>{
@@ -1315,8 +1331,8 @@ function attachProfileIndex(host,card,record,reportData,character){
    if(dense){
     const clamp=(v,a,b)=>Math.max(a,Math.min(Math.max(a,b),v));
     const cols=w>=300?3:2,rows=Math.max(1,Math.ceil(n/cols));
-    const ew=Math.max(65,Math.min(132,w/(cols+1.95)));
-    const pw=Math.max(30,Math.min(50,w*.087,Math.sqrt(w*available/Math.max(1,count))*.44));
+    const ew=Math.max(54,Math.min(132,w/(cols+1.95))*.84);
+    const pw=Math.max(26,Math.min(50,w*.087,Math.sqrt(w*available/Math.max(1,count))*.44)*.85);
     origin.style.width=(pw*1.65)+'px';
     for(const e of events)e.card.style.width=(ew*reportWeight(e))+'px';
     for(const p of nodes)p.card.style.width=pw+'px';
@@ -1384,8 +1400,8 @@ function attachProfileIndex(host,card,record,reportData,character){
     placeNewspapers(w,height,boxes);drawThreads(w,height,true);return;
    }
    const density=Math.max(.48,Math.min(1.55,Math.sqrt(7/Math.max(1,count))));
-   let pw=Math.max(34,Math.min(120,78*density,w*.17*density,w/(Math.sqrt(count+1)*1.95)));
-   let ew=Math.max(66,Math.min(320,210*density,w*.45*density,(available-90-Math.max(0,n-1)*8)/Math.max(1,n)/.85,nodes.length?w-2*pw-40:w*.76));
+   let pw=Math.max(29,Math.min(120,78*density,w*.17*density,w/(Math.sqrt(count+1)*1.95))*.85);
+   let ew=Math.max(55,Math.min(320,210*density,w*.45*density,(available-90-Math.max(0,n-1)*8)/Math.max(1,n)/.85,nodes.length?w-2*pw-40:w*.76)*.85);
    let gap=Math.max(5,Math.min(23,15*density)),oh,heights,sideH,centralH;
    const measure=()=>{
     origin.style.width=(pw*1.1)+'px';for(const e of events)e.card.style.width=Math.min(w*.60,ew*reportWeight(e))+'px';for(const p of nodes)p.card.style.width=pw+'px';
@@ -1396,7 +1412,7 @@ function attachProfileIndex(host,card,record,reportData,character){
    };
    measure();
    // First reduce photo sizes to fit the notebook; extremely crowded boards may still extend.
-   for(let j=0;j<8;j++){const required=Math.max(centralH+24,Math.max(left.length,right.length)*(sideH+8)+20);if(required<=available+12)break;const factor=Math.max(.8,Math.min(.96,Math.sqrt(available/required)));const nextP=Math.max(34,pw*factor),nextE=Math.max(66,ew*factor);if(nextP===pw&&nextE===ew)break;pw=nextP;ew=nextE;gap=Math.max(5,gap*factor);measure()}
+   for(let j=0;j<8;j++){const required=Math.max(centralH+24,Math.max(left.length,right.length)*(sideH+8)+20);if(required<=available+12)break;const factor=Math.max(.8,Math.min(.96,Math.sqrt(available/required)));const nextP=Math.max(29,pw*factor),nextE=Math.max(55,ew*factor);if(nextP===pw&&nextE===ew)break;pw=nextP;ew=nextE;gap=Math.max(5,gap*factor);measure()}
    const height=Math.max(available,newsHeight(),centralH+24,Math.max(left.length,right.length)*(sideH+8)+20);
    stage.style.height=height+'px';
    const cx=w/2,positions=new Map();
