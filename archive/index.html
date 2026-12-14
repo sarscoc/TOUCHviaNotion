@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SARSLAND ARCHIVE</title>
-<link rel="stylesheet" href="front.css?v=photo1"><link rel="stylesheet" href="entries.css?v=4"><script src="front.js?v=profile-notes88"></script><style>
+<link rel="stylesheet" href="front.css?v=photo1"><link rel="stylesheet" href="entries.css?v=4"><script src="front.js?v=profile-notes104"></script><style>
 *{box-sizing:border-box}body{margin:0;background:#d9d8d3;color:#222;font:14px system-ui,sans-serif}header{display:flex;align-items:center;gap:12px;padding:16px 20px;border-bottom:1px solid #aaa;flex-wrap:wrap}h1{font-size:18px;letter-spacing:.12em;margin:0 auto 0 0}button,a{color:inherit}button{font:inherit;cursor:pointer;background:#fff;border:1px solid #aaa;padding:8px 12px}#desk{position:relative;min-height:65vh;overflow:hidden;display:flex;flex-wrap:wrap;align-content:center;justify-content:center;gap:20px;padding:36px 20px}.paper{width:220px;height:310px;background:#fffefa;box-shadow:2px 5px 12px #0003;padding:12px;position:relative;cursor:pointer;transform:rotate(var(--angle));transition:transform .2s}.paper:hover{transform:rotate(0)}.band{background:#222;color:white;padding:8px;font-size:11px;letter-spacing:.1em}.portrait{width:100%;height:190px;object-fit:contain}.name{font-weight:bold;font-size:19px;border-bottom:1px solid #222;padding:5px 0}.foot{font-size:11px;margin-top:8px}dialog{border:0;background:#fffefa;width:min(92vw,540px);max-height:90vh;padding:22px;box-shadow:0 10px 60px #0005}dialog::backdrop{background:#0007}dialog .portrait{height: min(48vh,360px)}#status{padding:0 20px}#links{display:flex;gap:12px;flex-wrap:wrap;margin-top:14px}#close{float:right}small{display:block;color:#555;margin-top:10px}
 body{background:radial-gradient(ellipse at 50% 20%,#77746c,#35342f);color:#eee}header{background:#252522;border:0}#desk{display:block;min-height:75vh;overflow:auto;touch-action:none} .paper{position:absolute;left:0;top:0;touch-action:none;color:#222;transform:translate(var(--x),var(--y)) rotate(var(--angle));transition:none;user-select:none}.paper:hover{transform:translate(var(--x),var(--y)) rotate(var(--angle))}.paper img{pointer-events:none}.paper:active{cursor:grabbing;box-shadow:5px 12px 24px #0007}dialog{color:#222}#hint{padding:0 20px;color:#ddd;font-size:12px}#desk{height: max(75vh,440px)}@media(max-width:600px){.paper{width:160px;height:230px}.paper .portrait{height:130px}.paper .name{font-size:15px}}
 body,header,#desk{background:#000;color:#eee}header{border-bottom:1px solid #333}.paper{box-shadow:0 3px 12px #ffffff20,0 0 0 1px #ffffff30}.paper:active{box-shadow:0 8px 24px #ffffff30}header button{background:#171717;color:#eee;border-color:#444}dialog{color:#222}
@@ -468,7 +468,7 @@ header #soundSwitch{background:transparent;color:#ccc;border:1px solid #555;font
 }
 
 /* Notebook index is written directly on the ruled sheet, underneath the photographs. */
-#expandedDesk .case-notebook-titles{position:absolute;inset:0 auto auto 0;width:100%;z-index:-1;pointer-events:none;color:#545b56;opacity:.68;font:10px/24px Lato,"Yu Gothic",sans-serif;letter-spacing:.045em;padding:0 7px;box-sizing:border-box}
+#expandedDesk .case-notebook-titles{position:absolute;inset:0 auto auto 0;width:26%;z-index:-1;pointer-events:none;color:#545b56;opacity:.85;font:10px/24px Lato,"Yu Gothic",sans-serif;letter-spacing:.045em;padding:0 7px;box-sizing:border-box}
 #expandedDesk .case-notebook-title{min-height:24px;line-height:24px;overflow-wrap:anywhere}
 #expandedDesk .case-network .case-stage{isolation:isolate}
 #expandedDesk .case-network .case-name{display:none}
@@ -477,6 +477,11 @@ header #soundSwitch{background:transparent;color:#ccc;border:1px solid #555;font
 #expandedDesk .case-network .case-person:has(.case-placeholder) .case-name a{color:inherit}
 #expandedDesk .case-network .case-event .case-name,#expandedDesk .case-network :is(.case-event,.case-person) small{display:none}
 #expandedDesk .case-network .case-person .case-photo-link{min-width:0}
+
+#expandedDesk .case-network{position:relative;min-height:0}
+#expandedDesk .case-notebook-titles{width:26%;z-index:0;padding:0 7px 0 1px;font-size:clamp(8px,1.8cqw,11px);line-height:24px}
+#expandedDesk .case-notebook-title{min-height:24px;line-height:24px;overflow-wrap:anywhere}
+#expandedDesk .report-sliding-paper .case-network .case-stage{margin-left:26%;width:74%;max-width:74%}
 </style>
 <script>
 (()=>{function fitBase(){if(!matchMedia('(hover:hover) and (pointer:fine)').matches)return;const z=outerWidth>0&&innerWidth>0?outerWidth/innerWidth:1;const w=Math.max(220,Math.min((innerHeight*z-32)*220/310,innerWidth*z-210));document.documentElement.style.setProperty('--archive-base-width',w+'px')}fitBase();window.addEventListener('resize',fitBase)})();
@@ -517,7 +522,7 @@ const cs=document.createElement('div');cs.className='cs-scroll';page.append(fram
 async function archiveIcon(c,base){try{const icon=c.menu?.icon;if(!icon?.image)return null;const url=safeUrl(new URL(icon.image,base).href);if(!url)return null;const crop=icon.crop;if(!crop||!(Number(crop.size)>0))return url;const img=new Image();img.src=url;await img.decode();const sx=img.naturalWidth/(Number(crop.sourceWidth)||img.naturalWidth),sy=img.naturalHeight/(Number(crop.sourceHeight)||img.naturalHeight);const canvas=document.createElement('canvas');canvas.width=512;canvas.height=512;canvas.getContext('2d').drawImage(img,Number(crop.x)*sx,Number(crop.y)*sy,Number(crop.size)*sx,Number(crop.size)*sy,0,0,512,512);return canvas.toDataURL('image/png')}catch{return null}}
 async function load(){const g=++generation;$('refresh').disabled=true;$('status').textContent='';try{const list=await json(new URL('index.json',root));if(!Array.isArray(list))throw Error('一覧形式が不正');const results=await Promise.allSettled(list.map(async p=>{const u=new URL(p,root);const c=await json(u);const base=new URL('.',u);c.imageUrl=c.image?safeUrl(new URL(c.image,base).href):null;try{await json(new URL('dialogue.json',base));c.dialogue=true}catch{c.dialogue=false}c.csIconUrl=await archiveIcon(c,base);return c}));if(g!==generation)return;let layouts={};try{layouts=await json(new URL('layout.json',location.href))}catch{}let csData={};try{csData=await json(new URL('cs-data.json',location.href))}catch{}let intros={};try{intros=await json(new URL('intro-data.json',location.href))}catch{}let reports={};try{reports=await json(new URL('report-data.json',location.href))}catch{}let songs={};try{songs=await json(new URL('song-data.json',location.href))}catch{}const good=results.filter(r=>r.status==='fulfilled').map(r=>r.value);$('desk').replaceChildren();good.forEach((c,i)=>{const b=document.createElement('button');b.className='paper';b.dataset.characterId=String(c.id);b.dataset.themeSong=JSON.stringify(songs[c.id]||[]);
 const notionId=String(c.page||'').split(/[?#]/)[0].replace(/\/$/,'').replaceAll('-','').match(/([a-f0-9]{8})([a-f0-9]{4})([a-f0-9]{4})([a-f0-9]{4})([a-f0-9]{12})$/i);
-if(notionId)b.dataset.galleryId=notionId.slice(1).join('-').toLowerCase();b.style.setProperty('--angle',((i%3)-1)*5+'deg');const band=document.createElement('div');band.className='band';band.textContent='INVESTIGATOR RECORD';const img=document.createElement('img');img.className='portrait';img.alt='';img.loading='lazy';img.decoding='async';if(c.imageUrl)img.src=c.imageUrl;else img.hidden=true;const name=document.createElement('div');name.className='name';name.textContent=c.name||String(c.id);const foot=document.createElement('div');foot.className='foot';foot.textContent='FILE '+c.id;const coverData={...csData[c.id],intro:Object.hasOwn(intros,c.id)?intros[c.id]:csData[c.id]?.intro};coverData.scenarios=mergeReportNotes(coverData.scenarios,reports[c.id]);b._archiveText=archiveText(c,coverData);b._profileRecord=coverData.record;b._reportData=reports[c.id];const cs=buildSheet(csData[c.id],c);b.append(band,img,name,foot,cs);if(window.archiveFront)b.append(archiveFront(c,coverData,layouts[c.id]));$('desk').append(b);wire(b,c,i)});setMode(mode);$('status').textContent=good.length<list.length?'Some files could not be loaded.':'';}catch(e){if(g===generation)$('status').textContent='Connection failed. Select REFRESH to retry.'}finally{if(g===generation)$('refresh').disabled=false}}
+if(notionId)b.dataset.galleryId=notionId.slice(1).join('-').toLowerCase();b.style.setProperty('--angle',((i%3)-1)*5+'deg');const band=document.createElement('div');band.className='band';band.textContent='INVESTIGATOR RECORD';const img=document.createElement('img');img.className='portrait';img.alt='';img.loading='lazy';img.decoding='async';if(c.imageUrl)img.src=c.imageUrl;else img.hidden=true;const name=document.createElement('div');name.className='name';name.textContent=c.name||String(c.id);const foot=document.createElement('div');foot.className='foot';foot.textContent='FILE '+c.id;const coverData={...csData[c.id],intro:Object.hasOwn(intros,c.id)?intros[c.id]:csData[c.id]?.intro};coverData.scenarios=mergeReportNotes(coverData.scenarios,reports[c.id]);b._archiveText=archiveText(c,coverData);b._profileRecord=coverData.record;b._scenarioTitles=coverData.scenarios;b._reportData=reports[c.id];const cs=buildSheet(csData[c.id],c);b.append(band,img,name,foot,cs);if(window.archiveFront)b.append(archiveFront(c,coverData,layouts[c.id]));$('desk').append(b);wire(b,c,i)});setMode(mode);$('status').textContent=good.length<list.length?'Some files could not be loaded.':'';}catch(e){if(g===generation)$('status').textContent='Connection failed. Select REFRESH to retry.'}finally{if(g===generation)$('refresh').disabled=false}}
 let topZ=1;
 function place(b,x,y){const d=$('desk');b._x=Math.max(0,Math.min(x,Math.max(0,d.clientWidth-b.offsetWidth)));b._y=Math.max(0,Math.min(y,Math.max(0,d.clientHeight-b.offsetHeight)));b.style.setProperty('--x',b._x+'px');b.style.setProperty('--y',b._y+'px')}
 function arrange(stack){const d=$('desk'), cards=[...d.children];cards.forEach((b,i)=>{const w=Math.max(0,d.clientWidth-b.offsetWidth),h=Math.max(0,d.clientHeight-b.offsetHeight);place(b,stack?w/2+i*5:w*(cards.length===1?.5:(i/(cards.length-1))),stack?h/2+i*4:h*(.2+Math.random()*.6));b.style.setProperty('--angle',(Math.random()*20-10)+'deg')})}
@@ -950,11 +955,10 @@ function attachProfileIndex(host,card,record,reportData,character){
   function addPerson(p,event){if(!p.name||p.id===reportData?.selfId||p.characterId===card.dataset.characterId)return;const key=p.id||p.name;let node=persons.get(key);if(!node){node={...p,events:[],card:paperCard(stage,p.name,p.url,p.standingImage||p.image,true,'',p)};node.card.classList.add('case-network-person');persons.set(key,node)}if(p.relationship&&!node.relationship)node.relationship=p.relationship;if(event&&!node.events.includes(event))node.events.push(event)}
   const dateKey=r=>{const t=Date.parse(r.date||'');return Number.isFinite(t)?t:Infinity};
   const chronological=[...reports].sort((a,b)=>dateKey(a)-dateKey(b));
-  const titleList=el('div',null,stage,'case-notebook-titles');
+  const titleList=el('div',null,board,'case-notebook-titles');
   const seenTitles=new Set();
   for(const r of chronological){const name=String(r.name||'').trim();if(!name||seenTitles.has(name))continue;seenTitles.add(name);el('div',name,titleList,'case-notebook-title')}
-  const noteTitles=card.querySelectorAll('.af-note[data-layout-key^="scenario:"]');
-  for(const note of noteTitles){const name=String(note.firstElementChild?.firstChild?.textContent||'').trim();if(!name||seenTitles.has(name))continue;seenTitles.add(name);el('div',name,titleList,'case-notebook-title')}
+  for(const note of card._scenarioTitles||[]){const name=String(note.name||'').trim();if(!name||seenTitles.has(name))continue;seenTitles.add(name);el('div',name,titleList,'case-notebook-title')}
 
   for(const r of chronological){const item=paperCard(stage,r.name,r.url,r.images?.[0],false,r.date||'',r);item.classList.add('case-main');el('span',null,item,'case-clip');const event={r,card:item};events.push(event);for(const p of r.participants||[])if(/INVESTIGATOR|RELATED/.test(p.role))addPerson(p,event)}
   for(const p of reportData?.relatedPeople||[])addPerson(p,null);
@@ -991,7 +995,7 @@ function attachProfileIndex(host,card,record,reportData,character){
    body.classList.toggle('case-dense',dense);
    if(dense){
     const clamp=(v,a,b)=>Math.max(a,Math.min(Math.max(a,b),v));
-    const cols=w>=340?3:2,rows=Math.max(1,Math.ceil(n/cols));
+    const cols=w>=300?3:2,rows=Math.max(1,Math.ceil(n/cols));
     const ew=Math.max(65,Math.min(132,w/(cols+1.95)));
     const pw=Math.max(30,Math.min(50,w*.087,Math.sqrt(w*available/Math.max(1,count))*.44));
     origin.style.width=(pw*1.65)+'px';
@@ -1007,7 +1011,7 @@ function attachProfileIndex(host,card,record,reportData,character){
     const maxPersonH=Math.max(0,...nodes.map(p=>extent(p.card).hy*2));
     const rowInfo=Array.from({length:rows},(_,j)=>{const items=events.slice(j*cols,(j+1)*cols);return {items,h:Math.max(20,...items.map(e=>extent(e.card).hy*2))+rowGap}});
     const rowTotal=rowInfo.reduce((sum,row)=>sum+row.h,0);
-    const height=Math.ceil(Math.max(available,rowTotal+selfBand+22,nodes.length*(maxPersonH+8)/4+32));
+    const height=Math.ceil(Math.max(available,titleList.offsetHeight,rowTotal+selfBand+22,nodes.length*(maxPersonH+8)/4+32));
     stage.style.height=height+'px';
     const extra=Math.max(0,(height-selfBand-22-rowTotal)/rows),split=Math.ceil(rows/2);
     let cursor=11,cy=height/2;
@@ -1074,7 +1078,7 @@ function attachProfileIndex(host,card,record,reportData,character){
    measure();
    // First reduce photo sizes to fit the notebook; extremely crowded boards may still extend.
    for(let j=0;j<8;j++){const required=Math.max(centralH+24,Math.max(left.length,right.length)*(sideH+8)+20);if(required<=available+12)break;const factor=Math.max(.8,Math.min(.96,Math.sqrt(available/required)));const nextP=Math.max(34,pw*factor),nextE=Math.max(66,ew*factor);if(nextP===pw&&nextE===ew)break;pw=nextP;ew=nextE;gap=Math.max(5,gap*factor);measure()}
-   const height=Math.max(available,centralH+24,Math.max(left.length,right.length)*(sideH+8)+20);
+   const height=Math.max(available,titleList.offsetHeight,centralH+24,Math.max(left.length,right.length)*(sideH+8)+20);
    stage.style.height=height+'px';
    const cx=w/2,positions=new Map();
    function extent(node){const rad=jitter.get(node).angle*Math.PI/180;const c=Math.abs(Math.cos(rad)),s=Math.abs(Math.sin(rad));return {hx:(node.offsetWidth*c+node.offsetHeight*s)/2,hy:(node.offsetWidth*s+node.offsetHeight*c)/2}}
