@@ -604,6 +604,10 @@ html,body,body *{-webkit-tap-highlight-color:transparent!important}
 #expandedDesk .case-news-stack .case-news-clipping{position:relative;width:100%;max-width:none;flex:none;transform:rotate(-2deg);transform-origin:top left}
 #expandedDesk .case-news-stack .case-news-clipping:nth-child(even){transform:translateX(3%) rotate(2deg)}
 #expandedDesk .case-news-stack .case-news-clipping:nth-child(3n){transform:translateX(1%) rotate(-1deg)}
+
+/* Visible pin heads share their exact center with the SVG thread endpoints. */
+#expandedDesk .case-network :is(.case-person,.case-event):has(.case-thread-pin){overflow:visible}
+#expandedDesk .case-network .case-thread-pin{position:absolute;top:0;width:7px;height:7px;transform:translate(-50%,-50%);border-radius:50%;box-sizing:border-box;background:radial-gradient(circle at 32% 25%,#edb4a0 0,#b24e43 34%,#7f2f2b 72%,#652321 100%);border:.5px solid #74332e;box-shadow:1px 2px 2px #0005;z-index:8;pointer-events:none}
 </style>
 <script>
 (()=>{function fitBase(){if(!matchMedia('(hover:hover) and (pointer:fine)').matches)return;const z=outerWidth>0&&innerWidth>0?outerWidth/innerWidth:1;const w=Math.max(220,Math.min((innerHeight*z-32)*220/310,innerWidth*z-210));document.documentElement.style.setProperty('--archive-base-width',w+'px')}fitBase();window.addEventListener('resize',fitBase)})();
@@ -1156,13 +1160,32 @@ function attachProfileIndex(host,card,record,reportData,character){
    if(label)edges.push({a:origin,b:p.card,label,relation:true,meetings:p.events.length});
   }
   const ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg');svg.classList.add('case-threads');svg.setAttribute('aria-hidden','true');stage.prepend(svg);
-  // Decorative thread is independent of the actual relationship graph.
+  // Connect actual paper pins; no floating endpoints or pre-drawn polygons.
   let decorSeed=2166136261;for(const ch of String(card.dataset.characterId||character.id||own))decorSeed=Math.imul(decorSeed^ch.charCodeAt(0),16777619);
   const decorRand=()=>{decorSeed=(Math.imul(decorSeed,1664525)+1013904223)>>>0;return decorSeed/4294967296};
-  const decorativePaths=[];
-  const decorCount=events.length+persons.size;
-  const decorShapes=decorCount>8?[[[.10,.14],[.83,.31],[.25,.60],[.10,.14]],[[.72,.10],[.16,.78],[.90,.84],[.72,.10]]]:[[[.10,.16],[.86,.36],[.29,.79],[.10,.16]],[[.76,.13],[.15,.66]],[[.28,.31],[.87,.82]]];
-  for(const shape of decorShapes){const points=shape.map(([x,y])=>[x,y]);const jittered=new Map();const coords=points.map(([x,y])=>{const k=x+','+y;if(!jittered.has(k))jittered.set(k,[Math.max(.04,Math.min(.96,x+(decorRand()-.5)*.12)),Math.max(.04,Math.min(.96,y+(decorRand()-.5)*.12))]);return jittered.get(k)});const path=document.createElementNS(ns,'path');path.classList.add('case-decor-thread');svg.append(path);decorativePaths.push({path,coords})}
+  const threadNodes=[origin,...events.map(e=>e.card),...Array.from(persons.values(),p=>p.card)];
+  const pins=new Map(),decorativePaths=[],used=new Set();
+  const pairKey=(a,b)=>[threadNodes.indexOf(a),threadNodes.indexOf(b)].sort((x,y)=>x-y).join(':');
+  for(const e of edges)used.add(pairKey(e.a,e.b));
+  function ensurePin(node){
+   if(pins.has(node))return;
+   const pin=el('span',null,node,'case-thread-pin');pin.setAttribute('aria-hidden','true');
+   pin.style.left=(38+decorRand()*38)+'%';pins.set(node,pin);
+  }
+  function addDecor(a,b){
+   if(a===b||used.has(pairKey(a,b)))return false;
+   used.add(pairKey(a,b));ensurePin(a);ensurePin(b);
+   const path=document.createElementNS(ns,'path');path.classList.add('case-decor-thread');svg.append(path);decorativePaths.push({path,a,b});return true;
+  }
+  const candidates=[];
+  for(let j=0;j<threadNodes.length;j++)for(let k=j+1;k<threadNodes.length;k++){
+   const a=threadNodes[j],b=threadNodes[k];if(!used.has(pairKey(a,b)))candidates.push({a,b,rank:decorRand()});
+  }
+  candidates.sort((a,b)=>a.rank-b.rank);
+  const target=Math.min(candidates.length,Math.max(2,Math.min(8,Math.round(threadNodes.length*.7)+1)));
+  // A sparse, irregular network. Cycles may appear naturally, but are not imposed.
+  for(const pair of candidates){if(decorativePaths.length>=target)break;addDecor(pair.a,pair.b)}
+  for(const edge of edges){ensurePin(edge.a);ensurePin(edge.b)}
   for(const edge of edges){if(!edge.noThread){edge.line=document.createElementNS(ns,'path');if(edge.shared)edge.line.classList.add('case-shared-thread');if(edge.relation)edge.line.style.strokeWidth=String(Math.min(5,1+Math.max(0,(edge.meetings||0)-1)*.85));svg.append(edge.line)}if(edge.label)edge.tag=el('div',edge.label,stage,'case-edge-label case-network-label')}
   // Stable variation per character and individual photo, across reloads and resizing.
   const jitter=new Map();
@@ -1319,13 +1342,16 @@ function attachProfileIndex(host,card,record,reportData,character){
   };
   function drawThreads(w,height,dense){
    svg.setAttribute('viewBox','0 0 '+w+' '+height);
-   for(const {path,coords} of decorativePaths)path.setAttribute('d',coords.map(([x,y],j)=>(j?'L ':'M ')+(x*w)+' '+(y*height)).join(' '));
-   const rect=node=>({x:parseFloat(node.style.left),y:parseFloat(node.style.top),w:node.offsetWidth,h:node.offsetHeight});
-   const port=(a,b)=>{const dx=b.x-a.x,dy=b.y-a.y,k=Math.min(a.w/2/Math.max(.001,Math.abs(dx)),a.h/2/Math.max(.001,Math.abs(dy)));return [a.x+dx*k,a.y+dy*k]};
+   const matrix=svg.getScreenCTM();
+   if(!matrix)return;
+   let inverse;try{inverse=matrix.inverse()}catch{return}
+   const pinPoint=node=>{const pin=pins.get(node);if(!pin)return null;const r=pin.getBoundingClientRect();const p=new DOMPoint(r.left+r.width/2,r.top+r.height/2).matrixTransform(inverse);return Number.isFinite(p.x)&&Number.isFinite(p.y)?p:null};
+   const draw=(line,a,b)=>{if(!a||!b)return;line.setAttribute('d','M '+a.x+' '+a.y+' L '+b.x+' '+b.y)};
+   for(const {path,a,b} of decorativePaths)draw(path,pinPoint(a),pinPoint(b));
    for(const edge of edges){
-    const a=rect(edge.a),b=rect(edge.b);
-    if(edge.line){edge.line.setAttribute('d','M '+a.x+' '+a.y+' L '+b.x+' '+b.y);if(edge.shared){edge.line.style.opacity=dense?'.48':'.75';edge.line.style.strokeWidth=dense?'.85':'1'}}
-    if(edge.tag){const s=port(a,b),t=port(b,a);edge.tag.style.left=((s[0]+t[0])/2)+'px';edge.tag.style.top=((s[1]+t[1])/2)+'px'}
+    const a=pinPoint(edge.a),b=pinPoint(edge.b);if(!a||!b)continue;
+    if(edge.line)draw(edge.line,a,b);
+    if(edge.tag){edge.tag.style.left=((a.x+b.x)/2)+'px';edge.tag.style.top=((a.y+b.y)/2)+'px'}
    }
   }
   const ro=new ResizeObserver(layout);ro.observe(stage);board._threadCleanup=()=>ro.disconnect();requestAnimationFrame(layout);
