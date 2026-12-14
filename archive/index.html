@@ -1295,7 +1295,7 @@ function attachProfileIndex(host,card,record,reportData,character){
  card._settleReportCS=(returning,commit,restore)=>{
   if(!commit){if(!returning)restore?.();return}
   if(returning){
-   opened=wasReportOpen;host.classList.toggle('report-open',opened);
+   opened=false;wasReportOpen=false;host.classList.remove('report-open');
    body.inert=!opened;tab.setAttribute('aria-expanded',String(opened));alignIndex();
    // Paint the aligned stack once before releasing it into the original layout.
    requestAnimationFrame(()=>requestAnimationFrame(()=>{
