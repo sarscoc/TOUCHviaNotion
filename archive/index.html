@@ -623,7 +623,7 @@ html,body,body *{-webkit-tap-highlight-color:transparent!important}
 #expandedDesk .report-letterhead{border-bottom:0;padding-bottom:0}
 #expandedDesk .report-letterhead > span{position:absolute;left:14.55%;top:1.65%;font:700 2.07cqw/1.2 Lato,Arial,sans-serif;letter-spacing:.29cqw;color:#151515}
 #expandedDesk .report-letterhead strong{display:none}
-#expandedDesk .case-network :is(.case-event,.case-person):not(:has(.case-placeholder)){background:#eae6dc;border-style:solid;border-color:transparent;border-width:4px 4px 12px!important;border-image:url("data:image/webp;base64,UklGRhACAABXRUJQVlA4IAQCAAAQEQCdASpmAHgAPtVco0woMyOistPpumAaiWkIkCfrHBoEj/8/9vWmArukqkAqGwp8H9VyVchvR+clNvYTIE/nEcfNeLGVmVejc6mP9msluqAZIRZ7VIp80nXpbJ0AZz6ZN+YXsvwapuU3t/pVbTmPGQzdFYsLUfLaGu8JZ+nKou2+DvvhCK65Q123aYeJn0KAAP7U8nVtNRIpQIrpx3Tag2DumvUvuvGiL86dwVZyzz2RbPtOCr6xOlZ3p9odiMDsP5xMAt4pMnGokffwv9+ByDWzHeMcWdllN/IXT866CRA0GMQUjVH01u0TKJCYArLLGWB11/ewJn09mrLoEYieEHhgC9lB1M/KLXwDl3pcPwtgKabHFyfFaMkmR9H2q5tGi7jh250TIBdPVDRD4jVBFlLbUADSVetHyE0gbhU8PiSQ0BDYXufZax7t+OFCKgk94eiHh85ZcYUJu7XqAVxx9jG5DcpEJLuVWAIdmOMVDCUipjsSrUlRbx868imVOjl6rwNuccTp1LCpbHalvaFdH44E2ivJ4APp/KXYaoTK4HYx9hewM5FaHSHgWOJj80gLeSuILoW8LvlVZhehsM0Zx0eDGLROA0A6itwaPEjXa4sgtPmBAYwzlZoIhnw3sTIA2Q4ZQT/TeCInpH+vBq1LSbvhXHNLTxhnyBSWkd7ImxZgAAA=") 8 8 25 8 stretch;padding:0!important;box-shadow:1px 2px 4px #0004}
+
 #expandedDesk .case-network .case-person:has(.case-placeholder):not([data-material-name]){background:linear-gradient(to right,var(--case-person-color,#9b9c93) 0 12%,transparent 12%),url("data:image/webp;base64,UklGRkQAAABXRUJQVlA4IDgAAABwAwCdASpGABQAPul0s1QpJqSjI0gBIB0JaQDPZAotlpMiiIAA/u+qf5q3mDobrPkDrnhjQAAAAA==") center / 100% 100%;border-radius:2px;padding:4px 5px 4px 12px!important}
 #expandedDesk .case-network .case-thread-pin{background:transparent url("data:image/webp;base64,UklGRn4BAABXRUJQVlA4WAoAAAAQAAAAGwAAGwAAQUxQSIoAAAARR6CmkSQ09Rqo4x4jIuCxM6QUTmzbVpsbtlHVDJbbAaCMjCy3kkGH+ub9/7+FEUT0fwKgdiaTGswbEZG5pbuKdqGJxFhSCtPLBpZCBkDGxCgLbUecf+LaKbfIueObe/1TwcUZN064YMl5Zc5GziyAE+MD4dt0BIClyVeQ6UbQhlsReQ1hfsvMgQpWUDggzgAAADAGAJ0BKhwAHAA+6WyuUaklpCKoCAEgHQlsAJ05QF8AbykApJ/mgAMCnnU+pb6qB8SC4/boY2HWW+gA56brRe9zoJSpfue8sRroPcBPIxjrpE1LcRdQ4QmZuxV/BdhFwyvvNVCf+Uc3xWGdJZtrZGpACKmub5Nz2U4zhjt9xSGrsxu6r2WsU01Wznck1OPRKXbLn22RYhV4shsz5+FwVQ++wXopj/0/ufWXrD+c7oJ0qPbDe+alPmQO+9sTHnhXjy58NB6iP2PdHNNQAAAA") center / contain no-repeat;border:0;box-shadow:1px 1px 2px #0003}
 #expandedDesk .case-news-stack .case-news-clipping{background:#dfd8c9 url("data:image/webp;base64,UklGRrwAAABXRUJQVlA4ILAAAACQBgCdASqgACIAPtVkqVKoJSQno1VaEQAaiWkDsB7CgGuUxVnyta1lQTBF4u1a1bInOxYn/qckYr0IJfEAAP7umZCP51NeIufzd6IBHikF6qBo1KB2OR/oY4OJ4mLs6peIU23U3qnEPOyzXz+xLCesUyB1Lzxw6fvpPkDfC3c+SHEO4XAh5tgY3/5a7KmkC7HV9gxczhDsOQHytOfkIw9PZUW4j+hy15eLGW/He0sAAA==") center / 100% 100%;scale:.5;clip-path:polygon(0 0,100% 0,100% 97%,82% 97%,82% 100%,0 100%)}
@@ -650,6 +650,18 @@ html,body,body *{-webkit-tap-highlight-color:transparent!important}
 #expandedDesk .case-network [data-photo-frame="instant"] .case-photo{aspect-ratio:1/1}
 #expandedDesk .case-network [data-photo-frame="film"] .case-photo{aspect-ratio:3/2}
 #expandedDesk .case-network [data-photo-frame="slide"] .case-photo{aspect-ratio:3/2}
+
+/* Explicit frame precedence: old card styles must not override the selected print. */
+#expandedDesk .case-network :is(.case-event,.case-person)[data-photo-frame]:not(:has(.case-placeholder)){box-sizing:border-box;border-width:0!important;min-width:0}
+#expandedDesk .case-network :is(.case-event,.case-person)[data-photo-frame] .case-photo{aspect-ratio:var(--photo-ratio,1/1)!important}
+#expandedDesk .case-network :is(.case-event,.case-person)[data-photo-frame="instant"] .case-photo{aspect-ratio:1/1!important}
+#expandedDesk .case-network :is(.case-event,.case-person)[data-photo-frame="instant-mini"] .case-photo{aspect-ratio:3/4!important}
+#expandedDesk .case-network :is(.case-event,.case-person)[data-photo-frame="instant-wide"] .case-photo{aspect-ratio:5/3!important}
+#expandedDesk .case-network :is(.case-event,.case-person)[data-photo-frame="film"]:not(:has(.case-placeholder)){background:repeating-linear-gradient(90deg,transparent 0 5px,#eee 5px 9px,transparent 9px 13px) top 2px left/100% 4px no-repeat,repeating-linear-gradient(90deg,transparent 0 5px,#eee 5px 9px,transparent 9px 13px) bottom 2px left/100% 4px no-repeat,#272727!important}
+#expandedDesk .case-network :is(.case-event,.case-person)[data-photo-frame="slide"]:not(:has(.case-placeholder)){background:linear-gradient(145deg,#444,#242424)!important}
+#expandedDesk .case-network [data-photo-frame="instant"]{--frame-b:19px}
+#expandedDesk .case-network [data-photo-frame="instant-wide"]{--frame-b:16px}
+#expandedDesk .case-network [data-photo-frame="instant-mini"]{--frame-b:15px}
 </style>
 <script>
 (()=>{function fitBase(){if(!matchMedia('(hover:hover) and (pointer:fine)').matches)return;const z=outerWidth>0&&innerWidth>0?outerWidth/innerWidth:1;const w=Math.max(220,Math.min((innerHeight*z-32)*220/310,innerWidth*z-210));document.documentElement.style.setProperty('--archive-base-width',w+'px')}fitBase();window.addEventListener('resize',fitBase)})();
@@ -1242,22 +1254,21 @@ function attachProfileIndex(host,card,record,reportData,character){
    function rand(){hash=(hash+0x6D2B79F5)|0;let t=hash;t=Math.imul(t^(t>>>15),t|1);t^=t+Math.imul(t^(t>>>7),t|61);return ((t^(t>>>14))>>>0)/4294967296}
    jitter.set(node,{x:rand(),y:rand(),angle:(rand()-.5)*14});
   }
+  const frameSlots={portrait:0,wide:0};
+  const framePools={portrait:['instant-mini','print','instant','borderless','taped','matte','clipped'],wide:['film','instant-wide','print','slide','borderless','taped','matte','clipped']};
+  let frameSeed=2166136261;for(const ch of String(card.dataset.characterId||character.id||own))frameSeed=Math.imul(frameSeed^ch.charCodeAt(0),16777619);
+  // Shuffle each pool once and cycle through it, so adjacent photos do not all look alike.
+  for(const pool of Object.values(framePools))for(let j=pool.length-1;j>0;j--){frameSeed=(Math.imul(frameSeed,1664525)+1013904223)>>>0;const k=frameSeed%(j+1);[pool[j],pool[k]]=[pool[k],pool[j]]}
   function assignPhotoFrame(node,key,person){
-   let h=2166136261;for(const ch of String(card.dataset.characterId||character.id||own)+'|frame|'+key)h=Math.imul(h^ch.charCodeAt(0),16777619);
-   const portrait=['instant','instant-mini','print','borderless','matte','taped','clipped'];
-   const wide=['instant-wide','print','borderless','matte','film','slide','taped','clipped'];
-   const pool=person?portrait:wide;
+   const img=node.querySelector('.case-photo img');if(!img)return;
+   const slot=frameSlots[person?'portrait':'wide']++;
    const choose=()=>{
-    const img=node.querySelector('.case-photo img');
-    let ratio=person?.8:1.6;
-    if(img?.naturalWidth&&img.naturalHeight)ratio=img.naturalWidth/img.naturalHeight;
-    const options=ratio<.95?portrait:ratio>1.25?wide:(person?portrait:wide);
-    node.dataset.photoFrame=options[(h>>>0)%options.length];
-    const bounded=Math.max(.65,Math.min(2.05,ratio));
-    node.style.setProperty('--photo-ratio',String(bounded));
+    const ratio=img.naturalWidth&&img.naturalHeight?img.naturalWidth/img.naturalHeight:(person?.8:1.6);
+    const options=framePools[ratio<.95?'portrait':ratio>1.25?'wide':person?'portrait':'wide'];
+    node.dataset.photoFrame=options[slot%options.length];
+    node.style.setProperty('--photo-ratio',String(Math.max(.65,Math.min(2.05,ratio))));
    };
-   choose();
-   const img=node.querySelector('.case-photo img');if(img&&!img.complete)img.addEventListener('load',()=>{choose();requestAnimationFrame(layout)},{once:true});
+   choose();if(!img.complete)img.addEventListener('load',()=>{choose();requestAnimationFrame(layout)},{once:true});
   }
   variation(origin,'self');assignPhotoFrame(origin,'self',true);
   for(const e of events){const key='report:'+String(e.r.id||e.r.url||e.r.name);variation(e.card,key);assignPhotoFrame(e.card,key,false)}
