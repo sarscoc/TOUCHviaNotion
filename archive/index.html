@@ -1083,16 +1083,10 @@ function attachProfileIndex(host,card,record,reportData,character){
 
   for(const r of chronological){const item=paperCard(stage,r.name,r.url,r.images?.[0],false,r.date||'',r);item.classList.add('case-main');const clip=el('span',null,item,'case-clip');window.archiveMaterial?.(clip,'paperclip_'+String(events.length%7+1).padStart(2,'0'),null);clip.classList.add('real-case-clip');const event={r,card:item};events.push(event);for(const p of r.participants||[])if(/INVESTIGATOR|RELATED/.test(p.role))addPerson(p,event)}
   for(const p of reportData?.relatedPeople||[])addPerson(p,null);
-  // Thread only the explicitly registered first session; keep every report and portrait.
-  const normalizeTitle=v=>String(v||'').normalize('NFKC').replace(/^[【「『\[]/,'').split(/[】」』\]]/)[0].replace(/\s+/g,'').toLowerCase();
-  const normalizeId=v=>String(v||'').replace(/-/g,'').toLowerCase();
-  const first=card._firstSessions||[];
-  const firstEvents=new Set(events.filter(e=>first.some(n=>(normalizeId(n.id)!=='text'&&normalizeId(n.id)&&normalizeId(n.id)===normalizeId(e.r.id))||(normalizeTitle(n.name)&&normalizeTitle(n.name)===normalizeTitle(e.r.name)))));
-  for(const event of events)if(firstEvents.has(event))edges.push({a:origin,b:event.card});
+  // Red thread denotes explicit interpersonal relationships only; keep all reports and portraits.
   for(const p of persons.values()){
-   const label=String(p.relationship||'').trim(),initial=p.events.filter(e=>firstEvents.has(e));
-   if(label)edges.push({a:origin,b:p.card,label,relation:true,meetings:p.events.length,noThread:!initial.length});
-   else for(const event of initial)edges.push({a:event.card,b:p.card,shared:true});
+   const label=String(p.relationship||'').trim();
+   if(label)edges.push({a:origin,b:p.card,label,relation:true,meetings:p.events.length});
   }
   const ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg');svg.classList.add('case-threads');svg.setAttribute('aria-hidden','true');stage.prepend(svg);
   for(const edge of edges){if(!edge.noThread){edge.line=document.createElementNS(ns,'path');if(edge.shared)edge.line.classList.add('case-shared-thread');if(edge.relation)edge.line.style.strokeWidth=String(Math.min(5,1+Math.max(0,(edge.meetings||0)-1)*.85));svg.append(edge.line)}if(edge.label)edge.tag=el('div',edge.label,stage,'case-edge-label case-network-label')}
