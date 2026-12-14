@@ -1543,6 +1543,13 @@ a.news-ticker-item:focus-visible{
 </style>
 <script>
 if(new URLSearchParams(location.search).has('archiveCharacter'))document.documentElement.classList.add('archive-touch');
+function updateArchivePhoneUI(){
+ if(!document.documentElement.classList.contains('archive-touch'))return;
+ let phone=false;try{const host=window.parent;phone=host.matchMedia('(max-width:950px) and (pointer:coarse)').matches||host.matchMedia('(max-width:950px) and (hover:none)').matches}catch{}
+ document.documentElement.classList.toggle('archive-phone',phone);
+}
+updateArchivePhoneUI();
+
 </script>
 <style>
 .archive-touch body{background:#101010}
@@ -1590,6 +1597,12 @@ if(new URLSearchParams(location.search).has('archiveCharacter'))document.documen
 .archive-touch #archiveCctvGrain{display:block;position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1;opacity:.085;mix-blend-mode:soft-light;image-rendering:pixelated}
 .archive-touch #game #character{z-index:2}
 @media(prefers-reduced-motion:reduce){.archive-touch #archiveCctvGrain{opacity:.055}}
+</style>
+
+<style>
+.archive-touch.archive-phone #game #message{width:min(850px,calc(var(--mobile-content-width) - 52px))!important;max-width:calc(var(--mobile-content-width) - 52px)!important;padding:18px 24px!important;line-height:1.4!important;font-size:max(var(--talk-min),28px)!important;border-left-width:6px!important}
+.archive-touch.archive-phone #game #choiceBox{width:790px!important;max-width:calc(100% - 72px)!important;gap:10px!important}
+.archive-touch.archive-phone #game #choiceBox .choice-btn{font-size:max(28px,var(--talk-min))!important;padding:12px 18px!important;min-height:0!important;line-height:1.35!important}
 </style>
 </head>
 <body>
@@ -1666,8 +1679,10 @@ let panorama=0;
 function resizeGame() {
     const container = document.getElementById("game-container");
     if(document.documentElement.classList.contains('archive-touch')){
-        const px=1080/Math.max(1,Math.min(innerHeight,innerWidth*1.35));
-        document.documentElement.style.setProperty('--talk-min',18*px+'px');
+        updateArchivePhoneUI();
+        const phone=document.documentElement.classList.contains('archive-phone');
+        const px=1080/Math.max(1,Math.min(innerHeight,innerWidth*(phone?9/16:1.35)));
+        document.documentElement.style.setProperty('--talk-min',(phone?14:18)*px+'px');
         document.documentElement.style.setProperty('--ui-min',12*px+'px');
     }
     if(archivePlayer){container.style.translate='';panorama=0}
@@ -3092,7 +3107,7 @@ function applyMessageTextStyle(talk, layout) {
         fontSize = defaultSize;
     }
     messageText.style.fontSize = document.documentElement.classList.contains('archive-touch')
-        ? 'max(var(--talk-min), '+fontSize+'px)' : fontSize + "px";
+        ? 'max(var(--talk-min), '+(document.documentElement.classList.contains('archive-phone')?fontSize*.85:fontSize)+'px)' : fontSize + "px";
 
     const animation = String(style.animation || "");
     const allowed = ["tremble","shake","sway","float","pulse","bounce","blink","glitch"];
@@ -3167,7 +3182,7 @@ function positionChoiceBox() {
     const visibleHeight = bottomBound - topBound;
 
     const targetWidth = Math.min(
-        layout.active ? 988 : 936,
+        document.documentElement.classList.contains('archive-phone') ? 790 : layout.active ? 988 : 936,
         Math.max(280, visibleWidth - 80)
     );
 
