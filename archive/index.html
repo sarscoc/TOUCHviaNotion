@@ -481,7 +481,7 @@ header #soundSwitch{background:transparent;color:#ccc;border:1px solid #555;font
 #expandedDesk .case-network{position:relative;min-height:0}
 #expandedDesk .case-notebook-titles{width:26%;z-index:0;padding:0 7px 0 1px;font-size:clamp(8px,1.8cqw,11px);line-height:24px}
 #expandedDesk .case-notebook-title{min-height:24px;line-height:24px;overflow-wrap:anywhere}
-#expandedDesk .report-sliding-paper .case-network .case-stage{margin-left:26%;width:74%;max-width:74%}
+#expandedDesk .report-sliding-paper .case-network .case-stage{margin-left:0;width:100%;max-width:100%}
 
 /* Let the left-hand index continue underneath the collage without wrapping. */
 #expandedDesk .case-notebook-titles{width:26%;overflow:visible;z-index:0;pointer-events:none}
@@ -499,6 +499,9 @@ header #soundSwitch{background:transparent;color:#ccc;border:1px solid #555;font
 #expandedDesk .case-network .case-person:has(.case-placeholder) .case-name{display:block;position:static;transform:none;width:100%;max-width:none;min-width:0;padding:0;margin:0;background:transparent;box-shadow:none;border:0;white-space:normal;overflow-wrap:anywhere;text-align:center;line-height:1.3;color:#37332b;font-weight:500}
 #expandedDesk .case-network .case-person:has(.case-placeholder) .case-name a{display:block;color:inherit;text-decoration:none}
 #expandedDesk .case-network .case-person:has(.case-placeholder) .case-name a:hover{text-decoration:underline}
+/* The left-hand session index is background writing, not a reserved layout column. */
+#expandedDesk .case-notebook-titles{z-index:0;pointer-events:none}
+#expandedDesk .report-sliding-paper .case-network .case-stage{margin-left:0;width:100%;max-width:100%;z-index:1}
 </style>
 <script>
 (()=>{function fitBase(){if(!matchMedia('(hover:hover) and (pointer:fine)').matches)return;const z=outerWidth>0&&innerWidth>0?outerWidth/innerWidth:1;const w=Math.max(220,Math.min((innerHeight*z-32)*220/310,innerWidth*z-210));document.documentElement.style.setProperty('--archive-base-width',w+'px')}fitBase();window.addEventListener('resize',fitBase)})();
