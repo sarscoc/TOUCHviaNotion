@@ -585,6 +585,19 @@ html,body,body *{-webkit-tap-highlight-color:transparent!important}
 #expandedDesk .case-news-clipping .case-news-meta,#expandedDesk .case-news-roster{font:clamp(7px,1.55cqw,10px)/1.4 "Yu Mincho",Georgia,serif;margin-top:3px;overflow-wrap:anywhere;color:#514b40}
 #expandedDesk .case-news-meta b,#expandedDesk .case-news-roster b{font:700 .9em/1.2 Georgia,serif;letter-spacing:.025em;color:#34332e}
 #expandedDesk .case-news-pair{padding-left:3px;line-height:1.4;overflow-wrap:anywhere}
+
+/* Dense newspaper typesetting: compact inline metadata and continuous cast list. */
+#expandedDesk .case-news-clipping{padding:5px 5px 8px;line-height:1.12}
+#expandedDesk .case-news-masthead{font-size:clamp(9px,2.1cqw,13px);padding-bottom:2px;border-bottom-width:3px}
+#expandedDesk .case-news-kicker{font-size:6.5px;padding:1px 0;letter-spacing:.08em}
+#expandedDesk .case-news-clipping .case-notebook-title{padding:2px 0;line-height:1.12;font-size:clamp(7px,1.5cqw,9px)}
+#expandedDesk .case-news-date{display:inline;font-size:.87em;margin:0 4px 0 0;letter-spacing:0}
+#expandedDesk .case-news-name{display:inline;font-size:1.18em;line-height:1.12}
+#expandedDesk .case-news-clipping .case-news-meta,#expandedDesk .case-news-clipping .case-news-roster{display:inline;font-size:inherit;line-height:1.12;margin:0 3px 0 0}
+#expandedDesk .case-news-clipping .case-news-meta b,#expandedDesk .case-news-clipping .case-news-roster b{font-size:.87em;letter-spacing:0}
+#expandedDesk .case-news-clipping .case-news-pair{display:inline;padding:0;line-height:inherit}
+#expandedDesk .case-news-pair:not(:last-child)::after{content:' / ';color:#8b8170}
+#expandedDesk .case-news-clipping .case-news-details{line-height:1.14;margin-top:1px;text-align:left;overflow-wrap:anywhere}
 </style>
 <script>
 (()=>{function fitBase(){if(!matchMedia('(hover:hover) and (pointer:fine)').matches)return;const z=outerWidth>0&&innerWidth>0?outerWidth/innerWidth:1;const w=Math.max(220,Math.min((innerHeight*z-32)*220/310,innerWidth*z-210));document.documentElement.style.setProperty('--archive-base-width',w+'px')}fitBase();window.addEventListener('resize',fitBase)})();
@@ -1106,7 +1119,8 @@ function attachProfileIndex(host,card,record,reportData,character){
    const report=String(props.report||'');
    const participants=r.participants||[];
    const unique=arr=>[...new Set(arr.map(v=>String(v||'').trim()).filter(Boolean))];
-   const addMeta=(label,value)=>{if(!value)return;const line=el('div',null,row,'case-news-meta');el('b',label+' ',line);el('span',value,line)};
+   const details=el('div',null,row,'case-news-details');
+   const addMeta=(label,value)=>{if(!value)return;const line=el('span',null,details,'case-news-meta');el('b',label+' ',line);el('span',value,line)};
    const author=report.match(/(?:^|\n)\s*作者(?:様)?\s*[:：]\s*([^\n]+)/)?.[1]?.trim();
    const kp=unique(participants.filter(p=>p.role==='KEEPER').map(p=>p.name));
    const kpText=report.match(/(?:^|\n)\s*(?:KP|ᴋᴘ)\s*[┈─:：]+\s*([^\n]+)/i)?.[1]?.trim();
@@ -1116,7 +1130,7 @@ function attachProfileIndex(host,card,record,reportData,character){
    addMeta('AUTHOR',author);
    addMeta('KP',kpText||kp.join(' / '));
    addMeta('HO',String(props.HO||'').trim());
-   if(pairs.length){const roster=el('div',null,row,'case-news-roster');el('b','PL / PC',roster);for(const pair of pairs)el('div',pair,roster,'case-news-pair')}
+   if(pairs.length){const roster=el('span',null,details,'case-news-roster');el('b','PL / PC ',roster);for(const pair of pairs)el('span',pair,roster,'case-news-pair')}
    else{addMeta('PC',pc.join(' / '));addMeta('PL',pl.join(' / '))}
   }
   for(const r of chronological)addClippingEntry(r);
