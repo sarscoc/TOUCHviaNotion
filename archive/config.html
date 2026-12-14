@@ -59,11 +59,12 @@ $('save').onclick=async()=>{
  sha=result.content.sha;baseline=snapshot;$('status').textContent=snapshot===JSON.stringify(layouts)?'保存完了（公開反映まで少し待ってください）':'保存中に加えた変更は未保存です'
  }catch(e){$('status').textContent=e.message}finally{busy(false)}
 };
+function loadMaterials(){return new Promise((resolve,reject)=>{const s=document.createElement('script');s.src='case-materials.js?v=1';s.onload=()=>resolve();s.onerror=()=>reject(Error('素材の読み込みに失敗しました'));document.head.append(s)})}
 async function loadRenderer(){
  let scriptURL='front.js?v=materials2';
- await new Promise((resolve,reject)=>{const s=document.createElement('script');s.src='case-materials.js?v=1';s.onload=resolve;s.onerror=()=>reject(Error('素材の読み込みに失敗しました'));document.head.append(s)});
+ 
  try{
-  const response=await fetch('index.html',{cache:'no-store'});if(!response.ok)throw Error(response.status);
+  const response=await fetch('index.html',{cache:'no-store',signal:AbortSignal.timeout(5000)});if(!response.ok)throw Error(response.status);
   const doc=new DOMParser().parseFromString(await response.text(),'text/html');
   for(const file of ['front.css','entries.css']){
    const source=[...doc.querySelectorAll('link[rel=stylesheet]')].find(e=>e.getAttribute('href')?.split('?')[0]===file);
@@ -74,5 +75,21 @@ async function loadRenderer(){
  }catch(e){console.warn('Using fallback archive renderer',e)}
  await new Promise((resolve,reject)=>{const script=document.createElement('script');script.src=scriptURL;script.onload=resolve;script.onerror=()=>reject(Error('プレビュー描画の読み込みに失敗しました'));document.head.append(script)})
 }
-(async()=>{try{await loadRenderer();[data,layouts,intros,reports]=await Promise.all([get('cs-data.json'),get('layout.json'),get('intro-data.json').catch(()=>({})),get('report-data.json').catch(()=>({}))]);baseline=JSON.stringify(layouts);$('connect').disabled=false;if(storedToken())$('connect').click();const paths=await get('../characters/index.json');for(const p of paths){try{const u=new URL('../characters/'+p,location.href),c=await get(u);c.imageUrl=c.image?new URL(c.image,u).href:null;const icon=c.menu?.icon;if(icon?.image)try{const im=new Image();im.src=new URL(icon.image,u).href;await im.decode();const q=icon.crop;if(q?.size){const cv=document.createElement('canvas');cv.width=cv.height=512;const x=im.naturalWidth/(q.sourceWidth||im.naturalWidth),y=im.naturalHeight/(q.sourceHeight||im.naturalHeight);cv.getContext('2d').drawImage(im,q.x*x,q.y*y,q.size*x,q.size*y,0,0,512,512);c.csIconUrl=cv.toDataURL()}else c.csIconUrl=im.src}catch{c.csIconUrl=null}chars.push(c);$('character').add(new Option(c.name,c.id))}catch{}}if(!chars.length)throw Error('キャラクターを読み込めませんでした');render();$('status').textContent='';}catch(e){$('status').textContent='初期化エラー: '+e.message}})();
+(async()=>{
+ const status=$('status');let materialError=false,materialsReady=false,initialized=false;
+ const updateStatus=()=>{if(initialized)status.textContent=materialError?'素材を読み込めませんでした。基本の配置は編集できます。':materialsReady?'':'素材を読み込み中…（基本の配置は編集できます）'};
+ const materials=loadMaterials().then(()=>{materialsReady=true;if(initialized){if(!drag)render();updateStatus()}}).catch(()=>{materialError=true;updateStatus()});
+ try{
+  status.textContent='キャラクターと設定を読み込み中…';
+  const [_,loaded,paths]=await Promise.all([loadRenderer(),Promise.all([get('cs-data.json'),get('layout.json'),get('intro-data.json').catch(()=>({})),get('report-data.json').catch(()=>({}))]),get('../characters/index.json')]);
+  [data,layouts,intros,reports]=loaded;baseline=JSON.stringify(layouts);
+  const results=await Promise.allSettled(paths.map(async p=>{const u=new URL('../characters/'+p,location.href),c=await get(u);c.imageUrl=c.image?new URL(c.image,u).href:null;c.configSource=u.href;return c}));
+  chars=results.filter(r=>r.status==='fulfilled').map(r=>r.value);
+  if(!chars.length)throw Error('キャラクターを読み込めませんでした');
+  for(const c of chars)$('character').add(new Option(c.name,c.id));
+  render();initialized=true;updateStatus();
+  $('connect').disabled=false;if(storedToken())$('connect').click();
+  for(const c of chars){const icon=c.menu?.icon;if(!icon?.image)continue;(async()=>{try{const im=new Image();im.src=new URL(icon.image,c.configSource).href;await im.decode();const q=icon.crop;if(q?.size){const cv=document.createElement('canvas');cv.width=cv.height=512;const x=im.naturalWidth/(q.sourceWidth||im.naturalWidth),y=im.naturalHeight/(q.sourceHeight||im.naturalHeight);cv.getContext('2d').drawImage(im,q.x*x,q.y*y,q.size*x,q.size*y,0,0,512,512);c.csIconUrl=cv.toDataURL()}else c.csIconUrl=im.src;if(current()===c&&!drag)render()}catch{c.csIconUrl=null}})()}
+ }catch(e){status.textContent='初期化エラー: '+e.message+'（ページを再読み込みしてください）'}
+})();
 </script></html>
