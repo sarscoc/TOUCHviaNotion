@@ -722,9 +722,10 @@ html,body{margin:0!important;padding:0!important;width:100%;height:100%;backgrou
 #expandedDesk{padding-left:9%!important;padding-right:9%!important}
 #expandedDesk .profile-body{width:122%!important;margin-left:-11%!important;padding:0 9%!important;box-sizing:border-box;overflow-x:hidden!important}
 #expandedDesk [data-report-edit-key]{touch-action:none;cursor:move}
-</style><div id="expandedDesk" class="report-open"><div id="reportBody" class="profile-body case-board-body"></div></div><script src="case-materials.js?v=1"></script><script src="front.js?v=reportConfig1"></script><script src="report-board.js?v=2"></script><script>
+</style><div id="expandedDesk" class="report-open"><div id="reportBody" class="profile-body case-board-body"></div></div><script src="case-materials.js?v=1"></script><script src="front.js?v=reportConfig1"></script><script src="report-board.js?v=threadEdit3"></script><script>
 let activeKey='',payload=null;const body=document.getElementById('reportBody');
 window.renderReportPreview=(p)=>{payload=p;const y=body.scrollTop;for(const b of body.querySelectorAll('.case-board'))b._threadCleanup?.();body.replaceChildren();const card=document.createElement('div');card.dataset.characterId=String(p.character.id);card._scenarioTitles=p.data.scenarios||[];card.append(archiveFront(p.character,p.data,p.layout));archiveRenderReportBoard({body,card,reportData:p.reportData,character:p.character,settings:p.layout.reportSettings||{}});body.scrollTop=y;window.selectReportPreview(activeKey);return [...body.querySelectorAll('[data-report-edit-key]')].map(n=>({key:n.dataset.reportEditKey,label:n.dataset.reportEditKey.startsWith('news:')?'新聞 '+(Number(n.dataset.reportEditKey.split(':')[1])+1):n.title||n.getAttribute('aria-label')||n.dataset.reportEditKey}));};
+window.getReportThreads=()=>body.querySelector('.case-board')?._reportThreads||[];
 window.selectReportPreview=k=>{activeKey=k;for(const n of body.querySelectorAll('[data-report-edit-key]'))n.classList.toggle('report-edit-selected',n.dataset.reportEditKey===k)};
 body.addEventListener('click',e=>{const n=e.target.closest('[data-report-edit-key]');if(!n)return;e.preventDefault();e.stopPropagation();parent.selectReportConfigItem?.(n.dataset.reportEditKey)},true);
 let dragItem=null;

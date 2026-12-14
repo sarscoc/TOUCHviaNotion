@@ -104,10 +104,14 @@ window.archiveRenderReportBoard=function({body,card,reportData,character,openArc
    const pin=el('span',null,node,'case-thread-pin');pin.setAttribute('aria-hidden','true');
    const defaultX=38+decorRand()*38,v=itemSettings(keyFor(node));pin.style.left=num(v.pinX,defaultX)+'%';pin.style.top=num(v.pinY,0)+'%';pin.style.width=pin.style.height=num(v.pinSize,7)+'px';if(v.pinColor&&/^#[0-9a-f]{6}$/i.test(v.pinColor))pin.style.background=v.pinColor;pin.style.visibility=v.pinHidden?'hidden':'';pins.set(node,pin);
   }
-  function addDecor(a,b){
+  const stablePair=(a,b)=>JSON.stringify([keyFor(a),keyFor(b)].sort());
+  const removed=new Set(globalSettings.removedThreads||[]);
+  const threadInfo=[];
+  const registerThread=(path,a,b,kind)=>{const id=stablePair(a,b);path.dataset.threadId=id;threadInfo.push({id,kind,label:(a.title||keyFor(a))+' ↔ '+(b.title||keyFor(b)),hidden:removed.has(id)});path.dataset.threadRemoved=removed.has(id)?'1':'0';};
+  function addDecor(a,b,kind='auto'){
    if(a===b||used.has(pairKey(a,b)))return false;
    used.add(pairKey(a,b));ensurePin(a);ensurePin(b);
-   const path=document.createElementNS(ns,'path');path.classList.add('case-decor-thread');svg.append(path);decorativePaths.push({path,a,b});return true;
+   const path=document.createElementNS(ns,'path');path.classList.add('case-decor-thread');svg.append(path);registerThread(path,a,b,kind);decorativePaths.push({path,a,b});return true;
   }
   const candidates=[];
   for(let j=0;j<threadNodes.length;j++)for(let k=j+1;k<threadNodes.length;k++){
@@ -117,9 +121,9 @@ window.archiveRenderReportBoard=function({body,card,reportData,character,openArc
   const target=Math.min(candidates.length,Math.max(0,Math.min(40,num(globalSettings.threadCount,Math.max(2,Math.min(8,Math.round(threadNodes.length*.7)+1))))));
   // A sparse, irregular network. Cycles may appear naturally, but are not imposed.
   for(const pair of candidates){if(decorativePaths.length>=target)break;addDecor(pair.a,pair.b)}
-  const byKey=new Map(threadNodes.map(n=>[keyFor(n),n]));for(const pair of globalSettings.connections||[]){const aa=byKey.get(pair[0]),bb=byKey.get(pair[1]);if(aa&&bb)addDecor(aa,bb)}
+  const byKey=new Map(threadNodes.map(n=>[keyFor(n),n]));for(const pair of globalSettings.connections||[]){const aa=byKey.get(pair[0]),bb=byKey.get(pair[1]);if(aa&&bb)addDecor(aa,bb,'manual')}
   for(const edge of edges){ensurePin(edge.a);ensurePin(edge.b)}
-  for(const edge of edges){if(!edge.noThread){edge.line=document.createElementNS(ns,'path');if(edge.shared)edge.line.classList.add('case-shared-thread');if(edge.relation)edge.line.style.strokeWidth=String(Math.min(5,1+Math.max(0,(edge.meetings||0)-1)*.85));svg.append(edge.line)}if(edge.label)edge.tag=el('div',edge.label,stage,'case-edge-label case-network-label')}
+  for(const edge of edges){if(!edge.noThread){edge.line=document.createElementNS(ns,'path');if(edge.shared)edge.line.classList.add('case-shared-thread');if(edge.relation)edge.line.style.strokeWidth=String(Math.min(5,1+Math.max(0,(edge.meetings||0)-1)*.85));svg.append(edge.line);registerThread(edge.line,edge.a,edge.b,'relation')}if(edge.label)edge.tag=el('div',edge.label,stage,'case-edge-label case-network-label')}
   // Stable variation per character and individual photo, across reloads and resizing.
   const jitter=new Map();
   function variation(node,key){
@@ -340,7 +344,7 @@ window.archiveRenderReportBoard=function({body,card,reportData,character,openArc
     line.setAttribute('d','M '+a.x+' '+a.y+' L '+b.x+' '+b.y);
     const decorative=line.classList.contains('case-decor-thread'),dx=b.x-a.x,dy=b.y-a.y,len=Math.hypot(dx,dy);
     if(!line._material){const rect=document.createElementNS(ns,'rect');rect.setAttribute('fill','url(#'+threadPatternId+')');rect.setAttribute('stroke','none');line.before(rect);line._material=rect;line.style.strokeOpacity='0'}
-    const material=line._material,thickness=(decorative?1.5:Math.max(2,parseFloat(line.style.strokeWidth)||2))*num(globalSettings.threadWidth,100)/100;if(globalSettings.threadColor&&/^#[0-9a-f]{6}$/i.test(globalSettings.threadColor))material.setAttribute('fill',globalSettings.threadColor);
+    const material=line._material;material.style.display=line.dataset.threadRemoved==='1'?'none':'';material.dataset.threadId=line.dataset.threadId||'';const thickness=(decorative?1.5:Math.max(2,parseFloat(line.style.strokeWidth)||2))*num(globalSettings.threadWidth,100)/100;if(globalSettings.threadColor&&/^#[0-9a-f]{6}$/i.test(globalSettings.threadColor))material.setAttribute('fill',globalSettings.threadColor);
     material.setAttribute('x','0');material.setAttribute('y',String(-thickness/2));material.setAttribute('width',String(len));material.setAttribute('height',String(thickness));
     material.setAttribute('transform','translate('+a.x+' '+a.y+') rotate('+(Math.atan2(dy,dx)*180/Math.PI)+')');material.setAttribute('opacity',String((decorative?.70:.95)*num(globalSettings.threadOpacity,100)/100));
    };
@@ -351,5 +355,5 @@ window.archiveRenderReportBoard=function({body,card,reportData,character,openArc
     if(edge.tag){edge.tag.style.left=((a.x+b.x)/2)+'px';edge.tag.style.top=((a.y+b.y)/2)+'px'}
    }
   }
-  board._reportLayout=layout;const ro=new ResizeObserver(layout);ro.observe(stage);board._threadCleanup=()=>ro.disconnect();requestAnimationFrame(layout);return board;
+  board._reportThreads=threadInfo;board._reportLayout=layout;const ro=new ResizeObserver(layout);ro.observe(stage);board._threadCleanup=()=>ro.disconnect();requestAnimationFrame(layout);return board;
  };
