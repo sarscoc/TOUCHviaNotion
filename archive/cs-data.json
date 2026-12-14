@@ -764,6 +764,12 @@
       "area": "アメリカ",
       "color": "#745399"
     },
+    "firstSessions": [
+      {
+        "id": "text",
+        "name": "【Zodiac School】〈HO亥〉"
+      }
+    ],
     "intro": "",
     "sourceUrl": "https://charasheet.vampire-blood.net/4054736"
   },
@@ -1485,6 +1491,12 @@
       "area": "",
       "color": "#e6b422"
     },
+    "firstSessions": [
+      {
+        "id": "text",
+        "name": "【あトの祀リ】〈HO2 神子〉"
+      }
+    ],
     "intro": "",
     "sourceUrl": "https://charasheet.vampire-blood.net/4373977"
   },
@@ -2374,6 +2386,12 @@
       "attr": "福の文字、おかめ",
       "color": "#e95464"
     },
+    "firstSessions": [
+      {
+        "id": "text",
+        "name": "【傀逅】"
+      }
+    ],
     "intro": "世界に幸せを分けまくる男。\n夜職の母の弟である叔父に、借金の帳消し代わりに預けられた。\nおかげで母は好条件の男性と結婚でき、叔父も借金に苦しまずに済み、自分も叔父と住めたので、幸せいっぱい。",
     "sourceUrl": "https://charasheet.vampire-blood.net/5488994"
   },
@@ -3063,6 +3081,12 @@
       "area": "",
       "color": "#db7093"
     },
+    "firstSessions": [
+      {
+        "id": "text",
+        "name": "【膿み堕とし】"
+      }
+    ],
     "intro": "",
     "sourceUrl": "https://charasheet.vampire-blood.net/5489741"
   }
