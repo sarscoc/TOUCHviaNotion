@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-14T05:26:53.271Z",
+  "generatedAt": "2026-12-15T11:51:10.575Z",
   "timeZone": "Asia/Tokyo",
-  "date": "2026-12-14",
+  "date": "2026-12-15",
   "items": [
     {
       "text": "SARS LAND",
@@ -29,9 +29,11 @@
       "separatorBefore": "✦"
     },
     {
-      "text": "今日が記念日の卓報告はありません",
-      "url": "",
-      "separatorBefore": "✧"
+      "text": "2020/12/15 - 12/23 冥界訪問譚 #sars #草がゆ #kuliyon #えるしょ #三夜澤泳 #勘解由小路 輔 #化野 石榴 #碓氷 瑠璃 #逢参 渉三",
+      "url": "https://sarsland.notion.site/3db20ee51d9c4a68bc1a3fed24cf01e2",
+      "separatorBefore": "✧",
+      "month": 12,
+      "day": 15
     }
   ],
   "anniversaryCalendar": [
