@@ -92,8 +92,7 @@ window.archiveRenderReportBoard=function({body,card,reportData,character,openArc
   pattern.setAttribute('id',threadPatternId);pattern.setAttribute('patternUnits','userSpaceOnUse');pattern.setAttribute('width','30');pattern.setAttribute('height','2');
   threadImage.setAttribute('href','data:image/webp;base64,UklGRkQBAABXRUJQVlA4WAoAAAAQAAAAYwAABQAAQUxQSEUAAAARP0CogRnV4ealgRJERGjwuGAUSVIkLDAOKAtjoXHA4IC1sP7jvt8R/c/0ABsrgOUzrAywguM+/5QkVanF3ohlWveoOgIAVlA4INgAAADwBQCdASpkAAYAPulorVCpJaQipIwBIB0JR80WrBKvpVAV7M0smjndXqTrbU1LT6UUU6ptQPFGIAD+H9+bLJ8llMxlqrBNvrs7BzEH/ye0dhvMEdhmr+VXyZB+E6q1KfHJPDpp5TB0VOlwH/z7gVfHri6prMgaH6peUUqTvV6wQ8kYKryvaP1Y45M0fBIRfILmigXBEx6xcL98h2PBXLF1Bz64Ru+VDcqklMEAzrEUvPttER26THoicWgdbyMbwYFlqfT10PRCFA5wnle1uKhdK3Ea2DD+AAA=');threadImage.setAttribute('width','30');threadImage.setAttribute('height','2');threadImage.setAttribute('preserveAspectRatio','none');pattern.append(threadImage);defs.append(pattern);svg.prepend(defs);
   // Connect actual paper pins; no floating endpoints or pre-drawn polygons.
-  let decorSeed=2166136261;for(const ch of String(card.dataset.characterId||character.id||own))decorSeed=Math.imul(decorSeed^ch.charCodeAt(0),16777619);
-  const decorRand=()=>{decorSeed=(Math.imul(decorSeed,1664525)+1013904223)>>>0;return decorSeed/4294967296};
+  const pinLimit=n=>Math.max(0,Math.min(40,Math.round(n)));
   const threadNodes=[origin,...events.map(e=>e.card),...Array.from(persons.values(),p=>p.card)];
   origin.dataset.reportEditKey='self';for(const e of events)e.card.dataset.reportEditKey='report:'+String(e.r.id||e.r.url||e.r.name);for(const [k,p] of persons)p.card.dataset.reportEditKey='person:'+k;
   const pins=new Map(),decorativePaths=[],used=new Set();
@@ -101,29 +100,40 @@ window.archiveRenderReportBoard=function({body,card,reportData,character,openArc
   for(const e of edges)used.add(pairKey(e.a,e.b));
   function ensurePin(node){
    if(pins.has(node))return;
-   const pin=el('span',null,node,'case-thread-pin');pin.setAttribute('aria-hidden','true');
-   const defaultX=38+decorRand()*38,v=itemSettings(keyFor(node));pin.style.left=num(v.pinX,defaultX)+'%';pin.style.top=num(v.pinY,0)+'%';pin.style.width=pin.style.height=num(v.pinSize,7)+'px';if(v.pinColor&&/^#[0-9a-f]{6}$/i.test(v.pinColor))pin.style.background=v.pinColor;pin.style.visibility=v.pinHidden?'hidden':'';pins.set(node,pin);
+   const pin=el('span',null,node,'case-thread-pin');pin.dataset.reportPin=keyFor(node);pin.dataset.autoPlaced=modified(node)&&!itemSettings(keyFor(node)).pinAutoPlaced?'0':'1';pin.setAttribute('aria-hidden','true');
+   const defaultX=38+pinRank(node)*38,v=itemSettings(keyFor(node));pin.style.left=num(v.pinX,defaultX)+'%';pin.style.top=num(v.pinY,0)+'%';pin.style.width=pin.style.height=num(v.pinSize,7)+'px';if(v.pinColor&&/^#[0-9a-f]{6}$/i.test(v.pinColor))pin.style.background=v.pinColor;pin.style.visibility=v.pinHidden?'hidden':'';pins.set(node,pin);
   }
+  function pinRank(node){let h=2166136261;for(const c of String(character.id)+'|'+keyFor(node))h=Math.imul(h^c.charCodeAt(0),16777619);return (h>>>0)/4294967296}
   const stablePair=(a,b)=>JSON.stringify([keyFor(a),keyFor(b)].sort());
   const removed=new Set(globalSettings.removedThreads||[]);
   const threadInfo=[];
-  const registerThread=(path,a,b,kind)=>{const id=stablePair(a,b);path.dataset.threadId=id;threadInfo.push({id,kind,label:(a.title||keyFor(a))+' ↔ '+(b.title||keyFor(b)),hidden:removed.has(id)});path.dataset.threadRemoved=removed.has(id)?'1':'0';};
+  const registerThread=(path,a,b,kind)=>{const id=stablePair(a,b);path.dataset.threadId=id;threadInfo.push({id,kind,a:keyFor(a),b:keyFor(b),label:(a.title||keyFor(a))+' ↔ '+(b.title||keyFor(b)),hidden:removed.has(id)});path.dataset.threadRemoved=removed.has(id)?'1':'0';};
   function addDecor(a,b,kind='auto'){
    if(a===b||used.has(pairKey(a,b)))return false;
    used.add(pairKey(a,b));ensurePin(a);ensurePin(b);
    const path=document.createElementNS(ns,'path');path.classList.add('case-decor-thread');svg.append(path);registerThread(path,a,b,kind);decorativePaths.push({path,a,b});return true;
   }
+  // Explicit pins and manually joined pins take priority over the automatic fill.
+  const byKey=new Map(threadNodes.map(n=>[keyFor(n),n]));
+  const available=n=>{const v=itemSettings(keyFor(n));return v.pinEnabled!==false&&!v.pinHidden};
+  const modified=n=>{const v=itemSettings(keyFor(n));return v.pinEnabled===true||['pinX','pinY','pinSize','pinColor'].some(k=>v[k]!=null)};
+  for(const n of threadNodes)if(available(n)&&modified(n))ensurePin(n);
+  const manual=(globalSettings.connections||[]).map(([a,b])=>[byKey.get(a),byKey.get(b)]).filter(([a,b])=>a&&b&&a!==b&&available(a)&&available(b));
+  for(const [a,b] of manual){ensurePin(a);ensurePin(b)}
+  const autoCount=pinLimit(num(globalSettings.autoPinCount,3));
+  const autoNodes=threadNodes.filter(n=>available(n)&&!pins.has(n)).sort((a,b)=>pinRank(a)-pinRank(b));
+  for(const n of autoNodes.slice(0,Math.max(0,autoCount-[...pins.keys()].filter(n=>itemSettings(keyFor(n)).pinAutoPlaced).length)))ensurePin(n);
+  for(const [a,b] of manual){used.delete(pairKey(a,b));addDecor(a,b,'manual')}
   const candidates=[];
-  for(let j=0;j<threadNodes.length;j++)for(let k=j+1;k<threadNodes.length;k++){
-   const a=threadNodes[j],b=threadNodes[k];if(!used.has(pairKey(a,b)))candidates.push({a,b,rank:decorRand()});
+  const selected=threadNodes.filter(n=>pins.has(n));
+  for(let j=0;j<selected.length;j++)for(let k=j+1;k<selected.length;k++){
+   const a=selected[j],b=selected[k];if(!used.has(pairKey(a,b)))candidates.push({a,b,rank:pinRank(a)+pinRank(b)+Math.abs(pinRank(a)-pinRank(b))*.38});
   }
   candidates.sort((a,b)=>a.rank-b.rank);
-  const target=Math.min(candidates.length,Math.max(0,Math.min(40,num(globalSettings.threadCount,Math.max(2,Math.min(8,Math.round(threadNodes.length*.7)+1))))));
-  // A sparse, irregular network. Cycles may appear naturally, but are not imposed.
-  for(const pair of candidates){if(decorativePaths.length>=target)break;addDecor(pair.a,pair.b)}
-  const byKey=new Map(threadNodes.map(n=>[keyFor(n),n]));for(const pair of globalSettings.connections||[]){const aa=byKey.get(pair[0]),bb=byKey.get(pair[1]);if(aa&&bb)addDecor(aa,bb,'manual')}
-  for(const edge of edges){ensurePin(edge.a);ensurePin(edge.b)}
-  for(const edge of edges){if(!edge.noThread){edge.line=document.createElementNS(ns,'path');if(edge.shared)edge.line.classList.add('case-shared-thread');if(edge.relation)edge.line.style.strokeWidth=String(Math.min(5,1+Math.max(0,(edge.meetings||0)-1)*.85));svg.append(edge.line);registerThread(edge.line,edge.a,edge.b,'relation')}if(edge.label)edge.tag=el('div',edge.label,stage,'case-edge-label case-network-label')}
+  const target=pinLimit(num(globalSettings.threadCount,Math.max(2,Math.min(8,Math.round(selected.length*.7)+1))));
+  if(!globalSettings.autoThreadsHidden){let count=0;for(const {a,b} of candidates){if(count>=target)break;if(addDecor(a,b))count++}}
+  const manualKeys=new Set(manual.map(([a,b])=>pairKey(a,b)));
+  for(const edge of edges){if(!edge.noThread&&pins.has(edge.a)&&pins.has(edge.b)&&!manualKeys.has(pairKey(edge.a,edge.b))){edge.line=document.createElementNS(ns,'path');if(edge.shared)edge.line.classList.add('case-shared-thread');if(edge.relation)edge.line.style.strokeWidth=String(Math.min(5,1+Math.max(0,(edge.meetings||0)-1)*.85));svg.append(edge.line);registerThread(edge.line,edge.a,edge.b,'relation')}if(edge.label)edge.tag=el('div',edge.label,stage,'case-edge-label case-network-label')}
   // Stable variation per character and individual photo, across reloads and resizing.
   const jitter=new Map();
   function variation(node,key){
@@ -335,6 +345,7 @@ window.archiveRenderReportBoard=function({body,card,reportData,character,openArc
    placeNewspapers(w,height,positions);drawThreads(w,height,false);
   };
   function drawThreads(w,height,dense){
+   board._redrawReportThreads=()=>drawThreads(w,height,dense);
    svg.setAttribute('viewBox','0 0 '+w+' '+height);
    const matrix=svg.getScreenCTM();
    if(!matrix)return;
@@ -344,13 +355,13 @@ window.archiveRenderReportBoard=function({body,card,reportData,character,openArc
     line.setAttribute('d','M '+a.x+' '+a.y+' L '+b.x+' '+b.y);
     const decorative=line.classList.contains('case-decor-thread'),dx=b.x-a.x,dy=b.y-a.y,len=Math.hypot(dx,dy);
     if(!line._material){const rect=document.createElementNS(ns,'rect');rect.setAttribute('fill','url(#'+threadPatternId+')');rect.setAttribute('stroke','none');line.before(rect);line._material=rect;line.style.strokeOpacity='0'}
-    const material=line._material;material.style.display=line.dataset.threadRemoved==='1'?'none':'';material.dataset.threadId=line.dataset.threadId||'';const thickness=(decorative?1.5:Math.max(2,parseFloat(line.style.strokeWidth)||2))*num(globalSettings.threadWidth,100)/100;if(globalSettings.threadColor&&/^#[0-9a-f]{6}$/i.test(globalSettings.threadColor))material.setAttribute('fill',globalSettings.threadColor);
+    const material=line._material;material.style.display=line.dataset.threadRemoved==='1'?'none':'';material.dataset.threadId=line.dataset.threadId||'';const style=globalSettings.threadStyles?.[line.dataset.threadId]||{},color=style.color??globalSettings.threadColor;const thickness=(decorative?1.5:Math.max(2,parseFloat(line.style.strokeWidth)||2))*num(style.width??globalSettings.threadWidth,100)/100;material.setAttribute('fill',/^#[0-9a-f]{6}$/i.test(color||'')?color:'url(#'+threadPatternId+')');
     material.setAttribute('x','0');material.setAttribute('y',String(-thickness/2));material.setAttribute('width',String(len));material.setAttribute('height',String(thickness));
-    material.setAttribute('transform','translate('+a.x+' '+a.y+') rotate('+(Math.atan2(dy,dx)*180/Math.PI)+')');material.setAttribute('opacity',String((decorative?.70:.95)*num(globalSettings.threadOpacity,100)/100));
+    material.setAttribute('transform','translate('+a.x+' '+a.y+') rotate('+(Math.atan2(dy,dx)*180/Math.PI)+')');material.setAttribute('opacity',String((decorative?.70:.95)*num(style.opacity??globalSettings.threadOpacity,100)/100));
    };
    svg.style.visibility=globalSettings.hideThreads?'hidden':'';for(const {path,a,b} of decorativePaths)draw(path,pinPoint(a),pinPoint(b));
    for(const edge of edges){
-    const a=pinPoint(edge.a),b=pinPoint(edge.b);if(!a||!b)continue;
+    const center=n=>{const r=n.getBoundingClientRect();return new DOMPoint(r.left+r.width/2,r.top+r.height/2).matrixTransform(inverse)};const a=pinPoint(edge.a)||center(edge.a),b=pinPoint(edge.b)||center(edge.b);
     if(edge.line)draw(edge.line,a,b);
     if(edge.tag){edge.tag.style.left=((a.x+b.x)/2)+'px';edge.tag.style.top=((a.y+b.y)/2)+'px'}
    }
