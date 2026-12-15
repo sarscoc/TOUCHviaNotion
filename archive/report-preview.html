@@ -722,7 +722,9 @@ html,body{margin:0!important;padding:0!important;width:100%;height:100%;backgrou
 #expandedDesk{padding-left:9%!important;padding-right:9%!important}
 #expandedDesk .profile-body{width:122%!important;margin-left:-11%!important;padding:0 9%!important;box-sizing:border-box;overflow-x:hidden!important}
 #expandedDesk [data-report-edit-key]{touch-action:none;cursor:move}
-[data-report-pin]{pointer-events:auto!important;touch-action:none;cursor:grab;}
+#expandedDesk .case-thread-pin[data-report-pin]{pointer-events:auto!important;touch-action:none;cursor:grab;}
+#reportBody,#reportBody *{user-select:none;-webkit-user-select:none;}
+#expandedDesk .case-thread-pin[data-report-pin]::after{content:'';position:absolute;inset:-7px;border-radius:50%;}
 </style><div id="expandedDesk" class="report-open"><div id="reportBody" class="profile-body case-board-body"></div></div><script src="case-materials.js?v=1"></script><script src="front.js?v=reportConfig1"></script><script src="report-board.js?v=movePins1"></script><script>
 let activeKey='',payload=null;const body=document.getElementById('reportBody');
 window.renderReportPreview=(p)=>{payload=p;const y=body.scrollTop;for(const b of body.querySelectorAll('.case-board'))b._threadCleanup?.();body.replaceChildren();const card=document.createElement('div');card.dataset.characterId=String(p.character.id);card._scenarioTitles=p.data.scenarios||[];card.append(archiveFront(p.character,p.data,p.layout));archiveRenderReportBoard({body,card,reportData:p.reportData,character:p.character,settings:p.layout.reportSettings||{}});body.scrollTop=y;window.selectReportPreview(activeKey);return [...body.querySelectorAll('[data-report-edit-key]')].map(n=>({key:n.dataset.reportEditKey,label:n.dataset.reportEditKey.startsWith('news:')?'新聞 '+(Number(n.dataset.reportEditKey.split(':')[1])+1):n.title||n.getAttribute('aria-label')||n.dataset.reportEditKey}));};
@@ -731,13 +733,13 @@ window.selectReportPreview=k=>{activeKey=k;for(const n of body.querySelectorAll(
 body.addEventListener('click',e=>{const n=e.target.closest('[data-report-edit-key]');if(!n)return;e.preventDefault();e.stopPropagation();parent.selectReportConfigItem?.(n.dataset.reportEditKey)},true);
 let dragItem=null,pinDrag=null;
 body.addEventListener('pointerdown',e=>{
- const pin=e.target.closest('[data-report-pin]');if(!pin||e.button!==0)return;
+ if(e.button!==0)return;let pin=e.target.closest('[data-report-pin]');if(!pin){let nearest=11;for(const n of body.querySelectorAll('[data-report-pin]')){const r=n.getBoundingClientRect();if(!r.width||!r.height)continue;const dist=Math.hypot(e.clientX-r.left-r.width/2,e.clientY-r.top-r.height/2);if(dist<nearest){nearest=dist;pin=n}}}if(!pin)return;
  const x=parseFloat(pin.style.left),y=parseFloat(pin.style.top),r=pin.getBoundingClientRect();
  pin.style.left=(x+1)+'%';const rx=pin.getBoundingClientRect();pin.style.left=x+'%';
  pin.style.top=(y+1)+'%';const ry=pin.getBoundingClientRect();pin.style.top=y+'%';
  const ax=rx.left-r.left,ay=rx.top-r.top,bx=ry.left-r.left,by=ry.top-r.top,det=ax*by-ay*bx;if(Math.abs(det)<0.0001)return;
  const board=pin.closest('.case-board');pinDrag={pin,board,id:e.pointerId,x,y,cx:e.clientX,cy:e.clientY,ax,ay,bx,by,det,dx:x,dy:y};
- pin.setPointerCapture(e.pointerId);parent.selectReportConfigItem?.(pin.dataset.reportPin);e.preventDefault();e.stopImmediatePropagation();
+ try{pin.setPointerCapture(e.pointerId)}catch{}parent.selectReportConfigItem?.(pin.dataset.reportPin);e.preventDefault();e.stopImmediatePropagation();
 },true);
 body.addEventListener('pointermove',e=>{
  const d=pinDrag;if(!d||d.id!==e.pointerId)return;const x=e.clientX-d.cx,y=e.clientY-d.cy;
