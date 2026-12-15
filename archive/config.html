@@ -179,7 +179,8 @@ function renderPalette(){
  for(const v of d.firstSessions||[])linked('scenario:'+v.id,v.name,'masking_01',cg);
  const mbti=group('mbti','MBTI｜16タイプ',true);
  for(const [g,title] of [['NT','NT 分析家 · 楕円'],['NF','NF 外交官 · 円'],['SJ','SJ 番人 · 四角'],['SP','SP 探検家 · 三角']]){const h=document.createElement('div');h.className='group-label';h.textContent=title;mbti.append(h);const gr=grid(mbti);for(const a of list.filter(a=>a.category==='mbti'&&a.group===g))addAsset(a,gr)}
- for(const [k,title] of [['zodiac','12星座'],['memo','付箋・メモ'],['masking','マスキングテープ'],['blacktape','黒テープ'],['pin','ピン'],['paperclip','ゼムクリップ'],['binder','クリップ']]){const arr=list.filter(a=>a.category===k);if(!arr.length)continue;const gr=grid(group(k,title));for(const a of arr)addAsset(a,gr)}
+ for(const [k,title] of [['zodiac','12星座'],['memo','付箋・メモ'],['masking','マスキングテープ'],['blacktape','黒テープ'],['pin','ピン'],['paperclip','ゼムクリップ'],['binder','クリップ']]){const arr=list.filter(a=>a.category===k&&!a.pack);if(!arr.length)continue;const gr=grid(group(k,title));for(const a of arr)addAsset(a,gr)}
+ const odd=list.filter(a=>a.pack==='evidence oddities');if(odd.length){const g=grid(group('oddities','癖あり｜捜査資料の小物'));for(const a of odd)addAsset(a,g)}
  const rg=grid(group('report','レポート専用'));linked('report-tab','REPORTのタブ','memo_02',rg);linked('person-note','関係者名の付箋','memo_02',rg);
  selectPalette(armed);
 }
@@ -260,7 +261,7 @@ $('save').onclick=async()=>{
  sha=result.content.sha;baseline=snapshot;$('status').textContent=snapshot===JSON.stringify(layouts)?'保存完了（公開反映まで少し待ってください）':'保存中に加えた変更は未保存です'
  }catch(e){$('status').textContent=e.message}finally{busy(false)}
 };
-function loadMaterials(){return new Promise((resolve,reject)=>{const s=document.createElement('script');s.src='case-materials.js?v=1';s.onload=()=>resolve();s.onerror=()=>reject(Error('素材の読み込みに失敗しました'));document.head.append(s)})}
+function loadMaterials(){return new Promise((resolve,reject)=>{const s=document.createElement('script');s.src='case-materials.js?v=1';s.onload=()=>{const pack=document.createElement('script');pack.src='case-materials-oddities.js?v=1';pack.onload=resolve;pack.onerror=resolve;document.head.append(pack)};s.onerror=()=>reject(Error('素材の読み込みに失敗しました'));document.head.append(s)})}
 async function loadRenderer(){
  let scriptURL='front.js?v=reportConfig1';
  
