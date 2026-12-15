@@ -54,8 +54,8 @@
       "y": 63.92004040523929
     },
     "profile:color": {
-      "x": 67.0484188405797,
-      "y": 68.66210908821161,
+      "x": 71.0818044360645,
+      "y": 69.0395941777089,
       "w": 19,
       "h": 4.2,
       "material": "masking_02",
@@ -80,26 +80,28 @@
       "material": "mbti_isfj",
       "original": true,
       "rotation": -16.123033521556522,
-      "text": ""
+      "text": "",
+      "opacity": 92
     },
     "decoration:mxnbo8e7fkpj": {
-      "x": 56.6715231884058,
-      "y": 74.73387675808571,
+      "x": 59.79738451446768,
+      "y": 74.20540262147391,
       "w": 16.485507246376812,
       "h": 10.720822575267446,
       "material": "zodiac_aquarius",
       "original": true,
       "rotation": 0,
-      "text": ""
+      "text": "",
+      "opacity": 94
     },
     "scenario:text": {
-      "x": 37.22955217391305,
-      "y": 57.31746868297232,
+      "x": 46.20391956200274,
+      "y": 58.676487334352515,
       "w": 29,
       "h": 6,
       "material": "masking_01",
       "original": false,
-      "rotation": 11.635627195386405,
+      "rotation": 25.130658064408635,
       "color": "#913b3b",
       "textRotation": -5,
       "textScale": 75
