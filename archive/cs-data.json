@@ -752,6 +752,44 @@
       "Modern"
     ],
     "scenarios": [],
+    "publicTags": [
+      {
+        "name": "継続"
+      },
+      {
+        "name": "ISTJ"
+      },
+      {
+        "name": "獅子座"
+      },
+      {
+        "name": "アメリカ"
+      },
+      {
+        "name": "女"
+      },
+      {
+        "name": "お嬢様"
+      },
+      {
+        "name": "プテラノドン班"
+      },
+      {
+        "name": "ゾ学ろ組"
+      },
+      {
+        "name": "ギャル"
+      },
+      {
+        "name": "高校生"
+      },
+      {
+        "name": "超高校級の武器商人"
+      },
+      {
+        "name": "現代"
+      }
+    ],
     "frontProfile": {
       "status": "継続",
       "era": "現代",
@@ -1477,6 +1515,35 @@
         "id": "f1a212f2-cc57-45d1-a299-510527ff809d",
         "name": "蒼、纏う",
         "url": "https://sarsland.notion.site/f1a212f2cc5745d1a299510527ff809d"
+      }
+    ],
+    "publicTags": [
+      {
+        "name": "継続"
+      },
+      {
+        "name": "ISFJ"
+      },
+      {
+        "name": "水瓶座"
+      },
+      {
+        "name": "5-4 ペット"
+      },
+      {
+        "name": "男"
+      },
+      {
+        "name": "現代"
+      },
+      {
+        "name": "さキの祀リ/さきまつ"
+      },
+      {
+        "name": "高校生"
+      },
+      {
+        "name": "鳶職"
       }
     ],
     "frontProfile": {
@@ -2373,6 +2440,35 @@
         "url": "https://sarsland.notion.site/3014fddb0aaa80d58a70db0276ad380d"
       }
     ],
+    "publicTags": [
+      {
+        "name": "継続"
+      },
+      {
+        "name": "現代"
+      },
+      {
+        "name": "男"
+      },
+      {
+        "name": "グラサン"
+      },
+      {
+        "name": "水瓶座"
+      },
+      {
+        "name": "フリーター"
+      },
+      {
+        "name": "東京"
+      },
+      {
+        "name": "4-2 方向音痴（D）"
+      },
+      {
+        "name": "5-0 受け身"
+      }
+    ],
     "frontProfile": {
       "status": "継続",
       "era": "現代",
@@ -3067,6 +3163,20 @@
         "id": "2ff4fddb-0aaa-805a-9511-d716ac899364",
         "name": "膿み堕とし",
         "url": "https://sarsland.notion.site/2ff4fddb0aaa805a9511d716ac899364"
+      }
+    ],
+    "publicTags": [
+      {
+        "name": "継続"
+      },
+      {
+        "name": "現代"
+      },
+      {
+        "name": "女"
+      },
+      {
+        "name": "高校生"
       }
     ],
     "frontProfile": {
