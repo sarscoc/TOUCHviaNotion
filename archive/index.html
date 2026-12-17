@@ -755,8 +755,8 @@ dialog.archive-related-dialog::backdrop{background:#000a}
 #desk.grid.archive-evidence-mode{display:block;padding:22px clamp(12px,3vw,38px)}
 #desk.grid.archive-evidence-mode>.paper{display:none!important}
 #archiveEvidenceResults[hidden]{display:none!important}
-.archive-evidence-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(7px,1.4vw,19px);align-items:start}
-#archiveEvidenceResults{max-width:1230px;margin:0 auto}
+.archive-evidence-grid{display:grid;width:100%;min-width:0;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(7px,1.4vw,19px);align-items:start}
+#archiveEvidenceResults{width:100%;max-width:1230px;margin:0 auto}
 @media(min-width:630px){.archive-evidence-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(min-width:850px){.archive-evidence-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
 dialog.archive-related-dialog.archive-evidence-dialog{width:min(970px,calc(100vw - 24px));max-width:calc(100vw - 24px);padding:clamp(8px,2vw,20px);background:#191a17}
