@@ -1522,7 +1522,7 @@ function drawArchiveEvidencePhoto(dialog,host,card,trigger){
  const orientation=(a,x,y)=>'rotate('+a+'deg) scale('+x+','+y+')';
  const ease='cubic-bezier(.24,.68,.3,1)';
  const morph='cubic-bezier(.36,.04,.53,1)';
- // Move along the extraction path independently of the paper's gradual straightening.
+ // Extract at the original size, align beside the print stack, then grow into the final frame.
  const mover=animate(flight,[
   {offset:0,translate:'0px 0px',opacity:1,easing:ease},
   {offset:.12,translate:'0px '+dip*.7+'px',opacity:1,easing:'cubic-bezier(.38,.01,.28,1)'},
@@ -1534,10 +1534,15 @@ function drawArchiveEvidencePhoto(dialog,host,card,trigger){
   {offset:1,translate:tx+'px '+ty+'px',opacity:0}
  ]);
  const firstPose={transform:orientation(angle,1,1),...photoEdge(photoStyle)};
+ const alignedPose={...firstPose,transform:orientation(endAngle,1,1)};
  const lastPose={transform:orientation(endAngle,sx,sy),...photoEdge(faceStyle||photoStyle,sx,sy)};
- animate(flight,[{offset:0,...firstPose,easing:morph},{offset:.82,...lastPose},{offset:1,...lastPose}]);
+ animate(flight,[
+  {offset:0,...firstPose},{offset:.34,...firstPose,easing:ease},
+  {offset:.61,...alignedPose,easing:morph},{offset:.82,...lastPose},{offset:1,...lastPose}
+ ]);
  if(faceStyle){
-  animate(texture,[{offset:0,objectPosition:getComputedStyle(image).objectPosition,easing:morph},
+  const startCrop=getComputedStyle(image).objectPosition;
+  animate(texture,[{offset:0,objectPosition:startCrop},{offset:.61,objectPosition:startCrop,easing:morph},
    {offset:.82,objectPosition:faceStyle.objectPosition},{offset:1,objectPosition:faceStyle.objectPosition}]);
  }
  animate(bag,[
