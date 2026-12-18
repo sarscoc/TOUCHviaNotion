@@ -751,13 +751,13 @@ dialog.archive-related-dialog::backdrop{background:#000a}
 .archive-related-card>span{display:block;padding:.55rem}
 .archive-related-card>.portrait{width:100%;max-height:78%;object-fit:contain}
 .archive-related-card:focus-visible{outline:2px solid #eee;outline-offset:2px}
-/* The main portrait is a loose file of prints; decoration clips stay user-controlled. */
-.archive-front .af-figure[data-layout-key="figure"]:has(>img[src]:not([src=""])){isolation:isolate;overflow:visible}
-.archive-front .af-figure[data-layout-key="figure"]:has(>img[src]:not([src=""]))::before,
-.archive-front .af-figure[data-layout-key="figure"]:has(>img[src]:not([src=""]))::after{content:"";position:absolute;inset:0;pointer-events:none;border:1px solid #ccc9bf;box-shadow:.25cqw .4cqw .6cqw #0003}
-.archive-front .af-figure[data-layout-key="figure"]:has(>img[src]:not([src=""]))::before{z-index:0;transform:translate(3%,1.7%) rotate(4.1deg);background:#efece4}
-.archive-front .af-figure[data-layout-key="figure"]:has(>img[src]:not([src=""]))::after{z-index:1;transform:translate(-2.1%,1%) rotate(-3deg);background:#f9f7f1}
-.archive-front .af-figure[data-layout-key="figure"]>img[src]:not([src=""]){position:absolute;inset:0;z-index:2;display:block;width:100%;height:100%;box-sizing:border-box;object-fit:contain;padding:.95cqw .95cqw 1.45cqw;background:#fdfcf9;border:1px solid #d4d0c7;box-shadow:.25cqw .4cqw .7cqw #0003;filter:none}
+/* Stack the right-hand face photo; leave the standing artwork untouched. */
+.archive-front .af-face[data-layout-key="face"]:has(>img[src]:not([src=""])){isolation:isolate;overflow:visible;border-color:transparent}
+.archive-front .af-face[data-layout-key="face"]:has(>img[src]:not([src=""]))::before,
+.archive-front .af-face[data-layout-key="face"]:has(>img[src]:not([src=""]))::after{content:"";position:absolute;inset:0;pointer-events:none;border:1px solid #ccc9bf;box-shadow:.25cqw .4cqw .6cqw #0003}
+.archive-front .af-face[data-layout-key="face"]:has(>img[src]:not([src=""]))::before{z-index:0;transform:translate(3%,1.7%) rotate(4.1deg);background:#efece4}
+.archive-front .af-face[data-layout-key="face"]:has(>img[src]:not([src=""]))::after{z-index:1;transform:translate(-2.1%,1%) rotate(-3deg);background:#f9f7f1}
+.archive-front .af-face[data-layout-key="face"]>img[src]:not([src=""]){position:absolute;inset:0;z-index:2;display:block;width:100%;height:100%;box-sizing:border-box;object-fit:cover;padding:.95cqw .95cqw 1.45cqw;background:#fdfcf9;border:1px solid #d4d0c7;box-shadow:.25cqw .4cqw .7cqw #0003}
 
 /* Evidence view: only TAGS and the related-tag dialog. */
 .expanded-dialog.archive-evidence-expanded::backdrop{background:#0008}
@@ -951,7 +951,7 @@ function paintCover(card,x,base){
   if(stamp){const m=new DOMMatrix(st.transform);x.rotate(Math.atan2(m.b,m.a))}
   x.translate(-w/2,-h/2);x.globalAlpha=Number(st.opacity);
   if(el.classList.contains('af-note')){x.shadowColor='#0003';x.shadowBlur=6;x.shadowOffsetX=2;x.shadowOffsetY=4}
-  const print=el.matches('.af-figure[data-layout-key="figure"]')&&el.querySelector(':scope > img[src]:not([src=""])');
+  const print=el.matches('.af-face[data-layout-key="face"]')&&el.querySelector(':scope > img[src]:not([src=""])');
   if(print){
    for(const which of ['::before','::after']){
     const layer=getComputedStyle(el,which),matrix=new DOMMatrix(layer.transform);
@@ -962,8 +962,8 @@ function paintCover(card,x,base){
    const ps=getComputedStyle(print),p=(side)=>parseFloat(ps['padding'+side])+parseFloat(ps['border'+side+'Width']);
    x.shadowColor='#0003';x.shadowBlur=3;x.shadowOffsetX=1;x.shadowOffsetY=2;x.fillStyle=ps.backgroundColor;x.fillRect(0,0,w,h);
    x.shadowColor='transparent';x.strokeStyle=ps.borderTopColor;x.lineWidth=1;x.strokeRect(.5,.5,w-1,h-1);
-   if(print.naturalWidth){const left=p('Left'),top=p('Top'),aw=w-left-p('Right'),ah=h-top-p('Bottom'),scale=Math.min(aw/print.naturalWidth,ah/print.naturalHeight);
-    if(scale>0){const iw=print.naturalWidth*scale,ih=print.naturalHeight*scale;x.drawImage(print,left+(aw-iw)/2,top+(ah-ih)/2,iw,ih);}
+   if(print.naturalWidth){const left=p('Left'),top=p('Top'),aw=w-left-p('Right'),ah=h-top-p('Bottom'),scale=Math.max(aw/print.naturalWidth,ah/print.naturalHeight);
+    if(aw>0&&ah>0&&scale>0){const iw=print.naturalWidth*scale,ih=print.naturalHeight*scale;x.save();x.beginPath();x.rect(left,top,aw,ah);x.clip();x.filter=ps.filter;x.drawImage(print,left+(aw-iw)/2,top+(ah-ih)/2,iw,ih);x.restore();}
    }
    x.restore();continue
   }
