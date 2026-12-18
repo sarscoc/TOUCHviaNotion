@@ -726,18 +726,28 @@ html,body,body *{-webkit-tap-highlight-color:transparent!important}
 .expanded-desk.report-cs-returning .report-note-index{transition:transform .24s ease,opacity .24s ease,left .24s ease,top .24s ease!important}
 @media(prefers-reduced-motion:reduce){.expanded-desk.report-cs-stowed > .paper.current,.expanded-desk.report-cs-stowed > .report-sliding-paper,.expanded-desk.report-cs-returning > .report-sliding-paper,.expanded-desk.report-cs-returning > .paper.current{transition:none!important}}
 
-#desk.grid > .paper.archive-tag-filtered{display:none!important}
-header > button[hidden],#tagPanel[hidden]{display:none!important}
+header > button[hidden],#tagPanel[hidden],#tagChoices[hidden]{display:none!important}
 header #tagToggle[aria-expanded=true]{background:#eee;color:#111}
-header #tagPanel{flex:0 0 100%;width:100%;min-width:0;padding:8px;border:1px solid #444;background:#101010;color:#eee;align-self:stretch;font-size:12px;line-height:1.4}
-.archive-tag-top{display:flex;flex-wrap:wrap;align-items:center;gap:5px}
-.archive-tag-top label{font:700 10px/1.4 monospace;letter-spacing:.08em;width:100%}
-#tagSearch{font:inherit;color:#eee;background:#171717;border:1px solid #555;min-width:0;flex:1;padding:4px}
-header #tagPanel button{width:auto;padding:4px 6px;font:inherit;overflow-wrap:anywhere}
-#tagChoices{display:flex;gap:4px;flex-wrap:wrap;max-height:min(23dvh,180px);overflow:auto;padding:6px 0 2px;overscroll-behavior:contain;align-content:start}
+#tagPanel{margin:0 0 13px;padding:8px 10px;border-bottom:1px solid #3a3934;color:#eee;background:#111;min-width:0;font-size:12px;line-height:1.4}
+.archive-tag-top,.archive-tag-categories,.archive-tag-subgroup{display:flex;flex-wrap:wrap;align-items:center;gap:5px}
+.archive-tag-top{margin-bottom:7px}
+.archive-tag-top label{font:700 10px/1.4 monospace;letter-spacing:.08em;margin-right:auto}
+#tagSearch{font:inherit;color:#eee;background:#171717;border:1px solid #555;width:min(125px,36%);padding:4px 6px}
+#tagPanel button,.archive-evidence-heading button{width:auto;padding:4px 8px;font:inherit;color:#eee;background:#171717;border-color:#47453f}
+#tagPanel button[aria-pressed=true],.archive-evidence-heading button[aria-pressed=true]{background:#e8d9bf;color:#171511;border-color:#e8d9bf}
+#tagPanel button:disabled{opacity:.5;cursor:default}
+#tagPanel button:hover:not(:disabled):not([aria-pressed=true]),.archive-evidence-heading button:hover:not([aria-pressed=true]){background:#2c2924}
+#tagChoices{display:flex;flex-direction:column;gap:5px;margin:6px 0 1px;padding:5px 0 0 8px;border-left:1px solid #6a5b45;max-height:min(26dvh,200px);overflow:auto;overscroll-behavior:contain}
+#tagChoices.is-opening{animation:archiveTagDrop .22s cubic-bezier(.19,.8,.25,1) both}
+@keyframes archiveTagDrop{from{opacity:0;transform:translateY(-5px)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){#tagChoices.is-opening{animation:none}}
 #tagChoices span,#tagStats{color:#bdbdbd;font-size:11px}
-#tagPanel button:focus-visible,#tagSearch:focus-visible{outline:1px solid #eee;outline-offset:2px}
-@media(min-width:900px) and (hover:hover) and (pointer:fine){header #tagPanel{flex:0 0 auto}#tagChoices{max-height:min(28dvh,225px)}}
+#tagStats{display:block;margin-top:5px}
+#tagPanel button:focus-visible,#tagSearch:focus-visible,.archive-evidence-heading button:focus-visible{outline:1px solid #eee;outline-offset:2px}
+.archive-evidence-group+.archive-evidence-group{margin-top:14px}
+.archive-evidence-heading{margin:0 0 7px;font:600 12px/1.4 system-ui,sans-serif}
+.archive-evidence-heading button{border:0;border-left:2px solid #b7a583;padding:2px 8px;background:#151411}
+#archiveEvidenceResults.is-grouped{display:block}
 
 .expanded-desk .paper:not(.cs-back) .archive-front [data-archive-related-tag],#desk.browse .paper.current:not(.cs-back) .archive-front [data-archive-related-tag]{pointer-events:auto!important;cursor:pointer;touch-action:manipulation}
 .expanded-desk .paper:not(.cs-back) .archive-front [data-archive-related-tag]:focus-visible,#desk.browse .paper.current:not(.cs-back) .archive-front [data-archive-related-tag]:focus-visible{outline:2px solid #9a3e39;outline-offset:2px}
@@ -805,7 +815,8 @@ dialog.archive-evidence-dialog:has(.archive-evidence-grid>:nth-child(3):last-chi
 /* On desktop, fill the shelf from the left with compact, evenly sized cards. */
 @media (min-width:760px) and (hover:hover) and (pointer:fine){
  #desk.grid.archive-evidence-mode{padding:10px 8px}
- #archiveEvidenceResults{max-width:none;margin:0;grid-template-columns:repeat(auto-fill,168px);gap:2px}
+ #archiveEvidenceResults{max-width:none;margin:0}
+ #archiveEvidenceResults:not(.is-grouped),.archive-evidence-group>.archive-evidence-grid{grid-template-columns:repeat(auto-fill,minmax(0,142px));gap:6px}
  #archiveEvidenceResults>.archive-evidence-link,.archive-evidence-dialog .archive-evidence-grid>.archive-evidence-link{margin:0}
  dialog.archive-related-dialog.archive-evidence-dialog{box-sizing:border-box;width:min(868px,calc(100vw - 24px));padding:10px}
  .archive-evidence-dialog .archive-evidence-grid:not(:has(>:nth-child(5))){gap:2px}
@@ -819,7 +830,7 @@ dialog.archive-evidence-dialog:has(.archive-evidence-grid>:nth-child(3):last-chi
 </style>
 <script>
 (()=>{function fitBase(){if(!matchMedia('(hover:hover) and (pointer:fine)').matches)return;const z=outerWidth>0&&innerWidth>0?outerWidth/innerWidth:1;const w=Math.max(220,Math.min((innerHeight*z-32)*220/310,innerWidth*z-210));document.documentElement.style.setProperty('--archive-base-width',w+'px')}fitBase();window.addEventListener('resize',fitBase)})();
-</script><header lang="en"><h1>SARSLAND / ARCHIVE</h1><button id="refresh" hidden>REFRESH</button><button type="button" id="soundSwitch" hidden>SOUND ON</button><button type="button" id="scatter" aria-pressed="true">TOP</button><button type="button" id="browse" aria-pressed="false">BROWSE</button><button type="button" id="tagToggle" aria-expanded="false" aria-controls="tagPanel">TILE</button><section id="tagPanel" aria-label="Ensarslopedia タグ" hidden lang="ja"><div class="archive-tag-top"><label for="tagSearch">ENSARSLOPEDIA / TAGS</label><input type="search" id="tagSearch" placeholder="タグを探す"><button id="tagClear" type="button" disabled>全件</button></div><div id="tagChoices"></div><div id="tagStats" role="status"></div></section></header><p id="status" role="status"></p><main id="desk"></main><nav id="browseControls" hidden><button id="prev">← PREV</button><input id="pageNumber" type="number" min="1" aria-label="File number"><span id="pageTotal"></span><button id="next">NEXT →</button></nav><footer id="credits" lang="en">Call of Cthulhu is copyright ©1981, 2015, 2019 by Chaosium Inc. ;all rights reserved. Arranged by Arclight Inc. Call of Cthulhu is a registered trademark of Chaosium Inc. PUBLISHED BY KADOKAWA CORPORATION　<span lang="ja">「クトゥルフ神話TRPG」</span></footer>
+</script><header lang="en"><h1>SARSLAND / ARCHIVE</h1><button id="refresh" hidden>REFRESH</button><button type="button" id="soundSwitch" hidden>SOUND ON</button><button type="button" id="scatter" aria-pressed="true">TOP</button><button type="button" id="browse" aria-pressed="false">BROWSE</button><button type="button" id="tagToggle" aria-expanded="false" aria-controls="tagPanel">TILE</button></header><p id="status" role="status"></p><main id="desk"><section id="tagPanel" aria-label="Ensarslopedia タグ" hidden lang="ja"><div class="archive-tag-top"><label for="tagSearch">ENSARSLOPEDIA / TAGS</label><input type="search" id="tagSearch" placeholder="タグを探す"><button id="tagClear" type="button" disabled>全件</button></div><div id="tagCategories" class="archive-tag-categories" aria-label="タグの分類"></div><div id="tagChoices" hidden aria-label="分類内のタグ"></div><div id="tagStats" role="status"></div></section></main><nav id="browseControls" hidden><button id="prev">← PREV</button><input id="pageNumber" type="number" min="1" aria-label="File number"><span id="pageTotal"></span><button id="next">NEXT →</button></nav><footer id="credits" lang="en">Call of Cthulhu is copyright ©1981, 2015, 2019 by Chaosium Inc. ;all rights reserved. Arranged by Arclight Inc. Call of Cthulhu is a registered trademark of Chaosium Inc. PUBLISHED BY KADOKAWA CORPORATION　<span lang="ja">「クトゥルフ神話TRPG」</span></footer>
 <script>
 {const side=matchMedia('(min-width:900px) and (hover:hover) and (pointer:fine)'),credits=document.getElementById('credits'),statusLine=document.getElementById('status');
 function placeCredits(){if(side.matches)document.querySelector('header').append(statusLine,credits);else{document.querySelector('header').after(statusLine);document.getElementById('browseControls').after(credits)}}
@@ -876,7 +887,7 @@ const frame=new Image();frame.className='cs-frame';frame.alt='';frame.src='cs-fr
 const id=document.createElement('span');id.className='cs-file-id';id.textContent=character?.id??'';
 const viewport=document.createElement('div');viewport.className='cs-scroll';const cs=document.createElement('div');cs.className='cs-layout';viewport.append(cs);page.append(frame,id,viewport);const el=(tag,txt,parent,cls)=>{const e=document.createElement(tag);if(txt!=null)e.textContent=txt;if(cls)e.className=cls;parent?.append(e);return e};const bar=(p,t)=>el('h2',t,p,'cs-bar');const val=v=>v===null||v===undefined||v===''?'—':String(v);const table=(p,rows)=>{const t=el('table',null,p);rows.forEach((r,i)=>{const tr=t.insertRow();r.forEach(v=>{const td=tr.insertCell();td.textContent=i===0&&v===''?'':val(v)});if(!i)tr.className='cs-head'});return t};const mast=el('div',null,cs,'cs-mast');if(sheet?.sourceUrl){const link=el('a','',mast,'cs-original');link.href=sheet.sourceUrl;link.title='キャラクター保管所の原本';link.setAttribute('aria-label',link.title);try{const holder=document.createElement('div');const qr=new QRCode(holder,{text:sheet.sourceUrl,width:160,height:160,correctLevel:QRCode.CorrectLevel.M});const source=holder.querySelector('canvas');if(source){const canvas=document.createElement('canvas');canvas.width=192;canvas.height=192;const ctx=canvas.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,192,192);ctx.drawImage(source,16,16);const image=document.createElement('img');image.alt='CS原本のQRコード';image.src=canvas.toDataURL('image/png');link.append(image)}else link.textContent='CS'}catch{link.textContent='CS'};link.target='_blank';link.rel='noopener noreferrer'}const logo=el('img',null,el('h1',null,mast,'cs-heading'));logo.alt='CALL OF CTHULHU';logo.src='cs-title.svg';el('span','CHARACTER SHEET 6TH EDITION',logo.parentElement,'cs-edition');const top=el('div',null,cs,'cs-top-layout');const main=el('div',null,top,'cs-top-main');bar(top,'CHARACTERISTICS');const keys=['STR','CON','POW','DEX','APP','SIZ','INT','EDU'];const abilityRow=el('div',null,main,'cs-ability-row');table(abilityRow,[['',...keys],['能力値',...keys.map(k=>sheet?.stats?.[k])],['その他',...keys.map(k=>sheet?.ability?.[k]?.other)],['一時増減',...keys.map(k=>sheet?.ability?.[k]?.temporary)]]);const derived=el('div',null,abilityRow,'cs-derived');for(const [label,key,base] of [['IDEA','IDEA','INT'],['LUCK','LUCK','POW'],['KNOWLEDGE','KNOW','EDU']]){const p=el('div',null,derived);el('span',label,p);const v=sheet?.stats?.[key];const b=sheet?.stats?.[base];el('strong',val(v??(b!=null&&b!==''?Math.min(99,Number(b)*5):null)),p)}const trackers=el('div',null,main,'cs-trackers cs-new-trackers');main.append(derived);const vitals=el('div',null,trackers,'cs-vitals');for(const [key,label] of [['HP','HIT POINTS'],['MP','MAGIC POINTS']]){const circle=el('div',null,vitals,'cs-vital');el('span',label,circle);el('strong',val(sheet?.stats?.[key]),circle);const row=el('div',null,derived);el('span',key,row);el('strong',val(sheet?.stats?.[key]),row);}for(const [label,value] of [['DB',sheet?.db],['SAN',sheet?.stats?.SAN]]){const row=el('div',null,derived);el('span',label,row);el('strong',val(value),row)}const identity=el('div',null,top,'cs-identity');el('div',(sheet?.eras||[]).join(' / '),identity,'cs-era');if(character?.imageUrl){const portrait=el('img',null,identity,'cs-face');portrait.src=character.csIconUrl||character.imageUrl;portrait.alt='';if(character.csIconUrl)portrait.classList.add('cs-icon-photo');}el('div',sheet?.englishName||character?.englishName||character?.romanName||'',identity,'cs-english-name');{const k='SAN',label='SANITY',max=99,cols=20;const sanColumn=el('div',null,trackers,'cs-san-column');const p=el('div',null,sanColumn,'cs-tracker');el('h3',label,p);const grid=el('div',null,p,'cs-numbers');grid.style.gridTemplateColumns='repeat('+cols+',1fr)';const current=sheet?.stats?.[k];const myth=sheet?.skills?.find(sk=>sk.name==='クトゥルフ神話')?.value;const rawMax=sheet?.sanMax;const sanMax=rawMax!=null&&rawMax!==''&&Number.isFinite(Number(rawMax))?Math.max(0,Math.min(99,Number(rawMax))):myth!=null&&Number.isFinite(Number(myth))?Math.max(0,99-Number(myth)):null;for(let i=0;i<=Math.max(max,Number(current)||0);i++){const n=el('span',String(i).padStart(2,'0'),grid,current!=null&&current!==''&&Number(current)===i?'circled':'');if(k==='SAN'&&sanMax!=null&&i>sanMax){n.classList.add('san-crossed');n.style.setProperty('--ink-angle',[-8,4,-4,7][i%4]+'deg')}}if(current==null)el('p','未取得',p,'cs-sub');}const columns=el('div',null,cs,'cs-columns'),left=el('div',null,columns),right=el('div',null,columns);bar(left,'INVESTIGATOR SKILLS');const toggle=el('label',null,left,'cs-toggle');const check=el('input',null,toggle);check.type='checkbox';toggle.append(' 初期値技能を表示');const list=el('div',null,left,'cs-skill-list');const groups=[['TB','戦闘技能',12],['TF','探索技能',12],['TA','行動技能',11],['TC','交渉技能',5],['TK','知識技能',19]];const t=table(list,[['探索技能','初期値','職業P','興味P','成長分','その他','合計']]);let offset=0;for(const [g,name,count] of groups){const tr=t.insertRow();const cell=tr.insertCell();cell.colSpan=7;cell.textContent=name;tr.className='cs-category';const rows=(sheet?.skills||[]).filter((sk,i)=>sk.category?sk.category===g:i>=offset&&i<offset+count);offset+=count;for(const sk of rows){const row=t.insertRow();for(const v of [sk.name,sk.initial,sk.occupation,sk.interest,sk.growth,sk.other,sk.value])row.insertCell().textContent=val(v);if(sk.initial!=null&&sk.initial!==''&&Number(sk.initial)===Number(sk.value)&&![sk.occupation,sk.interest,sk.growth,sk.other].some(v=>Number(v)))row.classList.add('cs-unallocated')}}check.setAttribute('onclick','event.stopPropagation()');check.setAttribute('onchange',"this.closest('.cs-columns').querySelector('.cs-skill-list').classList.toggle('show-all',this.checked)");if(sheet?.traits?.length){bar(right,'FEATURES');for(const trait of sheet.traits)el('h3',typeof trait==='string'?trait:trait.name,right,'cs-trait')}bar(right,'WEAPONS');for(const w of sheet?.weapons||[]){const weapon=el('div',null,right,'cs-weapon-box');el('h3',w.name,weapon);el('p','成功率 '+val(w.hit)+'%　ダメージ '+val(w.damage),weapon);{const details=[['射程',w.range],['回数',w.attacks],['装弾',w.capacity],['耐久',w.durability]].filter(([k,v])=>v!=null&&!['','—','-','－'].includes(String(v).trim())).map(([k,v])=>k+' '+v);if(details.length)el('p',details.join('　'),weapon)}}bar(right,'POSSESSIONS');for(const item of sheet?.items||[]){el('h3',item.name+' ×'+val(item.quantity),right);if(item.description)el('p',item.description,right,'cs-description')}if(!sheet)el('p','CSデータ未連携',cs);for(const cell of cs.querySelectorAll('td,.cs-derived strong'))if(['—','-','－'].includes(cell.textContent.trim()))cell.classList.add('cs-empty-value');return page}
 async function archiveIcon(c,base){try{const icon=c.menu?.icon;if(!icon?.image)return null;const url=safeUrl(new URL(icon.image,base).href);if(!url)return null;const crop=icon.crop;if(!crop||!(Number(crop.size)>0))return url;const img=new Image();img.src=url;await img.decode();const sx=img.naturalWidth/(Number(crop.sourceWidth)||img.naturalWidth),sy=img.naturalHeight/(Number(crop.sourceHeight)||img.naturalHeight);const canvas=document.createElement('canvas');canvas.width=512;canvas.height=512;canvas.getContext('2d').drawImage(img,Number(crop.x)*sx,Number(crop.y)*sy,Number(crop.size)*sx,Number(crop.size)*sy,0,0,512,512);return canvas.toDataURL('image/png')}catch{return null}}
-async function load(){const g=++generation;$('refresh').disabled=true;$('status').textContent='';try{const list=await json(new URL('index.json',root));if(!Array.isArray(list))throw Error('一覧形式が不正');const results=await Promise.allSettled(list.map(async p=>{const u=new URL(p,root);const c=await json(u);const base=new URL('.',u);c.imageUrl=c.image?safeUrl(new URL(c.image,base).href):null;try{await json(new URL('dialogue.json',base));c.dialogue=true}catch{c.dialogue=false}c.csIconUrl=await archiveIcon(c,base);return c}));if(g!==generation)return;let layouts={};try{layouts=await json(new URL('layout.json',location.href))}catch{}let csData={};try{csData=await json(new URL('cs-data.json',location.href))}catch{}let intros={};try{intros=await json(new URL('intro-data.json',location.href))}catch{}let reports={};try{reports=await json(new URL('report-data.json',location.href))}catch{}let songs={};try{songs=await json(new URL('song-data.json',location.href))}catch{}const good=results.filter(r=>r.status==='fulfilled').map(r=>r.value), archiveMarkerEntries=[];$('desk').replaceChildren();good.forEach((c,i)=>{const b=document.createElement('button');b.className='paper';b.dataset.characterId=String(c.id);b._archiveCharacter=c;b._archiveEvidenceFace=c.csIconUrl||null;b._ensTags=archiveTagsFor(csData[c.id]);b.dataset.themeSong=JSON.stringify(songs[c.id]||[]);
+async function load(){const g=++generation;$('refresh').disabled=true;$('status').textContent='';try{const list=await json(new URL('index.json',root));if(!Array.isArray(list))throw Error('一覧形式が不正');const results=await Promise.allSettled(list.map(async p=>{const u=new URL(p,root);const c=await json(u);const base=new URL('.',u);c.imageUrl=c.image?safeUrl(new URL(c.image,base).href):null;try{await json(new URL('dialogue.json',base));c.dialogue=true}catch{c.dialogue=false}c.csIconUrl=await archiveIcon(c,base);return c}));if(g!==generation)return;let layouts={};try{layouts=await json(new URL('layout.json',location.href))}catch{}let csData={};try{csData=await json(new URL('cs-data.json',location.href))}catch{}let intros={};try{intros=await json(new URL('intro-data.json',location.href))}catch{}let reports={};try{reports=await json(new URL('report-data.json',location.href))}catch{}let songs={};try{songs=await json(new URL('song-data.json',location.href))}catch{}const good=results.filter(r=>r.status==='fulfilled').map(r=>r.value), archiveMarkerEntries=[];$('desk').replaceChildren($('tagPanel'));good.forEach((c,i)=>{const b=document.createElement('button');b.className='paper';b.dataset.characterId=String(c.id);b._archiveCharacter=c;b._archiveEvidenceFace=c.csIconUrl||null;b._ensTags=archiveTagsFor(csData[c.id]);b._ensTagGroups=archiveTagGroupHints(csData[c.id]);b.dataset.themeSong=JSON.stringify(songs[c.id]||[]);
 const notionId=String(c.page||'').split(/[?#]/)[0].replace(/\/$/,'').replaceAll('-','').match(/([a-f0-9]{8})([a-f0-9]{4})([a-f0-9]{4})([a-f0-9]{4})([a-f0-9]{12})$/i);
 if(notionId)b.dataset.galleryId=notionId.slice(1).join('-').toLowerCase();b.style.setProperty('--angle',((i%3)-1)*5+'deg');const band=document.createElement('div');band.className='band';band.textContent='INVESTIGATOR RECORD';const img=document.createElement('img');img.className='portrait';img.alt='';img.loading='lazy';img.decoding='async';if(c.imageUrl)img.src=c.imageUrl;else img.hidden=true;const name=document.createElement('div');name.className='name';name.textContent=c.name||String(c.id);const foot=document.createElement('div');foot.className='foot';foot.textContent='FILE '+c.id;const coverData={...csData[c.id],intro:Object.hasOwn(intros,c.id)?intros[c.id]:csData[c.id]?.intro};b._archiveSheetUrl=coverData.sourceUrl;coverData.scenarios=mergeReportNotes(coverData.scenarios,reports[c.id]);b._archiveText=archiveText(c,coverData);b._profileRecord=coverData.record;b._scenarioTitles=coverData.scenarios;b._firstSessions=coverData.firstSessions||[];b._reportData=reports[c.id];const cs=buildSheet(csData[c.id],c);b.append(band,img,name,foot,cs);if(window.archiveFront)b.append(archiveFront(c,coverData,layouts[c.id]));archiveMarkerEntries.push({paper:b,data:coverData,layout:layouts[c.id]||{}});addCSCorner(b);$('desk').append(b);wire(b,c,i)});assignArchiveMarkerTags(archiveMarkerEntries);for(const {paper} of archiveMarkerEntries)wireArchiveTagMarkers(paper);archiveTagLoaded=true;setMode(mode);renderArchiveTagMenu();if(g===1){const requested=new URLSearchParams(location.search).get('character');const match=requested&&good.find(c=>String(c.id)===requested);if(match)open(match)}$('status').textContent=good.length<list.length?'Some files could not be loaded.':'';}catch(e){if(g===generation)$('status').textContent='Connection failed. Reload the page to retry.'}finally{if(g===generation)$('refresh').disabled=false}}
 let topZ=1;
@@ -1711,12 +1722,22 @@ function archiveEvidenceCard(paper){
  if(number)link.setAttribute('aria-description','キャラシID '+number);
  link.append(photo,film,rim,archiveEvidenceSticker('file','FILE '+id,name),archiveEvidenceSticker('sheet',number,''));return link;
 }
-function renderArchiveEvidenceResults(papers,show){
+function renderArchiveEvidenceResults(papers,show,groups){
  const desk=$('desk');desk.classList.toggle('archive-evidence-mode',show);
  let panel=$('archiveEvidenceResults');
  if(!show){if(panel)panel.hidden=true;return;}
  if(!panel){panel=document.createElement('div');panel.id='archiveEvidenceResults';panel.className='archive-evidence-grid';desk.append(panel);}
- panel.hidden=false;panel.replaceChildren(...papers.map(archiveEvidenceCard));
+ panel.hidden=false;panel.classList.toggle('is-grouped',!!groups);
+ if(groups){
+  panel.replaceChildren(...groups.map(item=>{
+   const section=document.createElement('section'),heading=document.createElement('h2'),grid=document.createElement('div');
+   section.className='archive-evidence-group';section.setAttribute('aria-label',item.label);
+   heading.className='archive-evidence-heading';
+   const btn=archiveTagButton(item.label+' '+item.papers.length,archiveTagKey(activeArchiveTag)===item.key,()=>selectArchiveTag(item,true),item.group+':'+item.key);
+   heading.append(btn);grid.className='archive-evidence-grid';grid.append(...item.papers.map(archiveEvidenceCard));
+   section.append(heading,grid);return section;
+  }));
+ }else panel.replaceChildren(...papers.map(archiveEvidenceCard));
  if(!papers.length&&archiveTagLoaded){const empty=document.createElement('p');empty.textContent='該当するキャラはいません。';panel.append(empty);}
 }
 
@@ -1749,56 +1770,109 @@ function archiveTagsFor(data={}){
  for(const value of values){const t=typeof value==='string'?value:value?.name;if(typeof t==='string'&&t.trim()&&!result.has(archiveTagKey(t)))result.set(archiveTagKey(t),t.trim());}
  return result;
 }
-let activeArchiveTag='',archiveTagOpen=false, archiveTagLoaded=false;
+const archiveTagGroupDefs=[
+ ['status','ステータス',['status']],['era','時代',['era']],['job','職業',['job']],
+ ['gender','ジェンダー',['gender']],['mbti','MBTI',['mbti']],['sign','星座',['sign']],
+ ['area','地域',['area']],['traits','特徴表',[]],['attr','属性',['attr']],['other','その他',[]]
+];
+function archiveTagGroupHints(data={}){
+ const groups=new Map(), profile={...Object.fromEntries(data.record?.profile||[]),...data.frontProfile};
+ const add=(group,values)=>{for(const v of values){const k=archiveTagKey(typeof v==='object'?v?.name:v);if(k&&!groups.has(k))groups.set(k,group);}};
+ for(const [group,,fields] of archiveTagGroupDefs){
+  for(const field of fields)add(group,Array.isArray(profile[field])?profile[field]:String(profile[field]??'').split(/[,、\n]/));
+  if(group==='era')add(group,(data.eras||[]).map(x=>archiveEraLabels[x]||x));
+  if(group==='traits')add(group,data.traits||[]);
+ }
+ return groups;
+}
+function archiveTagCatalog(papers){
+ const grouped=new Map(archiveTagGroupDefs.map(([id,label])=>[id,{id,label,items:new Map()}]));
+ const known=new Map(), byKey=new Map();
+ for(const p of papers)for(const [key,group] of p._ensTagGroups||[])if(!known.has(key))known.set(key,group);
+ for(const p of papers)for(const [key,label] of p._ensTags||[]){
+  const group=p._ensTagGroups?.get(key)||known.get(key)||'other',items=grouped.get(group).items;
+  if(!items.has(key))items.set(key,{key,label,group,papers:[]});
+  const item=items.get(key);item.papers.push(p);if(!byKey.has(key))byKey.set(key,item);
+ }
+ return {grouped,byKey};
+}
+let activeArchiveTag='',activeArchiveGroup='',archiveTagOpen=false,archiveTagLoaded=false;
 function archiveTagUrl(){
  const url=new URL(location.href);
- if(archiveTagOpen){url.searchParams.set('tags','1');if(activeArchiveTag)url.searchParams.set('tag',activeArchiveTag);else url.searchParams.delete('tag');}
- else{url.searchParams.delete('tags');url.searchParams.delete('tag')}
+ if(archiveTagOpen){url.searchParams.set('tags','1');}
+ else url.searchParams.delete('tags');
+ for(const [key,v] of [['tag',activeArchiveTag],['tagGroup',activeArchiveGroup]]){
+  if(archiveTagOpen&&v)url.searchParams.set(key,v);else url.searchParams.delete(key);
+ }
  if(url.href!==location.href)history.replaceState(history.state,'',url);
 }
 function showArchiveTagMenu(open,updateUrl=true,closedMode='scatter'){
  archiveTagOpen=open;
  $('tagPanel').hidden=!open;$('tagToggle').setAttribute('aria-expanded',String(open));
  const next=open?'grid':closedMode;if(mode!==next)setMode(next);
- if(!open){activeArchiveTag='';$('tagSearch').value='';}
+ if(!open){activeArchiveTag='';activeArchiveGroup='';$('tagSearch').value='';}
  if(updateUrl)archiveTagUrl();
  renderArchiveTagMenu();
 }
-function renderArchiveTagMenu(){
- const papers=[...$('desk').querySelectorAll(':scope > .paper')], choices=new Map();
- const lookup=archiveTagKey(activeArchiveTag), filtering=archiveTagOpen&&mode==='grid'&&!!lookup;
- let hits=0;const matched=[];
- for(const b of papers){
-  const tags=b._ensTags||new Map(), hit=!filtering||tags.has(lookup);
-  b.classList.toggle('archive-tag-filtered',!hit);if(hit){hits++;matched.push(b);}
-  for(const [key,label] of tags){const v=choices.get(key)||{key,label,count:0};v.count++;choices.set(key,v);}
+function archiveTagButton(label,pressed,click,key){
+ const btn=document.createElement('button');btn.type='button';btn.dataset.archiveTagFocus=key;
+ btn.setAttribute('aria-pressed',String(pressed));btn.textContent=label;btn.onclick=click;return btn;
+}
+function selectArchiveTag(item,fromHeading=false){
+ activeArchiveGroup=item.group;
+ activeArchiveTag=archiveTagKey(activeArchiveTag)===item.key?'':item.label;
+ archiveTagUrl();renderArchiveTagMenu();
+ if(fromHeading)[...$('tagChoices').querySelectorAll('button')].find(b=>b.dataset.archiveTagFocus===item.group+':'+item.key)?.focus({preventScroll:true});
+}
+function renderArchiveTagMenu({reveal=false,results=true}={}){
+ const papers=[...$('desk').querySelectorAll(':scope > .paper')];
+ if(!archiveTagOpen||mode!=='grid'){renderArchiveEvidenceResults([],false);return;}
+ const {grouped,byKey}=archiveTagCatalog(papers), lookup=archiveTagKey(activeArchiveTag);
+ const group=grouped.get(activeArchiveGroup)||grouped.get(byKey.get(lookup)?.group);
+ const sorted=g=>[...g.items.values()].sort((a,b)=>b.papers.length-a.papers.length||a.label.localeCompare(b.label,'ja'));
+ const fullGroups=group?sorted(group):null;
+ const detail=lookup&&(group?.items.get(lookup)||byKey.get(lookup));
+ const visibleGroups=fullGroups&&(lookup?fullGroups.filter(item=>item.key===lookup):fullGroups);
+ const unique=visibleGroups?new Set(visibleGroups.flatMap(item=>item.papers)):null;
+ const matched=unique?papers.filter(p=>unique.has(p)):lookup?papers.filter(p=>p._ensTags?.has(lookup)):papers;
+ if(results)renderArchiveEvidenceResults(matched,true,visibleGroups);
+ const cats=$('tagCategories'),list=$('tagChoices'),focusKey=$('tagPanel').contains(document.activeElement)?document.activeElement.dataset.archiveTagFocus:null;
+ const needle=archiveTagKey($('tagSearch').value);
+ cats.replaceChildren(...[...grouped.values()].filter(g=>g.items.size).map(g=>{
+  const btn=archiveTagButton(g.label,group?.id===g.id,()=>{
+   if(group?.id===g.id){activeArchiveGroup='';activeArchiveTag='';}
+   else{activeArchiveGroup=g.id;activeArchiveTag='';}
+   $('tagSearch').value='';archiveTagUrl();renderArchiveTagMenu({reveal:true});
+  },g.id);btn.setAttribute('aria-controls','tagChoices');btn.setAttribute('aria-expanded',String(group?.id===g.id));return btn;
+ }));
+ list.replaceChildren();list.hidden=!group&&!needle;
+ if(!list.hidden){
+  for(const g of group?[group]:grouped.values()){
+   const options=sorted(g).filter(item=>!needle||item.key.includes(needle));
+   if(!options.length)continue;
+   const row=document.createElement('div');row.className='archive-tag-subgroup';
+   if(!group){const label=document.createElement('span');label.textContent=g.label+'：';row.append(label);}
+   row.append(...options.map(item=>archiveTagButton(item.label+' '+item.papers.length,item.key===lookup,()=>{if(!group)$('tagSearch').value='';selectArchiveTag(item)},g.id+':'+item.key)));
+   list.append(row);
+  }
+  if(!list.childElementCount){const empty=document.createElement('span');empty.textContent='該当タグなし';list.append(empty);}
+  if(reveal){list.classList.remove('is-opening');void list.offsetWidth;list.classList.add('is-opening');}
  }
- renderArchiveEvidenceResults(matched,archiveTagOpen&&mode==='grid');
- if(!archiveTagOpen)return;
- const needle=archiveTagKey($('tagSearch').value), list=$('tagChoices'), focusKey=list.contains(document.activeElement)?document.activeElement.dataset.archiveTagKey:null;
- list.replaceChildren();
- const sorted=[...choices.values()].filter(x=>x.key.includes(needle)).sort((a,b)=>b.count-a.count||a.label.localeCompare(b.label,'ja'));
- for(const item of sorted){
-  const btn=document.createElement('button');btn.type='button';btn.dataset.archiveTagKey=item.key;
-  btn.setAttribute('aria-pressed',String(item.key===lookup));btn.textContent=item.label+' '+item.count;
-  btn.onclick=()=>{activeArchiveTag=item.key===lookup?'':item.label;archiveTagUrl();renderArchiveTagMenu();};
-  list.append(btn);if(focusKey===item.key)btn.focus({preventScroll:true});
- }
- if(!sorted.length){const empty=document.createElement('span');empty.textContent=!archiveTagLoaded?'読込中…':needle?'該当タグなし':'登録タグなし';list.append(empty)}
- $('tagClear').disabled=!lookup;
- $('tagStats').textContent=!archiveTagLoaded?'読込中…':(lookup?'「'+(choices.get(lookup)?.label||activeArchiveTag)+'」：':'')+hits+'件';
+ if(focusKey)[...cats.querySelectorAll('button'),...list.querySelectorAll('button')].find(b=>b.dataset.archiveTagFocus===focusKey)?.focus({preventScroll:true});
+ $('tagClear').disabled=!lookup&&!group&&!needle;
+ $('tagStats').textContent=!archiveTagLoaded?'読込中…':(lookup?'「'+(detail?.label||activeArchiveTag)+'」：':group?group.label+'：':'')+matched.length+'件';
 }
 function archiveTagsFromURL(){
  const q=new URLSearchParams(location.search);
- activeArchiveTag=q.get('tag')||'';
- showArchiveTagMenu(q.has('tags')||!!activeArchiveTag,false);
+ activeArchiveTag=q.get('tag')||'';activeArchiveGroup=q.get('tagGroup')||'';
+ showArchiveTagMenu(q.has('tags')||!!activeArchiveTag||!!activeArchiveGroup,false);
 }
 const openArchiveTile=()=>{if(!archiveTagOpen)showArchiveTagMenu(true);};
 $('tagToggle').onclick=openArchiveTile;
 $('tagToggle').ondblclick=openArchiveTile;
-$('tagSearch').addEventListener('input',renderArchiveTagMenu);
-$('tagClear').onclick=()=>{activeArchiveTag='';$('tagSearch').value='';archiveTagUrl();renderArchiveTagMenu();};
-$('tagPanel').addEventListener('keydown',e=>{if(e.key==='Escape'){showArchiveTagMenu(false);$('scatter').focus();}});
+$('tagSearch').addEventListener('input',()=>renderArchiveTagMenu({results:false}));
+$('tagClear').onclick=()=>{activeArchiveGroup='';activeArchiveTag='';$('tagSearch').value='';archiveTagUrl();renderArchiveTagMenu();};
+$('tagPanel').addEventListener('keydown',e=>{if(e.key==='Escape'&&!e.defaultPrevented){showArchiveTagMenu(false);$('scatter').focus();}});
 window.addEventListener('popstate',archiveTagsFromURL);
 archiveTagsFromURL();
 
