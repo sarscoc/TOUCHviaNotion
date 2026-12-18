@@ -765,7 +765,6 @@ dialog.archive-related-dialog::backdrop{background:#000a}
 @keyframes evidence-draw-shade{0%,22%{background:#0002}100%{background:#0008}}
 .archive-evidence-expanded.is-drawing-photo .expanded-desk{pointer-events:none}
 .archive-evidence-link.evidence-bag-flight{position:fixed;inset:auto;z-index:101;margin:0;max-width:none;pointer-events:none}
-.evidence-photo-flight .evidence-photo-landing{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;object-fit:cover}
 .evidence-photo-flight{position:fixed;inset:auto;z-index:100;pointer-events:none;box-sizing:border-box;transform-origin:center;background:#eeeee8;box-shadow:0 3px 10px #0007}
 .evidence-photo-flight img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 41%}
 #desk.grid.archive-evidence-mode{display:block;padding:clamp(8px,1.5vw,18px) clamp(5px,1.1vw,14px)}
@@ -1480,8 +1479,7 @@ function drawArchiveEvidencePhoto(dialog,host,card,trigger){
  const flight=document.createElement('div');flight.className='evidence-photo-flight';flight.setAttribute('aria-hidden','true');
  Object.assign(flight.style,{left:(x-w/2)+'px',top:(y-h/2)+'px',width:w+'px',height:h+'px',padding:Math.max(1,w*.026)+'px'});
  const texture=image.cloneNode(false);texture.removeAttribute('loading');flight.append(texture);
- let landing=null;
- if(landed&&face.complete&&face.naturalWidth){landing=face.cloneNode(false);landing.removeAttribute('loading');landing.className='evidence-photo-landing';const css=getComputedStyle(face);Object.assign(landing.style,{filter:css.filter,objectPosition:css.objectPosition});flight.append(landing);}
+ const faceFilter=landed?getComputedStyle(face).filter:'none';
  dialog.append(flight,bag);dialog.classList.add('is-drawing-photo');
  const animations=[];
  const animate=(el,frames)=>{const a=el.animate(frames,{duration:1050,fill:'both'});animations.push(a);return a;};
@@ -1492,11 +1490,12 @@ function drawArchiveEvidencePhoto(dialog,host,card,trigger){
   {offset:.12,transform:pose(0,dip*.7,angle+2),opacity:1,easing:'cubic-bezier(.38,.01,.28,1)'},
   {offset:.34,transform:pose(0,-rise,angle-4,1.06),opacity:1,easing:ease},
   {offset:.62,transform:pose(tx,ty+under,-4,sx*.94,sy*.94),opacity:1,easing:ease},
-  {offset:.78,transform:pose(tx,ty+under,-3,sx*.96,sy*.96),opacity:1,easing:ease},
-  {offset:.92,transform:pose(tx,ty,0,sx,sy),opacity:1},
+  {offset:.69,transform:pose(tx,ty+under,-4,sx*.94,sy*.94),opacity:1,easing:ease},
+  {offset:.84,transform:pose(tx,ty,0,sx,sy),opacity:1},
+  {offset:.87,transform:pose(tx,ty,0,sx,sy),opacity:1},
+  {offset:.91,transform:pose(tx,ty,0,sx,sy),opacity:0},
   {offset:1,transform:pose(tx,ty,0,sx,sy),opacity:0}
  ]);
- if(landing)animate(landing,[{offset:0,opacity:0},{offset:.54,opacity:0},{offset:.85,opacity:1},{offset:1,opacity:1}]);
  animate(bag,[
   {offset:0,transform:'translateY(0)',opacity:1,easing:ease},
   {offset:.17,transform:'translateY('+dip+'px)',opacity:1},
@@ -1507,11 +1506,14 @@ function drawArchiveEvidencePhoto(dialog,host,card,trigger){
  animate(host,[
   {offset:0,transform:'translateX('+side+'px)',opacity:0},
   {offset:.55,transform:'translateX('+side+'px)',opacity:0,easing:'cubic-bezier(.19,.73,.27,1)'},
-  {offset:.87,transform:'translateX(-2px)',opacity:1,easing:ease},
-  {offset:.96,transform:'translateX(0)',opacity:1},{offset:1,transform:'translateX(0)',opacity:1}
+  {offset:.82,transform:'translateX(0)',opacity:1},{offset:1,transform:'translateX(0)',opacity:1}
  ]);
- if(landed)animate(face,[{offset:0,opacity:0},{offset:.90,opacity:0},{offset:.98,opacity:1},{offset:1,opacity:1}]);
- if(clip)animate(clip,[{offset:0,translate:'0 -3px'},{offset:.86,translate:'0 -3px',easing:'cubic-bezier(.22,.77,.38,1)'},{offset:.94,translate:'0 1px'},{offset:1,translate:'0 0'}]);
+ // Settle the paper and photograph first; only the stationary photograph changes color.
+ if(landed){
+  animate(face,[{offset:0,opacity:0},{offset:.84,opacity:0},{offset:.88,opacity:1},{offset:1,opacity:1}]);
+  if(faceFilter!=='none')animate(face,[{offset:0,filter:'none'},{offset:.91,filter:'none'},{offset:.99,filter:faceFilter},{offset:1,filter:faceFilter}]);
+ }
+ if(clip)animate(clip,[{offset:0,translate:'0 -3px'},{offset:.83,translate:'0 -3px',easing:ease},{offset:.90,translate:'0 0'},{offset:1,translate:'0 0'}]);
  let cleaned=false;
  const clean=()=>{if(cleaned)return;cleaned=true;flight.remove();bag.remove();dialog.classList.remove('is-drawing-photo');dialog.removeEventListener('close',clean);for(const a of animations)a.cancel();};
  dialog.addEventListener('close',clean,{once:true});mover.finished.then(clean,clean);
