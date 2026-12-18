@@ -728,25 +728,29 @@ html,body,body *{-webkit-tap-highlight-color:transparent!important}
 
 header > button[hidden],#tagPanel[hidden],#tagChoices[hidden]{display:none!important}
 header #tagToggle[aria-expanded=true]{background:#eee;color:#111}
-#tagPanel{margin:0 0 13px;padding:8px 10px;border-bottom:1px solid #3a3934;color:#eee;background:#111;min-width:0;font-size:12px;line-height:1.4}
-.archive-tag-top,.archive-tag-categories,.archive-tag-subgroup{display:flex;flex-wrap:wrap;align-items:center;gap:5px}
-.archive-tag-top{margin-bottom:7px}
-.archive-tag-top label{font:700 10px/1.4 monospace;letter-spacing:.08em;margin-right:auto}
-#tagSearch{font:inherit;color:#eee;background:#171717;border:1px solid #555;width:min(125px,36%);padding:4px 6px}
-#tagPanel button,.archive-evidence-heading button{width:auto;padding:4px 8px;font:inherit;color:#eee;background:#171717;border-color:#47453f}
-#tagPanel button[aria-pressed=true],.archive-evidence-heading button[aria-pressed=true]{background:#e8d9bf;color:#171511;border-color:#e8d9bf}
-#tagPanel button:disabled{opacity:.5;cursor:default}
-#tagPanel button:hover:not(:disabled):not([aria-pressed=true]),.archive-evidence-heading button:hover:not([aria-pressed=true]){background:#2c2924}
-#tagChoices{display:flex;flex-direction:column;gap:5px;margin:6px 0 1px;padding:5px 0 0 8px;border-left:1px solid #6a5b45;max-height:min(26dvh,200px);overflow:auto;overscroll-behavior:contain}
+#tagPanel{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:8px;margin:0 0 7px;padding:0 2px;min-width:0;color:#e2dfd7;font-size:11px;line-height:1.2}
+.archive-tag-top{grid-row:1;grid-column:1;display:flex;align-items:center;gap:3px;min-width:0;white-space:nowrap;overflow-x:auto;scrollbar-width:none}
+.archive-tag-top::-webkit-scrollbar{display:none}
+.archive-tag-categories,.archive-tag-subgroup{display:flex;align-items:center;gap:4px}
+.archive-tag-subgroup{flex-wrap:wrap}
+.archive-tag-search{grid-row:1;grid-column:2;display:flex;align-items:center;color:#9e9c96;gap:3px}
+.archive-tag-search svg{width:11px;height:11px;flex:none;pointer-events:none}
+#tagSearch{font:inherit;color:#e2dfd7;background:transparent;border:0;padding:3px 0;width:clamp(58px,8vw,115px);min-width:0}
+#tagSearch::placeholder{color:#9e9c96;opacity:1}
+#tagPanel button,.archive-evidence-heading button{flex:none;width:auto;white-space:nowrap;padding:4px 6px;font:inherit;color:#bdbab1;background:none;border:0}
+#tagPanel button[aria-pressed=true],#tagPanel #tagClear:disabled,.archive-evidence-heading button[aria-pressed=true]{color:#f1dec0;text-decoration:underline;text-underline-offset:3px}
+#tagPanel #tagClear:disabled{cursor:default}
+#tagPanel button:hover:not(:disabled),.archive-evidence-heading button:hover{color:#fff}
+#tagChoices{grid-column:1/-1;display:flex;flex-direction:column;gap:3px;padding:2px 0 1px;max-height:min(26dvh,200px);overflow:auto;overscroll-behavior:contain}
 #tagChoices.is-opening{animation:archiveTagDrop .22s cubic-bezier(.19,.8,.25,1) both}
 @keyframes archiveTagDrop{from{opacity:0;transform:translateY(-5px)}to{opacity:1;transform:translateY(0)}}
 @media(prefers-reduced-motion:reduce){#tagChoices.is-opening{animation:none}}
-#tagChoices span,#tagStats{color:#bdbdbd;font-size:11px}
-#tagStats{display:block;margin-top:5px}
-#tagPanel button:focus-visible,#tagSearch:focus-visible,.archive-evidence-heading button:focus-visible{outline:1px solid #eee;outline-offset:2px}
-.archive-evidence-group+.archive-evidence-group{margin-top:14px}
-.archive-evidence-heading{margin:0 0 7px;font:600 12px/1.4 system-ui,sans-serif}
-.archive-evidence-heading button{border:0;border-left:2px solid #b7a583;padding:2px 8px;background:#151411}
+#tagChoices span{color:#bdbab1;font-size:10px}
+#tagStats{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden;white-space:nowrap}
+#tagPanel button:focus-visible,#tagSearch:focus-visible,.archive-evidence-heading button:focus-visible{outline:1px solid #eee;outline-offset:-1px}
+.archive-evidence-group+.archive-evidence-group{margin-top:12px}
+.archive-evidence-heading{margin:0 0 4px;font:500 12px/1.2 system-ui,sans-serif}
+.archive-evidence-heading button{padding:2px 3px}
 #archiveEvidenceResults.is-grouped{display:block}
 
 .expanded-desk .paper:not(.cs-back) .archive-front [data-archive-related-tag],#desk.browse .paper.current:not(.cs-back) .archive-front [data-archive-related-tag]{pointer-events:auto!important;cursor:pointer;touch-action:manipulation}
@@ -830,7 +834,7 @@ dialog.archive-evidence-dialog:has(.archive-evidence-grid>:nth-child(3):last-chi
 </style>
 <script>
 (()=>{function fitBase(){if(!matchMedia('(hover:hover) and (pointer:fine)').matches)return;const z=outerWidth>0&&innerWidth>0?outerWidth/innerWidth:1;const w=Math.max(220,Math.min((innerHeight*z-32)*220/310,innerWidth*z-210));document.documentElement.style.setProperty('--archive-base-width',w+'px')}fitBase();window.addEventListener('resize',fitBase)})();
-</script><header lang="en"><h1>SARSLAND / ARCHIVE</h1><button id="refresh" hidden>REFRESH</button><button type="button" id="soundSwitch" hidden>SOUND ON</button><button type="button" id="scatter" aria-pressed="true">TOP</button><button type="button" id="browse" aria-pressed="false">BROWSE</button><button type="button" id="tagToggle" aria-expanded="false" aria-controls="tagPanel">TILE</button></header><p id="status" role="status"></p><main id="desk"><section id="tagPanel" aria-label="Ensarslopedia タグ" hidden lang="ja"><div class="archive-tag-top"><label for="tagSearch">ENSARSLOPEDIA / TAGS</label><input type="search" id="tagSearch" placeholder="タグを探す"><button id="tagClear" type="button" disabled>全件</button></div><div id="tagCategories" class="archive-tag-categories" aria-label="タグの分類"></div><div id="tagChoices" hidden aria-label="分類内のタグ"></div><div id="tagStats" role="status"></div></section></main><nav id="browseControls" hidden><button id="prev">← PREV</button><input id="pageNumber" type="number" min="1" aria-label="File number"><span id="pageTotal"></span><button id="next">NEXT →</button></nav><footer id="credits" lang="en">Call of Cthulhu is copyright ©1981, 2015, 2019 by Chaosium Inc. ;all rights reserved. Arranged by Arclight Inc. Call of Cthulhu is a registered trademark of Chaosium Inc. PUBLISHED BY KADOKAWA CORPORATION　<span lang="ja">「クトゥルフ神話TRPG」</span></footer>
+</script><header lang="en"><h1>SARSLAND / ARCHIVE</h1><button id="refresh" hidden>REFRESH</button><button type="button" id="soundSwitch" hidden>SOUND ON</button><button type="button" id="scatter" aria-pressed="true">TOP</button><button type="button" id="browse" aria-pressed="false">BROWSE</button><button type="button" id="tagToggle" aria-expanded="false" aria-controls="tagPanel">TILE</button></header><p id="status" role="status"></p><main id="desk"><section id="tagPanel" aria-label="Ensarslopedia タグ" hidden lang="ja"><div class="archive-tag-top"><button id="tagClear" type="button" disabled>全件</button><div id="tagCategories" class="archive-tag-categories" aria-label="タグの分類"></div></div><label class="archive-tag-search"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="6.5" cy="6.5" r="4" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M9.6 9.6l3.6 3.6" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg><input type="search" id="tagSearch" aria-label="タグを検索" placeholder="検索"></label><div id="tagChoices" hidden aria-label="分類内のタグ"></div><div id="tagStats" role="status"></div></section></main><nav id="browseControls" hidden><button id="prev">← PREV</button><input id="pageNumber" type="number" min="1" aria-label="File number"><span id="pageTotal"></span><button id="next">NEXT →</button></nav><footer id="credits" lang="en">Call of Cthulhu is copyright ©1981, 2015, 2019 by Chaosium Inc. ;all rights reserved. Arranged by Arclight Inc. Call of Cthulhu is a registered trademark of Chaosium Inc. PUBLISHED BY KADOKAWA CORPORATION　<span lang="ja">「クトゥルフ神話TRPG」</span></footer>
 <script>
 {const side=matchMedia('(min-width:900px) and (hover:hover) and (pointer:fine)'),credits=document.getElementById('credits'),statusLine=document.getElementById('status');
 function placeCredits(){if(side.matches)document.querySelector('header').append(statusLine,credits);else{document.querySelector('header').after(statusLine);document.getElementById('browseControls').after(credits)}}
@@ -1733,7 +1737,7 @@ function renderArchiveEvidenceResults(papers,show,groups){
    const section=document.createElement('section'),heading=document.createElement('h2'),grid=document.createElement('div');
    section.className='archive-evidence-group';section.setAttribute('aria-label',item.label);
    heading.className='archive-evidence-heading';
-   const btn=archiveTagButton(item.label+' '+item.papers.length,archiveTagKey(activeArchiveTag)===item.key,()=>selectArchiveTag(item,true),item.group+':'+item.key);
+   const btn=archiveTagButton(item.label,archiveTagKey(activeArchiveTag)===item.key,()=>selectArchiveTag(item,true),item.group+':'+item.key);
    heading.append(btn);grid.className='archive-evidence-grid';grid.append(...item.papers.map(archiveEvidenceCard));
    section.append(heading,grid);return section;
   }));
@@ -1852,7 +1856,7 @@ function renderArchiveTagMenu({reveal=false,results=true}={}){
    if(!options.length)continue;
    const row=document.createElement('div');row.className='archive-tag-subgroup';
    if(!group){const label=document.createElement('span');label.textContent=g.label+'：';row.append(label);}
-   row.append(...options.map(item=>archiveTagButton(item.label+' '+item.papers.length,item.key===lookup,()=>{if(!group)$('tagSearch').value='';selectArchiveTag(item)},g.id+':'+item.key)));
+   row.append(...options.map(item=>archiveTagButton(item.label,item.key===lookup,()=>{if(!group)$('tagSearch').value='';selectArchiveTag(item)},g.id+':'+item.key)));
    list.append(row);
   }
   if(!list.childElementCount){const empty=document.createElement('span');empty.textContent='該当タグなし';list.append(empty);}
@@ -1860,7 +1864,7 @@ function renderArchiveTagMenu({reveal=false,results=true}={}){
  }
  if(focusKey)[...cats.querySelectorAll('button'),...list.querySelectorAll('button')].find(b=>b.dataset.archiveTagFocus===focusKey)?.focus({preventScroll:true});
  $('tagClear').disabled=!lookup&&!group&&!needle;
- $('tagStats').textContent=!archiveTagLoaded?'読込中…':(lookup?'「'+(detail?.label||activeArchiveTag)+'」：':group?group.label+'：':'')+matched.length+'件';
+ $('tagStats').textContent=!archiveTagLoaded?'読込中…':(lookup?'「'+(detail?.label||activeArchiveTag)+'」で絞り込み':group?group.label+'で分類':'全件表示');
 }
 function archiveTagsFromURL(){
  const q=new URLSearchParams(location.search);
