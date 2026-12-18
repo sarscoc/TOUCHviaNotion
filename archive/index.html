@@ -746,6 +746,7 @@ header #tagToggle[aria-expanded=true]{background:#eee;color:#111}
 @keyframes archiveTagDrop{from{opacity:0;transform:translateY(-5px)}to{opacity:1;transform:translateY(0)}}
 @media(prefers-reduced-motion:reduce){#tagChoices.is-opening{animation:none}}
 #tagChoices span{color:#bdbab1;font-size:10px}
+#tagChoices .archive-tag-count{margin-inline-start:.24em;color:inherit;opacity:.76;font-size:.9em;font-variant-numeric:tabular-nums}
 #tagStats{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden;white-space:nowrap}
 #tagPanel button:focus-visible,#tagSearch:focus-visible,.archive-evidence-heading button:focus-visible{outline:1px solid #eee;outline-offset:-1px}
 .archive-evidence-group+.archive-evidence-group{margin-top:12px}
@@ -1856,7 +1857,11 @@ function renderArchiveTagMenu({reveal=false,results=true}={}){
    if(!options.length)continue;
    const row=document.createElement('div');row.className='archive-tag-subgroup';
    if(!group){const label=document.createElement('span');label.textContent=g.label+'：';row.append(label);}
-   row.append(...options.map(item=>archiveTagButton(item.label,item.key===lookup,()=>{if(!group)$('tagSearch').value='';selectArchiveTag(item)},g.id+':'+item.key)));
+   row.append(...options.map(item=>{
+    const btn=archiveTagButton(item.label,item.key===lookup,()=>{if(!group)$('tagSearch').value='';selectArchiveTag(item)},g.id+':'+item.key);
+    const count=document.createElement('span');count.className='archive-tag-count';count.textContent=' '+item.papers.length;
+    btn.append(count);return btn;
+   }));
    list.append(row);
   }
   if(!list.childElementCount){const empty=document.createElement('span');empty.textContent='該当タグなし';list.append(empty);}
