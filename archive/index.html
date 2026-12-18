@@ -737,16 +737,21 @@ header #tagToggle[aria-expanded=true]{background:#eee;color:#111}
 .archive-tag-search svg{width:11px;height:11px;flex:none;pointer-events:none}
 #tagSearch{font:inherit;color:#f0f0f0;background:transparent;border:0;padding:3px 0;width:clamp(58px,8vw,115px);min-width:0}
 #tagSearch::placeholder{color:#d5d5d5;opacity:1}
-#tagPanel button,.archive-evidence-heading button{flex:none;width:auto;white-space:nowrap;padding:4px 6px;font:inherit;color:#eee;background:none;border:0}
-#tagPanel button[aria-pressed=true],#tagPanel #tagClear:disabled,.archive-evidence-heading button[aria-pressed=true]{color:#fff;text-decoration:underline;text-underline-offset:3px}
+#tagPanel button,.archive-evidence-heading button{flex:none;width:auto;white-space:nowrap;padding:3px 8px;font:inherit;color:#eee;background:none;border:0}
+#tagPanel button{border-radius:999px}
+#tagPanel .archive-tag-top button{color:#f1f1f1;background:#222}
+#tagPanel .archive-tag-top button:hover:not(:disabled){background:#343434}
+#tagPanel .archive-tag-top button[aria-pressed=true],#tagPanel .archive-tag-top #tagClear:disabled{background:#3a3a3a;color:#fff;text-decoration:underline;text-underline-offset:2px}
 #tagPanel #tagClear:disabled{cursor:default}
-#tagPanel button:hover:not(:disabled),.archive-evidence-heading button:hover{color:#fff}
-#tagChoices{grid-column:1/-1;display:flex;flex-direction:column;gap:3px;padding:2px 0 1px;max-height:min(26dvh,200px);overflow:auto;overscroll-behavior:contain}
+#tagChoices{grid-column:1/-1;display:flex;flex-direction:column;gap:3px;padding:4px 0 1px;max-height:min(26dvh,200px);overflow:auto;overscroll-behavior:contain}
+#tagPanel #tagChoices button{color:#161616;background:#ececec}
+#tagPanel #tagChoices button:hover,#tagPanel #tagChoices button[aria-pressed=true]{background:#fff;color:#090909}
+#tagPanel #tagChoices button[aria-pressed=true],.archive-evidence-heading button[aria-pressed=true]{text-decoration:underline;text-underline-offset:2px}
 #tagChoices.is-opening{animation:archiveTagDrop .22s cubic-bezier(.19,.8,.25,1) both}
 @keyframes archiveTagDrop{from{opacity:0;transform:translateY(-5px)}to{opacity:1;transform:translateY(0)}}
 @media(prefers-reduced-motion:reduce){#tagChoices.is-opening{animation:none}}
 #tagChoices span{color:#ddd;font-size:12px}
-#tagChoices .archive-tag-count{margin-inline-start:.24em;color:#ddd;font-size:.92em;font-variant-numeric:tabular-nums}
+#tagChoices .archive-tag-count{margin-inline-start:.24em;color:#414141;font-size:.92em;font-variant-numeric:tabular-nums}
 #tagStats{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden;white-space:nowrap}
 #tagPanel button:focus-visible,#tagSearch:focus-visible,.archive-evidence-heading button:focus-visible{outline:1px solid #eee;outline-offset:-1px}
 .archive-evidence-group+.archive-evidence-group{margin-top:12px}
