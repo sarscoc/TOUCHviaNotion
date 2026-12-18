@@ -1469,7 +1469,7 @@ function drawArchiveEvidencePhoto(dialog,host,card,trigger){
  const side=(x<paper.left+paper.width*.5?1:-1)*Math.min(148,paper.width*.39);
  const angle=parseFloat(getComputedStyle(trigger).getPropertyValue('--epr'))||0;
  const clip=landed?[...card.querySelectorAll('.archive-front .af-decoration[data-material-name]')].find(el=>{
-  if(!/(clip|クリップ)/i.test(el.dataset.materialName))return false;
+  if(!/(clip|binder|クリップ)/i.test(el.dataset.materialName))return false;
   const r=el.getBoundingClientRect();
   return r.right>target.left&&r.left<target.right&&r.bottom>target.top-9&&r.top<target.top+target.height*.55;
  }):null;
