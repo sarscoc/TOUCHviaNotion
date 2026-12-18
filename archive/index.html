@@ -1488,7 +1488,17 @@ function drawArchiveEvidencePhoto(dialog,host,card,trigger){
  const sx=landed?target.width/w:1.22,sy=landed?target.height/h:1.22;
  const dip=Math.min(24,h*.24),rise=Math.max(15,Math.min(h*.9,y-h/2-5)),under=Math.min(22,(landed?target.height:h)*.19);
  const side=(x<paper.left+paper.width*.5?1:-1)*Math.min(148,paper.width*.39);
- const angle=parseFloat(getComputedStyle(trigger).getPropertyValue('--epr'))||0;
+ const photoStyle=getComputedStyle(photo),faceStyle=landed?getComputedStyle(face):null;
+ const rotation=style=>{if(!style||style.transform==='none')return 0;const m=new DOMMatrixReadOnly(style.transform);return Math.atan2(m.b,m.a)*180/Math.PI;};
+ const angle=rotation(photoStyle),endAngle=rotation(faceStyle);
+ const px=(style,name,factor=1)=>(parseFloat(style.getPropertyValue(name))||0)/factor+'px';
+ const photoEdge=(style,x=1,y=1)=>({
+  paddingTop:px(style,'padding-top',y),paddingRight:px(style,'padding-right',x),
+  paddingBottom:px(style,'padding-bottom',y),paddingLeft:px(style,'padding-left',x),
+  borderTopWidth:px(style,'border-top-width',y),borderRightWidth:px(style,'border-right-width',x),
+  borderBottomWidth:px(style,'border-bottom-width',y),borderLeftWidth:px(style,'border-left-width',x),
+  backgroundColor:style.backgroundColor,borderColor:style.borderTopColor
+ });
  const clip=landed?[...card.querySelectorAll('.archive-front .af-decoration[data-material-name]')].find(el=>{
   if(!/(clip|binder|クリップ)/i.test(el.dataset.materialName))return false;
   const r=el.getBoundingClientRect();
@@ -1499,7 +1509,7 @@ function drawArchiveEvidencePhoto(dialog,host,card,trigger){
  Object.assign(bag.style,{left:bagRect.left+'px',top:bagRect.top+'px',width:bagRect.width+'px',height:bagRect.height+'px'});
  for(const el of trigger.children)if(el!==photo)bag.append(el.cloneNode(true));
  const flight=document.createElement('div');flight.className='evidence-photo-flight';flight.setAttribute('aria-hidden','true');
- Object.assign(flight.style,{left:(x-w/2)+'px',top:(y-h/2)+'px',width:w+'px',height:h+'px',padding:Math.max(1,w*.026)+'px'});
+ Object.assign(flight.style,{left:(x-w/2)+'px',top:(y-h/2)+'px',width:w+'px',height:h+'px',borderStyle:'solid'});
  const texture=image.cloneNode(false);texture.removeAttribute('loading');flight.append(texture);
  let colorPrint=null;
  if(landed&&face.complete&&face.naturalWidth&&getComputedStyle(face).filter!=='none'){
@@ -1509,19 +1519,27 @@ function drawArchiveEvidencePhoto(dialog,host,card,trigger){
  dialog.append(flight,bag);dialog.classList.add('is-drawing-photo');
  const animations=[];
  const animate=(el,frames)=>{const a=el.animate(frames,{duration:1050,fill:'both'});animations.push(a);return a;};
- const pose=(a,b,angle,sx=1,sy=sx)=>'translate('+a+'px,'+b+'px) rotate('+angle+'deg) scale('+sx+','+sy+')';
+ const orientation=(a,x,y)=>'rotate('+a+'deg) scale('+x+','+y+')';
  const ease='cubic-bezier(.24,.68,.3,1)';
+ const morph='cubic-bezier(.36,.04,.53,1)';
+ // Move along the extraction path independently of the paper's gradual straightening.
  const mover=animate(flight,[
-  {offset:0,transform:pose(0,0,angle),opacity:1,easing:ease},
-  {offset:.12,transform:pose(0,dip*.7,angle+2),opacity:1,easing:'cubic-bezier(.38,.01,.28,1)'},
-  {offset:.34,transform:pose(0,-rise,angle-4,1.06),opacity:1,easing:ease},
-  {offset:.62,transform:pose(tx,ty+under,-4,sx*.94,sy*.94),opacity:1,easing:ease},
-  {offset:.69,transform:pose(tx,ty+under,-4,sx*.94,sy*.94),opacity:1,easing:ease},
-  {offset:.84,transform:pose(tx,ty,0,sx,sy),opacity:1},
-  {offset:.87,transform:pose(tx,ty,0,sx,sy),opacity:1},
-  {offset:.91,transform:pose(tx,ty,0,sx,sy),opacity:0},
-  {offset:1,transform:pose(tx,ty,0,sx,sy),opacity:0}
+  {offset:0,translate:'0px 0px',opacity:1,easing:ease},
+  {offset:.12,translate:'0px '+dip*.7+'px',opacity:1,easing:'cubic-bezier(.38,.01,.28,1)'},
+  {offset:.34,translate:tx*.06+'px '+-rise+'px',opacity:1,easing:'cubic-bezier(.38,0,.36,1)'},
+  {offset:.61,translate:tx*.9+'px '+(ty+under)+'px',opacity:1,easing:'cubic-bezier(.24,.25,.48,1)'},
+  {offset:.82,translate:tx+'px '+ty+'px',opacity:1},
+  {offset:.87,translate:tx+'px '+ty+'px',opacity:1},
+  {offset:.91,translate:tx+'px '+ty+'px',opacity:0},
+  {offset:1,translate:tx+'px '+ty+'px',opacity:0}
  ]);
+ const firstPose={transform:orientation(angle,1,1),...photoEdge(photoStyle)};
+ const lastPose={transform:orientation(endAngle,sx,sy),...photoEdge(faceStyle||photoStyle,sx,sy)};
+ animate(flight,[{offset:0,...firstPose,easing:morph},{offset:.82,...lastPose},{offset:1,...lastPose}]);
+ if(faceStyle){
+  animate(texture,[{offset:0,objectPosition:getComputedStyle(image).objectPosition,easing:morph},
+   {offset:.82,objectPosition:faceStyle.objectPosition},{offset:1,objectPosition:faceStyle.objectPosition}]);
+ }
  animate(bag,[
   {offset:0,transform:'translateY(0)',opacity:1,easing:ease},
   {offset:.17,transform:'translateY('+dip+'px)',opacity:1},
