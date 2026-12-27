@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-26T19:16:42.050Z",
+  "generatedAt": "2026-12-27T19:27:05.194Z",
   "timeZone": "Asia/Tokyo",
-  "date": "2026-12-27",
+  "date": "2026-12-28",
   "items": [
     {
       "text": "SARS LAND",
@@ -19,8 +19,8 @@
       "separatorBefore": "✦"
     },
     {
-      "text": "今日誕生日の探索者はいません",
-      "url": "",
+      "text": "阿月 実四",
+      "url": "https://sarsland.notion.site/997e8ed1bf484a5293c05cd68d71bec8",
       "separatorBefore": "✧"
     },
     {
@@ -29,11 +29,9 @@
       "separatorBefore": "✦"
     },
     {
-      "text": "2022/12/27 ケーキ、バイト、クリスマス #sars #みにまぬ #夕顔 #哉哉",
-      "url": "https://sarsland.notion.site/16ab5c4db5c74d88bed44372d24cfc82",
-      "separatorBefore": "✧",
-      "month": 12,
-      "day": 27
+      "text": "今日が記念日の卓報告はありません",
+      "url": "",
+      "separatorBefore": "✧"
     }
   ],
   "anniversaryCalendar": [
@@ -253,6 +251,13 @@
       "separatorBefore": "✧",
       "month": 12,
       "day": 25
+    },
+    {
+      "text": "2026/12/27 ウィルマゼア急行の一番長い運行記録 #きの #sars #モミ #ミルドレッド・レイノルズ #ステイシー・マイティー #セイ・チーズ",
+      "url": "https://sarsland.notion.site/4434fddb0aaa80bda5f2edac6555633f",
+      "separatorBefore": "✧",
+      "month": 12,
+      "day": 27
     },
     {
       "text": "2025/01/13 からおそろしい窖 #sars #A",
